@@ -85,7 +85,7 @@
         </button>
         <button id="nav-vault-desktop" onclick="navigateTo('vault')" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5">
           <span>Collection Vault</span>
-          <span id="vault-badge-desktop" class="text-xs px-1.5 py-0.5 rounded-full bg-gold/20 text-ink font-bold">0/7</span>
+          <span id="vault-badge-desktop" class="text-xs px-1.5 py-0.5 rounded-full bg-gold/20 text-ink font-bold">0/26</span>
         </button>
       </nav>
 
@@ -106,11 +106,11 @@
           <span class="hidden sm:inline">60s Spark</span>
         </button>
 
-        <button type="button" onclick="downloadAppHTML()" class="px-3 py-1.5 rounded-xl bg-ink hover:bg-stone-800 text-parchment text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm" title="Save chronicle-and-mind.html to your computer">
+        <button type="button" onclick="downloadAppHTML('index.html')" class="px-3 py-1.5 rounded-xl bg-ink hover:bg-stone-800 text-parchment text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm" title="Save as index.html for Cloudflare public/index.html">
           <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
           </svg>
-          <span>Save .html</span>
+          <span>Save index.html</span>
         </button>
       </div>
     </div>
@@ -131,7 +131,7 @@
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
       </svg>
-      <span class="text-xs font-semibold">Vault (<span id="vault-badge-mobile">0/7</span>)</span>
+      <span class="text-xs font-semibold">Vault (<span id="vault-badge-mobile">0/26</span>)</span>
     </button>
   </nav>
 
@@ -371,6 +371,36 @@
           <text x="146" y="23" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-size="9" font-weight="bold">D3</text>
           <text x="218" y="23" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-size="9" font-weight="bold">D7 → D21</text>
           <text x="160" y="135" text-anchor="middle" fill="#FAF7F2" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">SPACED REPETITION FLATTENS DECAY</text>
+        </svg>`,
+
+        // Additional Psychology Artwork Keys
+        bias_lens: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#172554] via-[#1E40AF] to-[#0284C7] p-3">
+          <circle cx="132" cy="68" r="30" fill="none" stroke="#93C5FD" stroke-width="2.5"/>
+          <circle cx="188" cy="68" r="30" fill="none" stroke="#FDE68A" stroke-width="2.5"/>
+          <circle cx="160" cy="68" r="9" fill="#FAF7F2"/>
+          <text x="160" y="135" text-anchor="middle" fill="#E0F2FE" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">COGNITIVE LENS &amp; PERCEPTION</text>
+        </svg>`,
+        crowd_nodes: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E1B4B] via-[#3730A3] to-[#4F46E5] p-3">
+          <circle cx="160" cy="66" r="11" fill="#FDE68A"/>
+          <circle cx="105" cy="52" r="8" fill="#93C5FD" opacity="0.85"/>
+          <circle cx="215" cy="52" r="8" fill="#93C5FD" opacity="0.85"/>
+          <circle cx="115" cy="88" r="8" fill="#93C5FD" opacity="0.85"/>
+          <circle cx="205" cy="88" r="8" fill="#93C5FD" opacity="0.85"/>
+          <line x1="113" y1="54" x2="149" y2="64" stroke="#C7D2FE" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <line x1="207" y1="54" x2="171" y2="64" stroke="#C7D2FE" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="160" y="135" text-anchor="middle" fill="#E0E7FF" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">SOCIAL DYNAMICS &amp; CONFORMITY</text>
+        </svg>`,
+        curse_maze: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#31102F] via-[#6B21A8] to-[#C88A2E] p-3">
+          <rect x="85" y="34" width="150" height="72" rx="14" fill="none" stroke="#FDE68A" stroke-width="2"/>
+          <path d="M110 70 H145 V50 H175 V88 H210" fill="none" stroke="#FAF7F2" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="210" cy="88" r="5" fill="#FDE68A"/>
+          <text x="160" y="135" text-anchor="middle" fill="#F3E8FF" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">PARADOXES &amp; HIDDEN TRAPS</text>
+        </svg>`,
+        memory_wave: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#0F766E] to-[#1E3A5F] p-3">
+          <path d="M55 72 Q95 34 135 72 T215 72 T265 56" fill="none" stroke="#6EE7B7" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="135" cy="72" r="5" fill="#FDE68A"/>
+          <circle cx="215" cy="72" r="5" fill="#FDE68A"/>
+          <text x="160" y="135" text-anchor="middle" fill="#D1FAE5" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">MEMORY TRACES &amp; RECONSTRUCTION</text>
         </svg>`
       };
       return svgs[key] || svgs.nero_1;
@@ -378,7 +408,7 @@
 
     /**
      * ============================================================================
-     * COMPLETE CURRICULUM DATA (7 STORIES ACROSS HISTORY & PSYCHOLOGY)
+     * COMPLETE CURRICULUM DATA (26 STORIES ACROSS HISTORY & PSYCHOLOGY)
      * ============================================================================
      */
     const PATHS = [
@@ -391,8 +421,8 @@
       {
         id: 'psychology',
         label: 'Psychology Track',
-        title: 'The Hidden Architecture of the Mind',
-        description: 'Step inside landmark experiments and cognitive discoveries that revealed how humans perceive, decide, remember, and conform.'
+        title: 'Effects, Paradoxes & Landmark Studies',
+        description: 'Step inside 23 classic experiments, cognitive biases, and psychological paradoxes that reveal how humans perceive, decide, remember, and conform.'
       }
     ];
 
@@ -959,6 +989,888 @@
           statValue: '95 / 100',
           lore: 'Used 2,300 self-invented nonsense syllables and a ticking metronome in Berlin to chart the exponential Forgetting Curve and discover the Spacing Effect—laying the foundation for modern learning science.'
         }
+      },
+
+      {
+        id: 'dunning-kruger-effect',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Metacognition & Blind Spots',
+        title: 'The Dunning–Kruger Calibration Gap',
+        subtitle: '1999 • Why the skills needed to produce great work are the same skills needed to spot bad work.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'The Double Burden of Incompetence',
+            art: 'bias_lens',
+            body: 'In 1999, Cornell psychologists David Dunning and Justin Kruger tested students on logical reasoning, English grammar, and humor. Participants in the bottom quartile scored in the 12th percentile on average—yet estimated their own performance at the 62nd percentile.',
+            keyPoint: 'Novices lack the metacognitive yardstick required to recognize their own errors.'
+          },
+          {
+            heading: 'The Expert’s Mirror Illusion',
+            art: 'kah_2',
+            body: 'Interestingly, top performers made the opposite calibration error: they underestimated how well they ranked relative to peers. Because tasks felt effortless to them, they falsely assumed everyone else found the material equally straightforward.',
+            keyPoint: 'Training novices in a skill simultaneously sharpens their ability to judge their own accuracy.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'Why do novices frequently overestimate their competence in an unfamiliar field?',
+            options: [
+              'The exact skills needed to recognize mistakes are the skills they have not yet learned',
+              'They always receive inflated test grades',
+              'Experts deliberately hide feedback'
+            ],
+            correctIndex: 0,
+            explanation: 'Competence and accurate self-evaluation rely on the same underlying domain knowledge.'
+          }
+        ],
+        card: {
+          id: 'card-dunning-kruger',
+          name: 'Dunning & Kruger',
+          epithet: 'Mirrors of Metacognition',
+          era: '1999 • Cornell University Study',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'bias_lens',
+          statLabel: 'Self-Calibration',
+          statValue: '91 / 100',
+          lore: 'Demonstrated that acquiring competence is the very antidote that reveals how much more there is to learn.'
+        }
+      },
+
+      {
+        id: 'bystander-effect',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Social Influence & Action',
+        title: 'Crowds and the Bystander Effect',
+        subtitle: '1968 • Why adding more witnesses to an emergency can lower the odds that anyone steps in.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'Safety in Numbers—Or Paralysis?',
+            art: 'crowd_nodes',
+            body: 'Intuition suggests a crowded street is safer during a crisis. Yet Bibb Latané and John Darley discovered the reverse: in controlled smoke-filled room and seizure experiments, 85% of lone participants helped quickly, compared to just 31% when four passive bystanders were present.',
+            keyPoint: 'Pluralistic ignorance leads everyone to glance around, see calm faces, and assume nothing is wrong.'
+          },
+          {
+            heading: 'Breaking Diffusion of Responsibility',
+            art: 'cuba_3',
+            body: 'When dozens of people witness a crisis, moral responsibility fractures into tiny pieces—everyone assumes someone else has already called for help. Emergency responders teach a simple counter-hack: point directly to one person ("You in the blue jacket, call 911") to re-assign singular accountability.',
+            keyPoint: 'Takeaway: Naming or pointing to a specific individual instantly shatters bystander paralysis.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What two psychological forces drive the Bystander Effect in a crowd?',
+            options: [
+              'Diffusion of responsibility and pluralistic ignorance (looking to calm peers for cues)',
+              'Sensory overload and short-term amnesia',
+              'Fear of financial fines'
+            ],
+            correctIndex: 0,
+            explanation: 'Witnesses share responsibility across the group and misread others’ calm outward behavior as proof there is no emergency.'
+          }
+        ],
+        card: {
+          id: 'card-bystander',
+          name: 'Latané & Darley',
+          epithet: 'Analysts of Crowd Hesitation',
+          era: '1968 • Social Psychology',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'crowd_nodes',
+          statLabel: 'Social Dynamics',
+          statValue: '90 / 100',
+          lore: 'Uncovered how pluralistic ignorance and diffused responsibility stall action in groups—and how direct personal appeals restore agency.'
+        }
+      },
+
+      {
+        id: 'zeigarnik-effect',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Working Memory & Focus',
+        title: 'Unfinished Loops & The Zeigarnik Effect',
+        subtitle: '1927 • How a Vienna café observation revealed why interrupted tasks cling to working memory.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'The Café Waiter’s Memory',
+            art: 'memory_wave',
+            body: 'In the 1920s, Lithuanian-Soviet psychologist Bluma Zeigarnik noticed Viennese waiters effortlessly juggling complex unpaid orders—only to forget them completely the moment the bill was paid. Back in Kurt Lewin’s Berlin lab, she confirmed that people recalled interrupted puzzles nearly twice as well as completed ones.',
+            keyPoint: 'Starting a task creates a task-specific mental tension that keeps it active until closure.'
+          },
+          {
+            heading: 'Closing Open Loops',
+            art: 'kah_4',
+            body: 'The Zeigarnik Effect explains why cliffhangers hook TV viewers and why unfinished tasks nag at you at 2:00 AM. You don’t need to finish everything before bed to quiet your mind—writing down a concrete next-step plan satisfies the brain’s need for closure.',
+            keyPoint: 'Takeaway: Use a 2-minute start to overcome procrastination, and a written plan to park open loops.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What did Bluma Zeigarnik discover about interrupted tasks versus completed tasks?',
+            options: [
+              'Unfinished tasks remain more accessible in memory due to unresolved cognitive tension',
+              'Completed tasks are remembered three times better than interrupted ones',
+              'Interruptions permanently erase short-term memory'
+            ],
+            correctIndex: 0,
+            explanation: 'Unresolved goals stay primed in working memory until completed or deliberately offloaded.'
+          }
+        ],
+        card: {
+          id: 'card-zeigarnik',
+          name: 'Bluma Zeigarnik',
+          epithet: 'Keeper of Open Loops',
+          era: '1901 – 1988 • Gestalt Psychologist',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'memory_wave',
+          statLabel: 'Memory Tension',
+          statValue: '89 / 100',
+          lore: 'Turned an observation about café waiters into one of cognitive psychology’s most practical laws of attention, productivity, and storytelling.'
+        }
+      },
+
+      {
+        id: 'halo-effect',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Judgment & First Impressions',
+        title: 'First Impressions & The Halo Effect',
+        subtitle: '1920 • How a single standout trait spills over to color every unrelated judgment.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'Thorndike’s Military Ratings',
+            art: 'bias_lens',
+            body: 'In 1920, psychologist Edward Thorndike asked military officers to rate soldiers across unrelated traits—physique, intelligence, leadership, and character. He discovered impossibly high correlations: an officer who rated a soldier impressive in appearance automatically rated him higher in intelligence and loyalty.',
+            keyPoint: 'The mind strives for narrative coherence, smoothing contradictions to match a dominant first impression.'
+          },
+          {
+            heading: 'Guardrails Against the Halo',
+            art: 'kah_4',
+            body: 'Whether evaluating job candidates, historical figures, or sleek products, one dazzling strength (or one early blunder—the "Horn Effect") distorts every subsequent score. Structured interviews that grade one question at a time across all candidates break the Halo Effect’s spell.',
+            keyPoint: 'Takeaway: Evaluate specific criteria independently before forming a holistic verdict.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'How does the Halo Effect distort human evaluation?',
+            options: [
+              'A single strong impression biases judgments of completely unrelated traits',
+              'People ignore first impressions completely',
+              'Evaluators always penalize attractive or articulate speakers'
+            ],
+            correctIndex: 0,
+            explanation: 'One salient positive trait radiates a "halo" that inflates ratings across unrelated dimensions.'
+          }
+        ],
+        card: {
+          id: 'card-thorndike',
+          name: 'Edward Thorndike',
+          epithet: 'Observer of the Spillover Glow',
+          era: '1874 – 1949 • Behavioral Pioneer',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'bias_lens',
+          statLabel: 'Evaluation Clarity',
+          statValue: '87 / 100',
+          lore: 'Identified the Halo Effect in 1920, exposing how overall impressions silently override trait-by-trait objectivity.'
+        }
+      },
+
+      {
+        id: 'confirmation-bias',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Reasoning & Evidence',
+        title: 'The Pull of Confirmation Bias',
+        subtitle: '1960 • Why smart minds act like defense lawyers for beliefs they already hold.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'Wason’s 2–4–6 Rule Puzzle',
+            art: 'kah_2',
+            body: 'In 1960, British psychologist Peter Wason gave subjects the sequence "2, 4, 6" and asked them to discover his hidden rule by proposing new triplets. Most proposed "8, 10, 12" or "20, 22, 24"—seeking examples that confirmed their guess ("evens increasing by two") rather than testing triplets that could falsify it (like "1, 2, 3", which fit the true rule: any ascending numbers).',
+            keyPoint: 'Humans naturally test hypotheses by looking for confirming hits rather than disconfirming counterexamples.'
+          },
+          {
+            heading: 'Asymmetric Skepticism',
+            art: 'bias_lens',
+            body: 'When evidence supports our view, we ask "Can I believe this?" When evidence challenges us, we ask "Must I believe this?" Deliberately asking "What evidence would prove me wrong?" shifts the mind from advocate to scientist.',
+            keyPoint: 'Takeaway: Seek falsification—one counterexample teaches more than ten confirming anecdotes.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What did Peter Wason’s 2–4–6 experiment reveal about how people test ideas?',
+            options: [
+              'People overwhelmingly test examples that confirm their hypothesis rather than trying to falsify it',
+              'People always test random numbers first',
+              'Confirmation bias occurs only in politics'
+            ],
+            correctIndex: 0,
+            explanation: 'Participants repeatedly tested confirming triples instead of proposing counterexamples that would narrow down the rule.'
+          }
+        ],
+        card: {
+          id: 'card-wason',
+          name: 'Peter Wason',
+          epithet: 'Challenger of Friendly Proof',
+          era: '1924 – 2003 • Cognitive Psychologist',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'kah_2',
+          statLabel: 'Falsification Rigor',
+          statValue: '92 / 100',
+          lore: 'Designed the classic 2–4–6 and Selection Tasks, proving how easily human reasoning gravitates toward confirming preexisting assumptions.'
+        }
+      },
+
+      {
+        id: 'availability-heuristic',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Risk & Probability',
+        title: 'Vivid Stories & The Availability Heuristic',
+        subtitle: '1973 • Why dramatic headlines make rare dangers feel common while quiet risks go unseen.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'Words Starting with K vs. K as Third Letter',
+            art: 'kah_1',
+            body: 'Amos Tversky and Daniel Kahneman asked people whether English has more words starting with the letter K (like king) or words with K as the third letter (like ask, make, take). Most guessed K-first—even though third-letter K words are twice as common—because starting letters are far easier to retrieve from memory.',
+            keyPoint: 'Ease of mental retrieval gets mistaken for objective statistical frequency.'
+          },
+          {
+            heading: 'Media Vividness & Risk Distortion',
+            art: 'bias_lens',
+            body: 'Because dramatic events—plane crashes, shark attacks, lottery winners—are vivid and endlessly replayed, System 1 overestimates their probability, while silent statistical killers (like heart disease or distracted driving) feel distant. Checking base rates anchors intuition back to reality.',
+            keyPoint: 'Takeaway: Never confuse how easily a story comes to mind with how often it actually occurs.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'How does the Availability Heuristic estimate the likelihood of an event?',
+            options: [
+              'By how quickly and vividly examples come to mind',
+              'By consulting actuarial tables automatically',
+              'By averaging the last ten years of census data'
+            ],
+            correctIndex: 0,
+            explanation: 'Mental fluency—how easily an example pops into awareness—acts as a shortcut for probability.'
+          }
+        ],
+        card: {
+          id: 'card-tversky',
+          name: 'Amos Tversky',
+          epithet: 'Master of Heuristics',
+          era: '1937 – 1996 • Mathematical Psychologist',
+          domain: 'Psychology',
+          rarity: 'Epic',
+          art: 'kah_1',
+          statLabel: 'Probabilistic Intuition',
+          statValue: '97 / 100',
+          lore: 'Co-discoverer of the availability and representativeness heuristics, transforming how psychology, medicine, and economics understand human judgment under uncertainty.'
+        }
+      },
+
+      {
+        id: 'sunk-cost-fallacy',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Decision Traps & Loss',
+        title: 'Chasing Ghosts: The Sunk Cost Fallacy',
+        subtitle: '1985 • Why past time, money, and pride trap us in failing projects.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'The Non-Refundable Theater Ticket',
+            art: 'kah_3',
+            body: 'In 1985, psychologists Hal Arkes and Catherine Blumer offered theater patrons season subscriptions at full price or steep discounts. Those who paid full price attended significantly more plays—even when they didn’t enjoy them—just to "get their money’s worth."',
+            keyPoint: 'Rational decisions weigh only future costs and future benefits—past spending is gone regardless.'
+          },
+          {
+            heading: 'Escaping Escalation of Commitment',
+            art: 'curse_maze',
+            body: 'From staying in an unfulfilling career to governments pouring billions into doomed campaigns (the "Concorde Fallacy"), sunk costs combine loss aversion with ego protection: quitting feels like admitting waste. Asking "If I were starting fresh today with zero prior investment, would I choose this?" cuts through the fog.',
+            keyPoint: 'Takeaway: Don’t cling to a mistake just because you spent a long time making it.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'According to rational decision theory, which costs should guide whether to continue a project?',
+            options: [
+              'Only future incremental costs and expected future rewards',
+              'Every dollar and hour already spent since day one',
+              'Whichever option protects past pride most'
+            ],
+            correctIndex: 0,
+            explanation: 'Sunk costs cannot be recovered regardless of your next choice, so only marginal future value matters.'
+          }
+        ],
+        card: {
+          id: 'card-arkes',
+          name: 'Hal Arkes',
+          epithet: 'Breaker of Sunk Traps',
+          era: '1985 • Decision Science',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'kah_3',
+          statLabel: 'Forward Rationality',
+          statValue: '88 / 100',
+          lore: 'Demonstrated how irrecoverable investments distort economic and personal choices—and how clean-slate framing restores clarity.'
+        }
+      },
+
+      {
+        id: 'pygmalion-effect',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Expectations & Growth',
+        title: 'Self-Fulfilling Prophecies & The Pygmalion Effect',
+        subtitle: '1968 • How a leader’s or teacher’s quiet expectations measurably reshape performance.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'The Oak School Experiment',
+            art: 'crowd_nodes',
+            body: 'In 1968, Robert Rosenthal and Lenore Jacobson gave elementary students a standard IQ test—then told teachers that 20% of the children (chosen completely at random) were "intellectual bloomers" poised for rapid growth. Eight months later, those randomly labeled students showed significantly larger IQ gains than peers.',
+            keyPoint: 'Beliefs held by mentors subtly alter tone, patience, feedback quality, and stretch opportunities.'
+          },
+          {
+            heading: 'The Golem Effect Mirror',
+            art: 'bias_lens',
+            body: 'Rosenthal identified four channels through which high expectations operate: warmer climate, richer input, more chances to respond, and constructive feedback. Conversely, low expectations ("the Golem Effect") starve people of challenge. Setting high standards paired with belief unlocks latent potential.',
+            keyPoint: 'Takeaway: Treat people as capable of growth, and your behavior will help make it true.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'How were the "intellectual bloomers" selected in Rosenthal and Jacobson’s 1968 study?',
+            options: [
+              'Completely at random, proving teacher expectations drove the subsequent performance gains',
+              'By selecting only students with the highest baseline scores',
+              'By giving extra tutoring outside school hours'
+            ],
+            correctIndex: 0,
+            explanation: 'Random selection isolated the causal power of teacher expectations on student achievement.'
+          }
+        ],
+        card: {
+          id: 'card-rosenthal',
+          name: 'Robert Rosenthal',
+          epithet: 'Architect of High Expectations',
+          era: '1933 – 2024 • Social Psychologist',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'crowd_nodes',
+          statLabel: 'Expectancy Influence',
+          statValue: '91 / 100',
+          lore: 'Proved that interpersonal expectations act as self-fulfilling prophecies in classrooms, workplaces, and laboratories.'
+        }
+      },
+
+      {
+        id: 'curse-of-knowledge',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Communication & Empathy',
+        title: 'The Curse of Knowledge: The Tappers & Listeners',
+        subtitle: '1990 • Why expertise makes it nearly impossible to remember what not knowing felt like.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'Tapping "Happy Birthday" on a Desk',
+            art: 'curse_maze',
+            body: 'In 1990, Stanford graduate student Elizabeth Newton assigned participants to be "tappers" or "listeners." Tappers tapped the rhythm of well-known songs like "Happy Birthday" on a table and predicted listeners would guess the song 50% of the time. In reality, listeners guessed right only 2.5% of the time (3 out of 120 songs).',
+            keyPoint: 'Tappers heard the full orchestra inside their heads; listeners heard only disconnected Morse-code knocks.'
+          },
+          {
+            heading: 'Bridging the Knowledge Gap',
+            art: 'cleo_2',
+            body: 'Once you master a concept, history timeline, or technical term, you cannot un-hear the melody in your head. Great teachers, writers, and leaders deliberately test explanations on beginners and use concrete analogies so listeners hear the music too.',
+            keyPoint: 'Takeaway: Clarity requires rebuilding the bridge from the beginner’s shore, not shouting from the expert’s.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'In Elizabeth Newton’s 1990 tapping study, what percentage of songs did listeners actually recognize?',
+            options: [
+              'Only 2.5%, far below the 50% tappers predicted',
+              'Over 75% on the first try',
+              'Exactly 50%, matching tappers’ predictions'
+            ],
+            correctIndex: 0,
+            explanation: 'Tappers could not mute the melody playing in their own minds, vastly overestimating how obvious the taps sounded.'
+          }
+        ],
+        card: {
+          id: 'card-curse-knowledge',
+          name: 'Elizabeth Newton',
+          epithet: 'Exposer of the Expert Blind Spot',
+          era: '1990 • Stanford Study',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'curse_maze',
+          statLabel: 'Empathic Clarity',
+          statValue: '89 / 100',
+          lore: 'Showed with a simple tabletop tapping experiment why experts struggle to anticipate beginner confusion.'
+        }
+      },
+
+      {
+        id: 'winners-curse',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Auctions & Overconfidence',
+        title: "The Winner's Curse: When Victory Means Overpaying",
+        subtitle: '1971 • Why winning a competitive bidding war often signals you were the most overly optimistic bidder.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'The Jar of Coins Auction',
+            art: 'curse_maze',
+            body: 'Behavioral economist Richard Thaler famously auctioned a jar containing $8.00 in coins to MBA students. While average estimates hovered below $8.00, the winning bid routinely exceeded $10.00—guaranteeing a financial loss for the "winner."',
+            keyPoint: 'In common-value auctions, estimates scatter around true value—and the highest outlier wins.'
+          },
+          {
+            heading: 'Shaving Your Bid for Reality',
+            art: 'kah_3',
+            body: 'First spotted in 1971 oil-lease auctions by Capen, Clapp, and Campbell, the Winner’s Curse strikes corporate acquisitions, sports free agency, and house bidding wars whenever bidders fail to ask: "What does it imply about true value that nobody else was willing to pay this much?"',
+            keyPoint: 'Takeaway: Account for competitive optimism before celebrating a winning bid.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'Why does winning an uncertain common-value auction frequently result in overpaying?',
+            options: [
+              'The winning bid usually represents the single most optimistic estimation error among all bidders',
+              'Auctioneers always double the price after the gavel falls',
+              'Bidders always know the exact hidden value beforehand'
+            ],
+            correctIndex: 0,
+            explanation: 'When estimates vary around true worth, the highest bid wins precisely because it overshot the most.'
+          }
+        ],
+        card: {
+          id: 'card-thaler',
+          name: 'Richard Thaler',
+          epithet: 'Chronicler of the Winner’s Curse',
+          era: '1945 – Present • Nobel Behavioral Economist',
+          domain: 'Psychology',
+          rarity: 'Epic',
+          art: 'curse_maze',
+          statLabel: 'Market Realism',
+          statValue: '95 / 100',
+          lore: 'Demonstrated how competitive euphoria and failure to condition on winning turn apparent auction victories into systematic losses.'
+        }
+      },
+
+      {
+        id: 'curse-of-dimensionality',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Complexity & Decision Signal',
+        title: 'Lost in Space: The Curse of Dimensionality',
+        subtitle: '1957 • Why adding too many criteria or variables makes patterns vanish into noise.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'Bellman’s Exponential Volume Explosion',
+            art: 'curse_maze',
+            body: 'Mathematician Richard Bellman coined the "Curse of Dimensionality" in 1957 while studying optimization. Imagine 10 points spaced along a 1-foot line: they sit close together. Spread those same 10 points across a 10-dimensional hypercube, and the space expands so astronomically that every point becomes an isolated island.',
+            keyPoint: 'As dimensions grow, data becomes sparse and every option looks equally distant from every other.'
+          },
+          {
+            heading: 'Why Simpler Heuristics Often Beat Complex Models',
+            art: 'kah_4',
+            body: 'In both machine learning and human decision-making, tracking 30 minor pros and cons overfits noise and paralyzes judgment. Focusing on the 2 or 3 highest-leverage dimensions preserves signal and clarity.',
+            keyPoint: 'Takeaway: Cut noisy variables—mastery comes from isolating the vital few dimensions that truly matter.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What happens to a fixed set of data points as you add many extra dimensions or variables?',
+            options: [
+              'The space expands exponentially, making points sparse and patterns harder to distinguish from noise',
+              'Every variable becomes 100% predictive',
+              'Data points cluster tightly into a single spot'
+            ],
+            correctIndex: 0,
+            explanation: 'High-dimensional spaces grow exponentially in volume, diluting sample density and obscuring real patterns.'
+          }
+        ],
+        card: {
+          id: 'card-bellman',
+          name: 'Richard Bellman',
+          epithet: 'Navigator of High Dimensions',
+          era: '1920 – 1984 • Applied Mathematician',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'curse_maze',
+          statLabel: 'Signal Extraction',
+          statValue: '90 / 100',
+          lore: 'Named the Curse of Dimensionality, warning decision-makers and algorithms alike against drowning signal in excessive variables.'
+        }
+      },
+
+      {
+        id: 'paradox-of-choice',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Autonomy & Regret',
+        title: 'The Jam Tasting Study & Paradox of Choice',
+        subtitle: '2000 • When expanding freedom from 6 flavors to 24 cuts action by tenfold.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: '6 Jams vs. 24 Jams in Menlo Park',
+            art: 'curse_maze',
+            body: 'In 2000, psychologists Sheena Iyengar and Mark Lepper set up gourmet jam tasting booths at an upscale California market. A display of 24 jams attracted more curious browsers (60% stopped), yet only 3% bought a jar. When just 6 jams were displayed, 30% of stoppers bought—a tenfold jump in conversion.',
+            keyPoint: 'Abundant choice attracts attention, but excessive trade-offs trigger cognitive overload and paralysis.'
+          },
+          {
+            heading: 'Maximizers vs. Satisficers',
+            art: 'kah_4',
+            body: 'Psychologist Barry Schwartz highlighted how endless menus inflate expectations and post-decision regret ("What if another option was slightly better?"). "Satisficers"—who pick the first option meeting clear core criteria—report markedly higher well-being than perfectionist "Maximizers."',
+            keyPoint: 'Takeaway: Constrain your shortlist early and choose what meets your core standards.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What happened in Iyengar and Lepper’s 2000 jam study when shoppers saw 6 flavors instead of 24?',
+            options: [
+              'A tenfold higher percentage of shoppers actually purchased a jar',
+              'Shoppers refused to look at the table',
+              'Nobody bought any jam from either display'
+            ],
+            correctIndex: 0,
+            explanation: '30% purchased from the 6-jam display versus just 3% from the overwhelming 24-jam display.'
+          }
+        ],
+        card: {
+          id: 'card-iyengar',
+          name: 'Sheena Iyengar',
+          epithet: 'Explorer of Choice Overload',
+          era: '2000 • Columbia Decision Lab',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'curse_maze',
+          statLabel: 'Choice Architecture',
+          statValue: '91 / 100',
+          lore: 'Showed through the iconic jam-tasting field experiment that curating fewer, clearer options liberates action and satisfaction.'
+        }
+      },
+
+      {
+        id: 'hedonic-treadmill',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Adaptation & Well-Being',
+        title: 'Running in Place: The Hedonic Treadmill',
+        subtitle: '1971 • Why windfalls and upgrades fade back into normal faster than we predict.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'The Illusion of Permanent Arrival',
+            art: 'memory_wave',
+            body: 'In 1971, psychologists Philip Brickman and Donald Campbell coined the "Hedonic Treadmill" to describe how humans rapidly adapt to new circumstances. A promotion, luxury car, or lottery win sparks a genuine surge of joy—before shifting expectations turn yesterday’s thrill into today’s baseline.',
+            keyPoint: 'Sensory and emotional systems are wired to detect changes rather than static states.'
+          },
+          {
+            heading: 'Stepping Off the Treadmill',
+            art: 'kah_4',
+            body: 'Later research refined the model: while baselines are resilient, they aren’t fixed in stone. Novel experiences, deep relationships, gratitude practices, and purposeful autonomy resist adaptation far better than material upgrades.',
+            keyPoint: 'Takeaway: Invest in shared experiences and mastery rather than chasing permanent happiness from a single purchase.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What does the Hedonic Treadmill describe?',
+            options: [
+              'The tendency to quickly adapt to major positive or negative changes and drift back toward a baseline happiness level',
+              'Running faster on a treadmill increases IQ',
+              'A single windfall permanently doubles happiness for life'
+            ],
+            correctIndex: 0,
+            explanation: 'Hedonic adaptation recalibrates expectations so new luxuries soon feel ordinary.'
+          }
+        ],
+        card: {
+          id: 'card-brickman',
+          name: 'Philip Brickman',
+          epithet: 'Observer of Baseline Adaptation',
+          era: '1943 – 1982 • Social Psychologist',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'memory_wave',
+          statLabel: 'Well-Being Insight',
+          statValue: '88 / 100',
+          lore: 'Coined the Hedonic Treadmill in 1971, revealing why rising expectations absorb material gains—and why meaningful experiences endure.'
+        }
+      },
+
+      {
+        id: 'asch-conformity-experiments',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Social Pressure & Dissent',
+        title: "Asch's Line Experiments & Group Conformity",
+        subtitle: '1951 • How a unanimous room can bend public judgment—and how one ally breaks the spell.',
+        duration: '4 min',
+        xp: 105,
+        slides: [
+          {
+            heading: 'The Unmistakable Line Comparison',
+            art: 'crowd_nodes',
+            body: 'In 1951, Solomon Asch placed a single real participant in a room with seven actors posing as fellow students. Shown a target line and three comparison lines of obviously different lengths, the actors unanimously named a clearly wrong line on 12 critical trials.',
+            keyPoint: 'Alone, participants erred less than 1% of the time; facing a unanimous group, 75% conformed at least once.'
+          },
+          {
+            heading: 'The Power of a Single Ally',
+            art: 'cuba_3',
+            body: 'Across all critical trials, participants gave the obviously false group answer 37% of the time—some doubting their eyes, others fearing ridicule. Yet when Asch instructed just ONE actor to give the true answer, conformity plummeted by over 75%.',
+            keyPoint: 'Takeaway: You don’t need a majority to stop group conformity—one dissenting voice frees others to speak honestly.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What happened in Solomon Asch’s experiments when even a single confederate disagreed with the unanimous wrong majority?',
+            options: [
+              'Conformity dropped dramatically, cutting false answers by more than three-quarters',
+              'Participants conformed even more strongly',
+              'Participants walked out of the building immediately'
+            ],
+            correctIndex: 0,
+            explanation: 'Breaking unanimity shattered social pressure and empowered participants to trust their own perception.'
+          }
+        ],
+        card: {
+          id: 'card-asch',
+          name: 'Solomon Asch',
+          epithet: 'Tester of Unanimous Pressure',
+          era: '1907 – 1996 • Gestalt Social Psychologist',
+          domain: 'Psychology',
+          rarity: 'Epic',
+          art: 'crowd_nodes',
+          statLabel: 'Independence Index',
+          statValue: '94 / 100',
+          lore: 'Proved both how strongly unanimous groups bend individual judgment and how decisively a single courageous ally restores truth.'
+        }
+      },
+
+      {
+        id: 'milgram-obedience-studies',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Authority & Escalation',
+        title: "Milgram's Obedience Studies & Gradual Escalation",
+        subtitle: '1961 • How incremental steps and institutional authority override personal conscience.',
+        duration: '5 min',
+        xp: 110,
+        slides: [
+          {
+            heading: 'The Yale Shock Generator',
+            art: 'spe_1',
+            body: 'Beginning in 1961 at Yale University, Stanley Milgram recruited ordinary adults for what they believed was a memory study. Instructed by a lab-coated experimenter to administer escalating simulated electric shocks (from 15V up to 450V) to an unseen learner whenever he missed a word pair, 65% of participants continued all the way to the maximum switch.',
+            keyPoint: 'Before the study, psychiatrists predicted fewer than 1% of people would go to the end.'
+          },
+          {
+            heading: 'The Foot-in-the-Door Trap',
+            art: 'spe_3',
+            body: 'Milgram’s study did not start at 450 volts—it climbed in tiny 15-volt increments, making each step feel barely different from the last, while the authority figure assumed responsibility ("The experiment requires that you continue"). When two experimenters disagreed in front of the participant, obedience dropped to zero.',
+            keyPoint: 'Takeaway: Watch out for incremental escalations—draw bright ethical lines before taking the first small compromise.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What structural feature of Milgram’s procedure made it harder for participants to stop?',
+            options: [
+              'Incremental 15-volt escalations paired with an authority figure claiming responsibility',
+              'Participants were locked inside the room',
+              'Participants were paid a million-dollar bonus'
+            ],
+            correctIndex: 0,
+            explanation: 'Gradual step-by-step escalation and diffusion of responsibility to an institutional authority entrapped participants.'
+          }
+        ],
+        card: {
+          id: 'card-milgram',
+          name: 'Stanley Milgram',
+          epithet: 'Investigator of Authority',
+          era: '1933 – 1984 • Social Psychologist',
+          domain: 'Psychology',
+          rarity: 'Epic',
+          art: 'spe_1',
+          statLabel: 'Authority Analysis',
+          statValue: '93 / 100',
+          lore: 'Revealed how institutional prestige, proximity, and gradual escalation shape human obedience—sparking enduring insights into ethical courage.'
+        }
+      },
+
+      {
+        id: 'skinner-operant-conditioning',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Habits & Variable Rewards',
+        title: "Skinner's Operant Conditioning & Variable Schedules",
+        subtitle: '1938 • Why unpredictable rewards forge the most persistent habits on Earth.',
+        duration: '4 min',
+        xp: 105,
+        slides: [
+          {
+            heading: 'Shaping Behavior Through Consequences',
+            art: 'pav_2',
+            body: 'While Pavlov studied involuntary reflexes triggered before an action, Harvard psychologist B.F. Skinner mapped Operant Conditioning: how voluntary behaviors are strengthened or weakened by the consequences that immediately follow them.',
+            keyPoint: 'Actions followed by timely rewards repeat; actions followed by friction or indifference fade.'
+          },
+          {
+            heading: 'The Slot-Machine Schedule',
+            art: 'pav_3',
+            body: 'Skinner discovered that *when* a reward arrives matters more than how big it is. Fixed schedules (a paycheck every two weeks) produce steady pauses, whereas Variable-Ratio schedules—where rewards arrive after an unpredictable number of tries—generate relentless engagement, powering everything from slot machines to pull-to-refresh social feeds.',
+            keyPoint: 'Takeaway: Notice where variable rewards hijack your attention, and use small immediate rewards to build good habits.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'Which reinforcement schedule produces the highest, most persistent response rate?',
+            options: [
+              'Variable-ratio schedules, where rewards arrive after an unpredictable number of actions',
+              'Never rewarding the behavior at all',
+              'Fixed-interval schedules once per year'
+            ],
+            correctIndex: 0,
+            explanation: 'Unpredictable variable-ratio rewards sustain rapid, extinction-resistant behavior.'
+          }
+        ],
+        card: {
+          id: 'card-skinner',
+          name: 'B.F. Skinner',
+          epithet: 'Mapmaker of Reinforcement',
+          era: '1904 – 1990 • Behavioral Psychologist',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'pav_2',
+          statLabel: 'Habit Architecture',
+          statValue: '92 / 100',
+          lore: 'Charted the schedules of reinforcement that govern habit formation, skill shaping, and modern digital interface loops.'
+        }
+      },
+
+      {
+        id: 'loftus-misinformation-effect',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Eyewitness Memory & Suggestion',
+        title: "Loftus & Palmer's Misinformation Effect",
+        subtitle: '1974 • How changing a single verb rewrites eyewitness memories of a car crash.',
+        duration: '4 min',
+        xp: 105,
+        slides: [
+          {
+            heading: '"Smashed" vs. "Contacted"',
+            art: 'memory_wave',
+            body: 'In 1974, cognitive psychologists Elizabeth Loftus and John Palmer showed participants films of traffic accidents and asked how fast the cars were going when they hit. Changing a single verb transformed memory: subjects asked about cars that "smashed" estimated 40.8 mph, versus 31.8 mph for "contacted."',
+            keyPoint: 'Human memory is not a video camera—it actively reconstructs events using post-event cues.'
+          },
+          {
+            heading: 'Planting Broken Glass That Never Existed',
+            art: 'bias_lens',
+            body: 'One week later, without rewatching the video, participants who heard the word "smashed" were more than twice as likely to falsely remember seeing broken glass at the scene—even though none existed. Leading questions in courtrooms, journalism, and everyday arguments can quietly edit past recollections.',
+            keyPoint: 'Takeaway: Record observations immediately with neutral, open-ended questions before hindsight reshapes them.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What happened one week later to participants asked how fast the cars were going when they "smashed"?',
+            options: [
+              'They were significantly more likely to falsely recall seeing broken glass that was never in the film',
+              'They recalled the exact speedometer reading to the decimal',
+              'They forgot watching any video at all'
+            ],
+            correctIndex: 0,
+            explanation: 'The violent verb "smashed" blended with the original memory trace, generating false recall of broken glass.'
+          }
+        ],
+        card: {
+          id: 'card-loftus',
+          name: 'Elizabeth Loftus',
+          epithet: 'Investigator of Reconstructive Memory',
+          era: '1944 – Present • Cognitive Psychologist',
+          domain: 'Psychology',
+          rarity: 'Epic',
+          art: 'memory_wave',
+          statLabel: 'Forensic Insight',
+          statValue: '96 / 100',
+          lore: 'Demonstrated the malleability of human recollection, reshaping legal standards for eyewitness testimony around the world.'
+        }
+      },
+
+      {
+        id: 'festinger-cognitive-dissonance',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Self-Justification & Attitude Shift',
+        title: "Festinger & Carlsmith's $1 Cognitive Dissonance Study",
+        subtitle: '1959 • Why getting paid LESS to tell a lie makes you believe it more.',
+        duration: '4 min',
+        xp: 105,
+        slides: [
+          {
+            heading: 'Turning Wooden Pegs for an Hour',
+            art: 'kah_3',
+            body: 'In 1959, Leon Festinger and James Carlsmith had Stanford students spend an hour turning wooden pegs a quarter-turn at a time—a mind-numbing task. Afterward, students were paid either $1 or $20 to tell the next waiting participant that the task was exciting and fun.',
+            keyPoint: 'Holding two conflicting cognitions ("I am an honest person" vs. "I just lied for almost nothing") creates uncomfortable tension.'
+          },
+          {
+            heading: 'Insufficient Justification Changes Beliefs',
+            art: 'kah_4',
+            body: 'When surveyed privately later, the $20 group admitted the peg task was boring—they had a big external excuse for lying. Shockingly, the $1 group rated the task genuinely enjoyable! Without enough money to justify the lie, their minds resolved the dissonance by convincing themselves they actually liked it.',
+            keyPoint: 'Takeaway: Attitudes often follow actions—when we sacrifice or suffer for something with little external reward, we rationalize its value.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'Why did participants paid $1 rate the boring peg task as more enjoyable than those paid $20?',
+            options: [
+              'With insufficient external money to justify lying, they reduced cognitive dissonance by shifting their private attitude',
+              '$1 was worth more than $20 in 1959',
+              'The $20 group never performed the peg task'
+            ],
+            correctIndex: 0,
+            explanation: 'Lacking an external financial excuse for saying the task was fun, the $1 group aligned their internal belief with their behavior.'
+          }
+        ],
+        card: {
+          id: 'card-festinger',
+          name: 'Leon Festinger',
+          epithet: 'Resolver of Inner Tension',
+          era: '1919 – 1989 • Social Psychologist',
+          domain: 'Psychology',
+          rarity: 'Epic',
+          art: 'kah_3',
+          statLabel: 'Self-Justification',
+          statValue: '95 / 100',
+          lore: 'Formulated Cognitive Dissonance Theory, explaining how the drive for internal consistency shapes beliefs, rationalization, and attitude change.'
+        }
       }
     ];
 
@@ -1032,6 +1944,7 @@
     let player = {
       view: 'explore', // 'explore' | 'story' | 'vault'
       storyId: null,
+      searchQuery: '',
       stepIndex: 0,
       quizAnswers: {},
       crtAnswer: null,
@@ -1051,7 +1964,7 @@
      * ONE-CLICK SELF-DOWNLOAD (.HTML FILE EXPORT)
      * ============================================================================
      */
-    function downloadAppHTML() {
+    function downloadAppHTML(filename = 'index.html') {
       try {
         stopSpeech();
         const docClone = document.documentElement.cloneNode(true);
@@ -1068,12 +1981,12 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'chronicle-and-mind.html';
+        a.download = filename;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast('Saved chronicle-and-mind.html to your Downloads folder!');
+        showToast(`Saved ${filename} to your Downloads folder!`);
       } catch (err) {
         showToast('Download blocked by browser preview sandbox — copy source or open in new tab.');
       }
@@ -1224,6 +2137,16 @@
       state.filter = filter;
       saveProgress();
       render();
+    }
+
+    function setSearchQuery(val) {
+      player.searchQuery = val;
+      render();
+      const input = document.getElementById('story-search-input');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
     }
 
     function openStory(storyId) {
@@ -1548,6 +2471,7 @@
       const completedCount = state.completedStories.length;
       const totalStories = STORIES.length;
       const pct = Math.round((completedCount / totalStories) * 100);
+      const query = (player.searchQuery || '').trim().toLowerCase();
 
       const filterBtns = [
         { id: 'all', label: `All Stories (${STORIES.length})` },
@@ -1570,7 +2494,16 @@
       const visiblePaths = PATHS.filter(p => state.filter === 'all' || state.filter === p.id);
 
       const pathsHTML = visiblePaths.map(path => {
-        const pathStories = STORIES.filter(s => s.pathId === path.id);
+        const pathStories = STORIES.filter(s => {
+          if (s.pathId !== path.id) return false;
+          if (!query) return true;
+          return (
+            s.title.toLowerCase().includes(query) ||
+            s.subtitle.toLowerCase().includes(query) ||
+            s.crossTag.toLowerCase().includes(query)
+          );
+        });
+        if (pathStories.length === 0) return '';
         const isHist = path.id === 'history';
 
         const cardsHTML = pathStories.map(story => {
@@ -1623,7 +2556,7 @@
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
                 <span class="inline-block text-xs font-bold uppercase tracking-wider ${isHist ? 'text-hist' : 'text-psych'}">
-                  ${path.label}
+                  ${path.label} (${pathStories.length})
                 </span>
                 <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">${path.title}</h2>
                 <p class="text-xs sm:text-sm text-inkMuted mt-1 max-w-2xl">${path.description}</p>
@@ -1636,19 +2569,29 @@
         `;
       }).join('');
 
+      const emptySearchHTML = !pathsHTML.trim() ? `
+        <div class="rounded-3xl bg-parchment-texture border border-stone-200 p-8 text-center space-y-3">
+          <div class="font-serif text-xl font-bold text-ink">No matching stories found</div>
+          <p class="text-xs sm:text-sm text-inkMuted">Try clearing your search term or switching back to All Stories.</p>
+          <button type="button" onclick="setSearchQuery('')" class="px-4 py-2 rounded-xl bg-ink text-parchment text-xs font-bold">
+            Clear Search
+          </button>
+        </div>
+      ` : pathsHTML;
+
       return `
         <div class="space-y-8 animate-card-enter">
           <!-- Hero Progress Banner -->
           <section class="rounded-3xl bg-gradient-to-br from-ink via-[#262320] to-[#1E3A5F] text-parchment p-6 sm:p-8 shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div class="space-y-2 max-w-xl">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-goldLight text-xs font-bold">
-                <span>✦</span> 5-Minute Interactive Stories
+                <span>✦</span> ${totalStories} Interactive Microlearning Stories
               </span>
               <h1 class="font-serif text-2xl sm:text-4xl font-bold leading-tight">
                 Where Turning Points Meet Human Nature
               </h1>
               <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
-                Listen or read bite-sized lessons pairing pivotal historical moments with the cognitive psychology behind them. Complete quizzes to unlock collectible scholar cards.
+                Listen or read bite-sized lessons pairing pivotal historical moments with cognitive psychology, biases, and landmark studies. Complete quizzes to unlock collectible scholar cards.
               </p>
             </div>
 
@@ -1667,19 +2610,25 @@
             </div>
           </section>
 
-          <!-- Track Filter Tabs -->
-          <div class="flex flex-wrap items-center justify-between gap-3">
+          <!-- Track Filter Tabs & Search Input -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
               ${filterBtns}
             </div>
-            <div class="text-xs text-inkMuted font-medium">
-              Includes interactive simulators &amp; audio narration
+            <div class="relative w-full sm:w-64">
+              <input id="story-search-input" type="search" value="${player.searchQuery.replace(/"/g, '&quot;')}"
+                oninput="setSearchQuery(this.value)"
+                placeholder="Search effects, studies, figures..."
+                class="w-full pl-9 pr-3 py-2 rounded-xl bg-parchment border border-stone-300 focus:border-gold focus:outline-none text-xs sm:text-sm text-ink placeholder:text-inkMuted" />
+              <svg class="w-4 h-4 text-inkMuted absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M16.65 10.825a5.825 5.825 0 11-11.65 0 5.825 5.825 0 0111.65 0z" />
+              </svg>
             </div>
           </div>
 
           <!-- Guided Learning Paths -->
           <div class="space-y-10">
-            ${pathsHTML}
+            ${emptySearchHTML}
           </div>
         </div>
       `;
