@@ -1,13 +1,776 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="en"><head><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const SCROLL_KEYS = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
+  ]);
+  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
+
+  function isTextEntryTarget(target) {
+    if (!target) return false;
+    const tagName = target.tagName;
+    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' || target.isContentEditable === true;
+  }
+
+  // An element absorbs the key only if it both overflows on the axis being
+  // scrolled and is configured to scroll on that axis. The cheap dimension
+  // test runs first because getComputedStyle forces a style recalc, and this
+  // runs on every keypress. Each axis is read from its own longhand: the
+  // 'overflow' shorthand serializes as two values when the axes differ, which
+  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
+  function canScroll(node, horizontal) {
+    const overflows = horizontal ? node.scrollWidth > node.clientWidth
+                                 : node.scrollHeight > node.clientHeight;
+    if (!overflows) return false;
+    const style = window.getComputedStyle(node);
+    const overflow = horizontal ? style.overflowX : style.overflowY;
+    return overflow === 'auto' || overflow === 'scroll';
+  }
+
+  // Walks up from the event target so nested scrollers keep their behavior.
+  // <body> is included because pages that pin the root height make it the
+  // scroll container.
+  function hasScrollableAncestor(target, horizontal) {
+    let node = target;
+    while (node && node !== document.documentElement) {
+      if (canScroll(node, horizontal)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function rootCanScroll(horizontal) {
+    const scroller = document.scrollingElement || document.documentElement;
+    if (!scroller) return false;
+    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
+    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
+                      : scroller.scrollHeight > window.innerHeight + 1;
+  }
+
+  window.addEventListener('keydown', function(event) {
+    if (!SCROLL_KEYS.has(event.key)) return;
+    if (event.defaultPrevented) return;
+    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
+    // reserved for shortcuts, so none of them are scroll intent.
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+
+    const target = event.target;
+    if (isTextEntryTarget(target)) return;
+
+    // Anything that can still absorb the scroll gets to keep it.
+    const horizontal = HORIZONTAL_KEYS.has(event.key);
+    if (rootCanScroll(horizontal)) return;
+    if (hasScrollableAncestor(target, horizontal)) return;
+
+    event.preventDefault();
+  }, {capture: true, passive: false});
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chronicle &amp; Mind — History × Psychology Microlearning</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&amp;display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -59,7 +822,7 @@
     ::-webkit-scrollbar-track { background: #F2ECE1; }
     ::-webkit-scrollbar-thumb { background: #D1C7B7; border-radius: 9999px; }
   </style>
-</head>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, -apple-system, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.bottom-0{bottom:0px}.bottom-20{bottom:5rem}.right-4{right:1rem}.top-0{top:0px}.left-2\.5{left:0.625rem}.left-3{left:0.75rem}.top-2\.5{top:0.625rem}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-3\.5{height:0.875rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-2\.5{height:0.625rem}.h-36{height:9rem}.h-4{height:1rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-1\/3{width:33.333333%}.w-10{width:2.5rem}.w-3\.5{width:0.875rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-full{width:100%}.w-4{width:1rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.max-w-2xl{max-width:42rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.translate-y-2{--tw-translate-y:0.5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-0\.5{gap:0.125rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-10 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200\/80{border-color:rgb(253 230 138 / 0.8)}.border-gold\/40{border-color:rgb(200 138 46 / 0.4)}.border-indigo-200\/80{border-color:rgb(199 210 254 / 0.8)}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228 / var(--tw-border-opacity, 1))}.border-stone-200\/90{border-color:rgb(231 229 228 / 0.9)}.border-stone-200\/80{border-color:rgb(231 229 228 / 0.8)}.border-stone-300{--tw-border-opacity:1;border-color:rgb(214 211 209 / var(--tw-border-opacity, 1))}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-gold\/20{background-color:rgb(200 138 46 / 0.2)}.bg-goldLight{--tw-bg-opacity:1;background-color:rgb(246 232 206 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-ink{--tw-bg-opacity:1;background-color:rgb(30 28 26 / var(--tw-bg-opacity, 1))}.bg-ink\/60{background-color:rgb(30 28 26 / 0.6)}.bg-parchment{--tw-bg-opacity:1;background-color:rgb(250 247 242 / var(--tw-bg-opacity, 1))}.bg-parchment\/95{background-color:rgb(250 247 242 / 0.95)}.bg-parchmentDark{--tw-bg-opacity:1;background-color:rgb(242 236 225 / var(--tw-bg-opacity, 1))}.bg-black\/30{background-color:rgb(0 0 0 / 0.3)}.bg-histLight\/95{background-color:rgb(249 230 228 / 0.95)}.bg-psychLight\/95{background-color:rgb(229 238 249 / 0.95)}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-ink{--tw-gradient-from:#1E1C1A var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 28 26 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#064E3B\]{--tw-gradient-from:#064E3B var(--tw-gradient-from-position);--tw-gradient-to:rgb(6 78 59 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#090D16\]{--tw-gradient-from:#090D16 var(--tw-gradient-from-position);--tw-gradient-to:rgb(9 13 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#0F172A\]{--tw-gradient-from:#0F172A var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#172554\]{--tw-gradient-from:#172554 var(--tw-gradient-from-position);--tw-gradient-to:rgb(23 37 84 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#1C1917\]{--tw-gradient-from:#1C1917 var(--tw-gradient-from-position);--tw-gradient-to:rgb(28 25 23 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#1C2833\]{--tw-gradient-from:#1C2833 var(--tw-gradient-from-position);--tw-gradient-to:rgb(28 40 51 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#1E1B4B\]{--tw-gradient-from:#1E1B4B var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 27 75 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#1E293B\]{--tw-gradient-from:#1E293B var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 41 59 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#1E3A5F\]{--tw-gradient-from:#1E3A5F var(--tw-gradient-from-position);--tw-gradient-to:rgb(30 58 95 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#292524\]{--tw-gradient-from:#292524 var(--tw-gradient-from-position);--tw-gradient-to:rgb(41 37 36 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#2C1412\]{--tw-gradient-from:#2C1412 var(--tw-gradient-from-position);--tw-gradient-to:rgb(44 20 18 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#31102F\]{--tw-gradient-from:#31102F var(--tw-gradient-from-position);--tw-gradient-to:rgb(49 16 47 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#3B1813\]{--tw-gradient-from:#3B1813 var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 24 19 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-gold{--tw-gradient-from:#C88A2E var(--tw-gradient-from-position);--tw-gradient-to:rgb(200 138 46 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#2B4C7E\]{--tw-gradient-to:rgb(43 76 126 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #2B4C7E var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#0F766E\]{--tw-gradient-to:rgb(15 118 110 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0F766E var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#1E293B\]{--tw-gradient-to:rgb(30 41 59 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1E293B var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#1E3A5F\]{--tw-gradient-to:rgb(30 58 95 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1E3A5F var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#1E3A8A\]{--tw-gradient-to:rgb(30 58 138 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1E3A8A var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#1E40AF\]{--tw-gradient-to:rgb(30 64 175 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #1E40AF var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#262320\]{--tw-gradient-to:rgb(38 35 32 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #262320 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#3730A3\]{--tw-gradient-to:rgb(55 48 163 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #3730A3 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#6B21A8\]{--tw-gradient-to:rgb(107 33 168 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #6B21A8 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#78350F\]{--tw-gradient-to:rgb(120 53 15 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #78350F var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#7C2D12\]{--tw-gradient-to:rgb(124 45 18 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #7C2D12 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#7F1D1D\]{--tw-gradient-to:rgb(127 29 29 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #7F1D1D var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#831843\]{--tw-gradient-to:rgb(131 24 67 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #831843 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-gold{--tw-gradient-to:#C88A2E var(--tw-gradient-to-position)}.to-\[\#0284C7\]{--tw-gradient-to:#0284C7 var(--tw-gradient-to-position)}.to-\[\#1E1C1A\]{--tw-gradient-to:#1E1C1A var(--tw-gradient-to-position)}.to-\[\#1E3A5F\]{--tw-gradient-to:#1E3A5F var(--tw-gradient-to-position)}.to-\[\#2B4C7E\]{--tw-gradient-to:#2B4C7E var(--tw-gradient-to-position)}.to-\[\#334155\]{--tw-gradient-to:#334155 var(--tw-gradient-to-position)}.to-\[\#4F46E5\]{--tw-gradient-to:#4F46E5 var(--tw-gradient-to-position)}.to-\[\#9E3B33\]{--tw-gradient-to:#9E3B33 var(--tw-gradient-to-position)}.to-\[\#B45309\]{--tw-gradient-to:#B45309 var(--tw-gradient-to-position)}.to-\[\#C88A2E\]{--tw-gradient-to:#C88A2E var(--tw-gradient-to-position)}.to-amber-300{--tw-gradient-to:#fcd34d var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-3{padding:0.75rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-24{padding-bottom:6rem}.pt-2{padding-top:0.5rem}.pt-6{padding-top:1.5rem}.pl-9{padding-left:2.25rem}.pr-3{padding-right:0.75rem}.pt-0\.5{padding-top:0.125rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.font-sans{font-family:Inter, system-ui, -apple-system, sans-serif}.font-serif{font-family:Playfair Display, Georgia, serif}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-gold{--tw-text-opacity:1;color:rgb(200 138 46 / var(--tw-text-opacity, 1))}.text-ink{--tw-text-opacity:1;color:rgb(30 28 26 / var(--tw-text-opacity, 1))}.text-inkMuted{--tw-text-opacity:1;color:rgb(87 82 75 / var(--tw-text-opacity, 1))}.text-parchment{--tw-text-opacity:1;color:rgb(250 247 242 / var(--tw-text-opacity, 1))}.text-psych{--tw-text-opacity:1;color:rgb(43 76 126 / var(--tw-text-opacity, 1))}.text-goldLight{--tw-text-opacity:1;color:rgb(246 232 206 / var(--tw-text-opacity, 1))}.text-hist{--tw-text-opacity:1;color:rgb(158 59 51 / var(--tw-text-opacity, 1))}.text-stone-200{--tw-text-opacity:1;color:rgb(231 229 228 / var(--tw-text-opacity, 1))}.text-stone-300{--tw-text-opacity:1;color:rgb(214 211 209 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-card{--tw-shadow:0 10px 30px -10px rgba(30, 28, 26, 0.12);--tw-shadow-colored:0 10px 30px -10px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-200{transition-duration:200ms}.duration-500{transition-duration:500ms}.selection\:bg-gold\/25 *::selection{background-color:rgb(200 138 46 / 0.25)}.selection\:text-ink *::selection{--tw-text-opacity:1;color:rgb(30 28 26 / var(--tw-text-opacity, 1))}.selection\:bg-gold\/25::selection{background-color:rgb(200 138 46 / 0.25)}.selection\:text-ink::selection{--tw-text-opacity:1;color:rgb(30 28 26 / var(--tw-text-opacity, 1))}.placeholder\:text-inkMuted::placeholder{--tw-text-opacity:1;color:rgb(87 82 75 / var(--tw-text-opacity, 1))}.hover\:border-gold\/70:hover{border-color:rgb(200 138 46 / 0.7)}.hover\:bg-gold\/25:hover{background-color:rgb(200 138 46 / 0.25)}.hover\:bg-stone-200:hover{--tw-bg-opacity:1;background-color:rgb(231 229 228 / var(--tw-bg-opacity, 1))}.hover\:bg-stone-800:hover{--tw-bg-opacity:1;background-color:rgb(41 37 36 / var(--tw-bg-opacity, 1))}.hover\:text-ink:hover{--tw-text-opacity:1;color:rgb(30 28 26 / var(--tw-text-opacity, 1))}.hover\:shadow-glow:hover{--tw-shadow:0 8px 24px -4px rgba(200, 138, 46, 0.28);--tw-shadow-colored:0 8px 24px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-gold:focus{--tw-border-opacity:1;border-color:rgb(200 138 46 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:translate-x-0\.5{--tw-translate-x:0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-psych{--tw-text-opacity:1;color:rgb(43 76 126 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-64{width:16rem}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:items-center{align-items:center}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-7{padding:1.75rem}.sm\:p-5{padding:1.25rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:bottom-6{bottom:1.5rem}.md\:flex{display:flex}.md\:hidden{display:none}.md\:w-64{width:16rem}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:pb-12{padding-bottom:3rem}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style></head>
 <body class="min-h-screen flex flex-col font-sans antialiased selection:bg-gold/25 selection:text-ink">
 
   <!-- Top Navigation & Gamification Header -->
@@ -69,23 +832,26 @@
       <button type="button" onclick="navigateTo('explore')" class="flex items-center gap-3 text-left group">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-ink via-[#2B4C7E] to-gold flex items-center justify-center text-parchment shadow-sm group-hover:scale-105 transition-transform">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
           </svg>
         </div>
         <div>
           <div class="font-serif text-lg sm:text-xl font-bold tracking-tight text-ink leading-none">Chronicle &amp; Mind</div>
-          <div class="text-[11px] font-medium text-inkMuted mt-0.5">History &times; Psychology Microlearning</div>
+          <div class="text-[11px] font-medium text-inkMuted mt-0.5">History × Psychology Microlearning</div>
         </div>
       </button>
 
       <!-- Desktop View Switcher -->
       <nav class="hidden md:flex items-center bg-parchmentDark p-1 rounded-xl border border-stone-200">
-        <button id="nav-explore-desktop" onclick="navigateTo('explore')" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">
+        <button id="nav-explore-desktop" onclick="navigateTo('explore')" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-parchment text-ink shadow-2xs transition-all">
           Learning Paths
         </button>
-        <button id="nav-vault-desktop" onclick="navigateTo('vault')" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5">
+        <button id="nav-lab-desktop" onclick="navigateTo('lab')" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-inkMuted hover:text-ink transition-all">
+          Forgetting Curve Lab
+        </button>
+        <button id="nav-vault-desktop" onclick="navigateTo('vault')" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-inkMuted hover:text-ink transition-all flex items-center gap-1.5">
           <span>Collection Vault</span>
-          <span id="vault-badge-desktop" class="text-xs px-1.5 py-0.5 rounded-full bg-gold/20 text-ink font-bold">0/26</span>
+          <span id="vault-badge-desktop" class="text-xs px-1.5 py-0.5 rounded-full bg-gold/20 text-ink font-bold">0/45</span>
         </button>
       </nav>
 
@@ -96,9 +862,9 @@
           <span id="header-streak">1d</span>
         </div>
 
-        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200/80 text-xs font-bold text-psych" title="Scholar Experience Points">
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200/80 text-xs font-bold text-psych" title="Scholar Experience Points &amp; Level">
           <span>✦</span>
-          <span id="header-xp">0 XP</span>
+          <span id="header-xp">0 XP · Lv 1</span>
         </div>
 
         <button type="button" onclick="openSparkModal()" class="px-3 py-1.5 rounded-xl bg-goldLight hover:bg-gold/25 border border-gold/40 text-xs font-bold text-ink transition-colors flex items-center gap-1.5" title="60-Second Insight Spark">
@@ -108,7 +874,7 @@
 
         <button type="button" onclick="downloadAppHTML('index.html')" class="px-3 py-1.5 rounded-xl bg-ink hover:bg-stone-800 text-parchment text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm" title="Save as index.html for Cloudflare public/index.html">
           <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
           </svg>
           <span>Save index.html</span>
         </button>
@@ -120,18 +886,24 @@
   <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 pb-24 md:pb-12"></main>
 
   <!-- Mobile Bottom Navigation -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-parchment/95 backdrop-blur-md border-t border-stone-200 px-3 py-2 flex items-center justify-around">
-    <button id="nav-explore-mobile" onclick="navigateTo('explore')" class="flex flex-col items-center justify-center gap-0.5 w-1/2 py-1 rounded-xl transition-colors">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-parchment/95 backdrop-blur-md border-t border-stone-200 px-2 py-2 flex items-center justify-around">
+    <button id="nav-explore-mobile" onclick="navigateTo('explore')" class="flex flex-col items-center justify-center gap-0.5 w-1/3 py-1 rounded-xl transition-colors text-ink font-bold">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
       </svg>
       <span class="text-xs font-semibold">Paths</span>
     </button>
-    <button id="nav-vault-mobile" onclick="navigateTo('vault')" class="flex flex-col items-center justify-center gap-0.5 w-1/2 py-1 rounded-xl transition-colors relative">
+    <button id="nav-lab-mobile" onclick="navigateTo('lab')" class="flex flex-col items-center justify-center gap-0.5 w-1/3 py-1 rounded-xl transition-colors text-inkMuted">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
       </svg>
-      <span class="text-xs font-semibold">Vault (<span id="vault-badge-mobile">0/26</span>)</span>
+      <span class="text-xs font-semibold">Curve Lab</span>
+    </button>
+    <button id="nav-vault-mobile" onclick="navigateTo('vault')" class="flex flex-col items-center justify-center gap-0.5 w-1/3 py-1 rounded-xl transition-colors text-inkMuted">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+      </svg>
+      <span class="text-xs font-semibold">Vault (<span id="vault-badge-mobile">0/45</span>)</span>
     </button>
   </nav>
 
@@ -401,6 +1173,41 @@
           <circle cx="135" cy="72" r="5" fill="#FDE68A"/>
           <circle cx="215" cy="72" r="5" fill="#FDE68A"/>
           <text x="160" y="135" text-anchor="middle" fill="#D1FAE5" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">MEMORY TRACES &amp; RECONSTRUCTION</text>
+        </svg>`,
+
+        // Historical Theme Artwork Keys
+        hist_republic: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#3B1813] via-[#7C2D12] to-[#C88A2E] p-3">
+          <line x1="70" y1="36" x2="250" y2="36" stroke="#FDE68A" stroke-width="3"/>
+          <rect x="85" y="42" width="14" height="54" fill="#FAF7F2" opacity="0.85"/>
+          <rect x="130" y="42" width="14" height="54" fill="#FAF7F2" opacity="0.85"/>
+          <rect x="176" y="42" width="14" height="54" fill="#FAF7F2" opacity="0.85"/>
+          <rect x="221" y="42" width="14" height="54" fill="#FAF7F2" opacity="0.85"/>
+          <line x1="65" y1="100" x2="255" y2="100" stroke="#FDE68A" stroke-width="3"/>
+          <text x="160" y="134" text-anchor="middle" fill="#FDE68A" font-family="Georgia, serif" font-size="10" letter-spacing="1.8">CIVIC VIRTUE &amp; INSTITUTIONS</text>
+        </svg>`,
+        hist_voyage: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E3A5F] to-[#B45309] p-3">
+          <path d="M55 92 Q110 76 160 92 T265 92" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+          <polygon points="160,30 194,78 160,78" fill="#FDE68A" opacity="0.9"/>
+          <polygon points="154,38 154,78 128,78" fill="#FAF7F2" opacity="0.75"/>
+          <text x="160" y="134" text-anchor="middle" fill="#F6E8CE" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.8">LOGISTICS, ROUTES &amp; ENDURANCE</text>
+        </svg>`,
+        hist_science: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#0F766E] to-[#1E3A5F] p-3">
+          <circle cx="160" cy="66" r="32" fill="none" stroke="#6EE7B7" stroke-width="2"/>
+          <circle cx="160" cy="66" r="14" fill="#FDE68A" opacity="0.85"/>
+          <line x1="115" y1="66" x2="205" y2="66" stroke="#FAF7F2" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <line x1="160" y1="24" x2="160" y2="108" stroke="#FAF7F2" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="160" y="134" text-anchor="middle" fill="#D1FAE5" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.8">EMPIRICAL BREAKTHROUGHS</text>
+        </svg>`,
+        hist_siege: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1C1917] via-[#7F1D1D] to-[#B45309] p-3">
+          <path d="M55 96 L115 44 L165 76 L215 36 L265 96 Z" fill="none" stroke="#FDE68A" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="215" cy="36" r="5" fill="#F87171"/>
+          <text x="160" y="134" text-anchor="middle" fill="#FDE68A" font-family="Georgia, serif" font-size="10" letter-spacing="1.8">STRATEGY, TERRAIN &amp; OVERREACH</text>
+        </svg>`,
+        hist_cosmos: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#090D16] via-[#1E293B] to-[#2B4C7E] p-3">
+          <circle cx="212" cy="54" r="20" fill="#FDE68A" opacity="0.85"/>
+          <path d="M72 92 Q138 42 194 60" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <polygon points="84,84 102,78 94,95" fill="#FAF7F2"/>
+          <text x="160" y="134" text-anchor="middle" fill="#BAE6FD" font-family="monospace" font-size="10" letter-spacing="1.8">INGENUITY UNDER CONSTRAINTS</text>
         </svg>`
       };
       return svgs[key] || svgs.nero_1;
@@ -408,21 +1215,21 @@
 
     /**
      * ============================================================================
-     * COMPLETE CURRICULUM DATA (26 STORIES ACROSS HISTORY & PSYCHOLOGY)
+     * COMPLETE CURRICULUM DATA (HISTORY & PSYCHOLOGY TRACKS)
      * ============================================================================
      */
     const PATHS = [
       {
         id: 'history',
         label: 'History Track',
-        title: 'Turning Points & Minds Behind Them',
-        description: 'Explore pivotal moments in world history through the psychological forces—fear, charisma, groupthink, and hubris—that shaped them.'
+        title: 'Turning Points & Enduring Lessons',
+        description: 'Explore pivotal moments in world history—from civic restraint and nonviolent strategy to medical breakthroughs, logistics, and crisis ingenuity.'
       },
       {
         id: 'psychology',
         label: 'Psychology Track',
         title: 'Effects, Paradoxes & Landmark Studies',
-        description: 'Step inside 23 classic experiments, cognitive biases, and psychological paradoxes that reveal how humans perceive, decide, remember, and conform.'
+        description: 'Step inside classic experiments, cognitive biases, and psychological paradoxes that reveal how humans perceive, decide, remember, and conform.'
       }
     ];
 
@@ -1871,6 +2678,1285 @@
           statValue: '95 / 100',
           lore: 'Formulated Cognitive Dissonance Theory, explaining how the drive for internal consistency shapes beliefs, rationalization, and attitude change.'
         }
+      },
+
+      {
+        id: 'cincinnatus-dictatorship',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Civic Restraint & Power',
+        title: 'Cincinnatus Resigns the Dictatorship',
+        subtitle: '458 BCE • Called from his plow to save Rome, he defeated an army in days and gave back absolute power.',
+        duration: '4 min',
+        xp: 110,
+        slides: [
+          {
+            heading: 'A Republic Trapped on Mount Algidus',
+            art: 'hist_republic',
+            body: 'In 458 BCE, the Roman consul Minucius and his army were surrounded by the Aequi on Mount Algidus. Facing catastrophe, the Roman Senate invoked its constitutional emergency office—Dictator—and dispatched envoys across the Tiber to summon Lucius Quinctius Cincinnatus, whom they found plowing his modest four-acre farm.',
+            keyPoint: 'Early Rome designed the dictatorship as a temporary, six-month emergency tool—never a permanent throne.'
+          },
+          {
+            heading: 'Victory in Sixteen Days',
+            art: 'hist_siege',
+            body: 'Cincinnatus accepted the toga, marshaled every able-bodied citizen in Rome, marched through the night, and encircled the besieging Aequi before dawn. The enemy surrendered the next morning.',
+            keyPoint: 'Decisive speed and clear command can resolve an acute crisis without sprawling bureaucracy.'
+          },
+          {
+            heading: 'Returning to the Plow',
+            art: 'hist_republic',
+            body: 'Though entitled to rule unchecked for six full months, Cincinnatus disbanded the army, resigned the dictatorship after just fifteen days, and walked back to his farm. Centuries later, George Washington modeled his own voluntary retirement on Cincinnatus.',
+            keyPoint: 'Lesson: Voluntary limits on emergency authority protect republics when crises tempt leaders to stay in control.',
+            deepDive: {
+              tag: 'Primary Source • Livy',
+              title: 'Livy on Civic Virtue Over Ambition',
+              paragraphs: [
+                'Roman historian Livy recorded the episode in Book III of Ab Urbe Condita as the supreme moral contrast between public duty and private greed.',
+                'In 1783, Revolutionary War officers named the Society of the Cincinnati after him to honor citizen-soldiers who laid down arms once liberty was secured.'
+              ],
+              quote: '“He laid down the dictatorship on the sixteenth day, having received it for six months, and returned to his oxen and his small ancestral farm.” — Livy, History of Rome (3.29)'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'Why did Cincinnatus become an enduring model of republican leadership?',
+            options: [
+              'He voluntarily resigned absolute emergency power after 15 days once the crisis ended',
+              'He extended his dictatorship for twenty years to rebuild Rome',
+              'He abolished the Roman Senate permanently'
+            ],
+            correctIndex: 0,
+            explanation: 'Walking away from unchecked power proved that constitutional norms mattered more than personal rule.'
+          }
+        ],
+        card: {
+          id: 'card-cincinnatus',
+          name: 'Lucius Quinctius Cincinnatus',
+          epithet: 'The Citizen Dictator',
+          era: 'c. 519 – 430 BCE • Roman Statesman',
+          domain: 'History',
+          rarity: 'Legendary',
+          art: 'hist_republic',
+          statLabel: 'Civic Restraint',
+          statValue: '99 / 100',
+          lore: 'Left his plow to rescue a trapped Roman army in 458 BCE, then voluntarily surrendered absolute power fifteen days later.'
+        }
+      },
+
+      {
+        id: 'salt-march-moral-leverage',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Nonviolent Strategy',
+        title: 'The Salt March & Moral Leverage',
+        subtitle: '1930 • How walking 240 miles to pick up sea salt shook the legitimacy of an empire.',
+        duration: '5 min',
+        xp: 115,
+        slides: [
+          {
+            heading: 'Taxing a Biological Necessity',
+            art: 'hist_voyage',
+            body: 'Under the British Salt Act of 1882, Indians were forbidden from collecting or selling salt—an essential mineral in a tropical climate—and forced to buy heavily taxed British salt. Critics initially mocked Mahatma Gandhi’s choice of salt as trivial compared to constitutional demands.',
+            keyPoint: 'A grievance felt daily by every rich and poor household unites a diverse nation far better than abstract slogans.'
+          },
+          {
+            heading: '240 Miles to Dandi',
+            art: 'cleo_3',
+            body: 'On March 12, 1930, Gandhi set out from Sabarmati Ashram with 78 trained marchers on a 24-day, 240-mile trek to the coastal village of Dandi. Tens of thousands joined along the route while global journalists wired daily dispatches to London and New York.',
+            keyPoint: 'Pacing a campaign publicly builds unstoppable momentum and international moral visibility.'
+          },
+          {
+            heading: 'A Pinch of Natural Salt',
+            art: 'hist_republic',
+            body: 'On April 6, Gandhi scooped natural salt from the mud at Dandi, sparking millions across India to make salt peacefully. When colonial police beat nonviolent marchers at the Dharasana Salt Works while they refused to raise a hand in defense, British moral authority collapsed worldwide.',
+            keyPoint: 'Lesson: Symbolic, nonviolent defiance around an accessible everyday issue exposes unjust power more effectively than armed confrontation.',
+            deepDive: {
+              tag: 'Strategic Nonviolence',
+              title: 'Why Salt Was a Masterstroke of Political Framing',
+              paragraphs: [
+                'By framing independence around a staple every peasant cooked with daily, Gandhi turned British monopoly law into an unmistakable symbol of exploitation.',
+                'International press coverage of disciplined nonviolence shifted public opinion inside Britain itself, paving the way for the Gandhi–Irwin Pact.'
+              ],
+              quote: '“Next to air and water, salt is perhaps the greatest necessity of life.” — Mahatma Gandhi (1930)'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'Why was salt such an effective focal point for Gandhi’s 1930 campaign?',
+            options: [
+              'Every Indian needed salt daily, making the British monopoly tax an immediately understood injustice',
+              'Salt was only used by wealthy merchants in Bombay',
+              'The British government had already repealed the salt tax'
+            ],
+            correctIndex: 0,
+            explanation: 'Connecting political freedom to a universal daily necessity mobilized millions across class and regional lines.'
+          }
+        ],
+        card: {
+          id: 'card-gandhi-salt',
+          name: 'Mahatma Gandhi (Dandi March)',
+          epithet: 'Architect of Satyagraha',
+          era: '1930 • Indian Independence Movement',
+          domain: 'History',
+          rarity: 'Legendary',
+          art: 'hist_voyage',
+          statLabel: 'Moral Leverage',
+          statValue: '98 / 100',
+          lore: 'Turned a 240-mile walk to the sea and a pinch of untaxed salt into a global turning point in nonviolent civil resistance.'
+        }
+      },
+
+      {
+        id: 'printing-press-cascades',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Information Networks',
+        title: 'The Printing Press & Information Cascades',
+        subtitle: 'c. 1440s–1517 • How movable metal type slashed the cost of copying ideas and remade Europe.',
+        duration: '4 min',
+        xp: 105,
+        slides: [
+          {
+            heading: 'From Monastic Scriptoria to Mainz',
+            art: 'nero_3',
+            body: 'Before the 1440s, reproducing a single book in Europe required months of painstaking hand-copying by scribes, keeping literacy rare and centralized. In Mainz, goldsmith Johannes Gutenberg combined reusable metal movable type, oil-based ink, and a converted screw press.',
+            keyPoint: 'Standardized, interchangeable parts transformed text from a luxury artifact into a scalable medium.'
+          },
+          {
+            heading: 'The 1517 Viral Pamphlet Explosion',
+            art: 'hist_republic',
+            body: 'Within fifty years, presses operated in over 200 European cities, printing millions of volumes. When Martin Luther wrote his 95 Theses in 1517, printers translated and distributed vernacular pamphlets across Germany in two weeks—outpacing every traditional censorship bottleneck.',
+            keyPoint: 'When distribution speed outruns gatekeepers, localized debates ignite continent-wide information cascades.'
+          },
+          {
+            heading: 'Fueling the Scientific Revolution',
+            art: 'hist_science',
+            body: 'Beyond religious upheaval, accurate printed tables, anatomical drawings, and star charts meant scholars no longer lost decades correcting scribal copying errors—allowing science to compound cumulatively across generations.',
+            keyPoint: 'Lesson: Lowering the cost of copying and verifying information accelerates social and scientific change faster than incumbents expect.',
+            deepDive: {
+              tag: 'Media History',
+              title: 'The Economics of Cheap Reproduction',
+              paragraphs: [
+                'Historian Elizabeth Eisenstein documented how print created "fixity"—preserving astronomical tables and botanical illustrations intact across thousands of copies.',
+                'Once ideas could survive in thousands of households simultaneously, suppressing a single manuscript could no longer erase a movement.'
+              ],
+              quote: '“It is a press, certainly, but a press from which shall flow in inexhaustible streams...” — Attributed to Johannes Gutenberg'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'How did Gutenberg’s printing press change the spread of ideas in early modern Europe?',
+            options: [
+              'It slashed reproduction costs and allowed pamphlets and scientific tables to spread faster than censors could contain them',
+              'It restricted books exclusively to royal libraries',
+              'It replaced all spoken languages with Latin'
+            ],
+            correctIndex: 0,
+            explanation: 'Cheap, rapid reproduction enabled both mass pamphlet debates and reliable scientific data sharing.'
+          }
+        ],
+        card: {
+          id: 'card-gutenberg',
+          name: 'Johannes Gutenberg',
+          epithet: 'Catalyst of Movable Type',
+          era: 'c. 1400 – 1468 • Mainz Inventor',
+          domain: 'History',
+          rarity: 'Legendary',
+          art: 'nero_3',
+          statLabel: 'Information Velocity',
+          statValue: '99 / 100',
+          lore: 'Engineered movable metal type and oil-based printing in Mainz, triggering an information revolution across religion, literacy, and science.'
+        }
+      },
+
+      {
+        id: 'berlin-airlift-resolve',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Logistics & Restraint',
+        title: 'The Berlin Airlift: Logistics Over Escalation',
+        subtitle: '1948–1949 • Keeping two million citizens fed from the sky for 15 months without firing a shot.',
+        duration: '5 min',
+        xp: 110,
+        slides: [
+          {
+            heading: 'A City Cut Off Behind the Iron Curtain',
+            art: 'cuba_1',
+            body: 'In June 1948, the Soviet Union blocked all rail, road, and canal access into West Berlin—located 100 miles inside Soviet-occupied East Germany—hoping starvation and winter cold would force Western Allies to abandon the city.',
+            keyPoint: 'Advisors warned President Truman that forcing an armed convoy down the autobahn risked triggering World War III.'
+          },
+          {
+            heading: 'A Plane Landing Every 45 Seconds',
+            art: 'hist_voyage',
+            body: 'Instead of retreating or shooting, Allied commanders launched Operation Vittles: a round-the-clock aerial bridge. Under General William Tunner’s precision scheduling, C-47 and C-54 cargo planes landed at Tempelhof Airport every 45 seconds at peak tempo—delivering 2.3 million tons of coal, flour, and medicine.',
+            keyPoint: 'Industrial-scale logistics turned three narrow air corridors into a lifeline.'
+          },
+          {
+            heading: 'The Candy Bomber & Coercion’s Failure',
+            art: 'cuba_4',
+            body: 'Pilot Gail Halvorsen even dropped miniature handkerchief parachutes filled with chocolate to Berlin children, winning lasting goodwill. Seeing West Berlin thriving rather than starving, Moscow lifted the blockade in May 1949.',
+            keyPoint: 'Lesson: Patient, logistical resolve can defeat coercion without triggering catastrophic escalation.',
+            deepDive: {
+              tag: 'Cold War Strategy',
+              title: 'The Math Behind Keeping West Berlin Alive',
+              paragraphs: [
+                'Planners calculated West Berlin required at least 4,500 tons of supplies daily just to survive—a tonnage skeptics initially deemed impossible by air.',
+                'By standardizing flight altitudes, strict 3-minute separation intervals, and rapid ground unloading crews, airlift tonnage eventually surpassed pre-blockade rail deliveries.'
+              ],
+              quote: '“We were determined to stay in Berlin, and we proved we could supply a major city solely from the air.” — General Lucius D. Clay'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'How did the Western Allies respond to the 1948 Soviet blockade of West Berlin without starting a war?',
+            options: [
+              'They organized a continuous 15-month aerial supply bridge delivering food and coal around the clock',
+              'They evacuated all two million residents to Paris',
+              'They launched an immediate armored invasion of Moscow'
+            ],
+            correctIndex: 0,
+            explanation: 'The Berlin Airlift neutralized the blockade through logistical endurance rather than military escalation.'
+          }
+        ],
+        card: {
+          id: 'card-berlin-airlift',
+          name: 'The Berlin Airlift Crews',
+          epithet: 'Lifeline Across the Sky',
+          era: '1948 – 1949 • Operation Vittles',
+          domain: 'History',
+          rarity: 'Epic',
+          art: 'hist_voyage',
+          statLabel: 'Logistical Endurance',
+          statValue: '96 / 100',
+          lore: 'Flew over 277,000 sorties to sustain two million West Berliners for 15 months, defeating a blockade without firing a shot.'
+        }
+      },
+
+      {
+        id: 'treaty-of-westphalia',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Diplomacy & Coexistence',
+        title: 'The Treaty of Westphalia & Rules of Coexistence',
+        subtitle: '1648 • How Europe ended thirty years of ruinous religious war by inventing modern sovereignty.',
+        duration: '4 min',
+        xp: 105,
+        slides: [
+          {
+            heading: 'A Continent Bleeds for Thirty Years',
+            art: 'hist_siege',
+            body: 'From 1618 to 1648, the Thirty Years’ War devastated Central Europe. What began as a religious clash between Protestant and Catholic states spiraled into mercenary brutality, famine, and plague that killed up to a third of Germany’s population.',
+            keyPoint: 'When every side demands total ideological victory, prolonged war destroys the very lands everyone fights to rule.'
+          },
+          {
+            heading: 'The Twin Congresses of Münster and Osnabrück',
+            art: 'cuba_2',
+            body: 'With no single empire able to crush the rest, over 100 delegations negotiated for four years across two neutral Westphalian cities—pioneering multilateral diplomacy where rival powers met as legal equals.',
+            keyPoint: 'Structured diplomatic forums allow bitter rivals to trade concrete compromises instead of ultimatums.'
+          },
+          {
+            heading: 'Sovereignty & Non-Interference',
+            art: 'hist_republic',
+            body: 'The Peace of Westphalia established a foundational principle of international order: each sovereign state holds authority within its own borders without outside armies dictating its internal religion or governance.',
+            keyPoint: 'Lesson: Even deeply entrenched ideological conflicts eventually require practical rules of coexistence when total victory proves ruinous.',
+            deepDive: {
+              tag: 'International Relations',
+              title: 'Why 1648 Still Shapes Global Maps',
+              paragraphs: [
+                'Political scientists use "Westphalian sovereignty" to describe a world of territorial states recognizing mutual legal boundaries rather than universal religious empires.',
+                'The treaties also formalized religious toleration protections for minority communities within German principalities.'
+              ],
+              quote: '“There shall be a Christian and Universal Peace, and a perpetual, true, and sincere Amity...” — Treaty of Münster (1648)'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'What core principle did the 1648 Peace of Westphalia establish to end the Thirty Years’ War?',
+            options: [
+              'Territorial state sovereignty and non-interference in neighboring states’ internal religious affairs',
+              'A single absolute monarch ruling all of Europe',
+              'The abolition of all diplomatic treaties'
+            ],
+            correctIndex: 0,
+            explanation: 'Recognizing mutual sovereignty allowed rival religious powers to coexist without perpetual crusade.'
+          }
+        ],
+        card: {
+          id: 'card-westphalia',
+          name: 'The Westphalian Envoys',
+          epithet: 'Architects of Sovereignty',
+          era: '1648 • Münster & Osnabrück',
+          domain: 'History',
+          rarity: 'Rare',
+          art: 'hist_republic',
+          statLabel: 'Diplomatic Architecture',
+          statValue: '92 / 100',
+          lore: 'Ended the devastating Thirty Years’ War through multilateral negotiation, establishing the modern framework of state sovereignty.'
+        }
+      },
+
+      {
+        id: 'hannibal-crossing-alps',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Tactics vs. Grand Strategy',
+        title: 'Hannibal Crossing the Alps',
+        subtitle: '218 BCE • Why tactical genius on the battlefield cannot overcome broken supply lines and strategy.',
+        duration: '5 min',
+        xp: 110,
+        slides: [
+          {
+            heading: 'The Impossible Autumn March',
+            art: 'hist_siege',
+            body: 'Rome expected Carthaginian general Hannibal Barca to defend Spain or wait for a sea invasion. Instead, in autumn 218 BCE, Hannibal marched tens of thousands of infantry, cavalry, and 37 war elephants across the snow-choked Alps—descending into northern Italy in a daring strategic surprise.',
+            keyPoint: 'Doing what an opponent deems logistically impossible shatters their defensive assumptions.'
+          },
+          {
+            heading: 'Tactical Masterpieces at Cannae',
+            art: 'cleo_3',
+            body: 'Hannibal crushed Roman armies at Trebia, Lake Trasimene, and Cannae (216 BCE), where his double-envelopment maneuver annihilated a numerically superior Roman force in a single afternoon—still studied in military academies today.',
+            keyPoint: 'Superior maneuver and psychological deception can defeat a larger army on the day of battle.'
+          },
+          {
+            heading: 'Winning Battles, Losing the War',
+            art: 'curse_maze',
+            body: 'Yet Hannibal lacked siege engines to take Rome itself, received scant reinforcements from Carthage, and watched Rome’s Italian allies remain largely loyal. Rome avoided pitched battles, rebuilt new legions, and struck Carthage’s homeland—defeating Hannibal at Zama in 202 BCE.',
+            keyPoint: 'Lesson: Tactical brilliance and shock value do not guarantee strategic victory if supply lines and political goals remain misaligned.',
+            deepDive: {
+              tag: 'Strategic Theory',
+              title: 'Maharbal’s Famous Rebuke to Hannibal',
+              paragraphs: [
+                'According to Livy, Hannibal’s cavalry commander Maharbal urged an immediate march on Rome after Cannae. When Hannibal hesitated, Maharbal famously replied: "You know how to win a victory, Hannibal, but not how to use it."',
+                'Rome’s institutional depth allowed it to absorb catastrophic losses while starving Hannibal of replacements.'
+              ],
+              quote: '“Vincere scis, Hannibal, victoria uti nescis.” — Livy (22.51)'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'Why did Hannibal ultimately lose the Second Punic War despite winning brilliant battles like Cannae?',
+            options: [
+              'He lacked siege capacity, steady reinforcements, and political fracturing among Rome’s Italian allies',
+              'He never managed to cross the Alps into Italy',
+              'Rome surrendered immediately after Lake Trasimene'
+            ],
+            correctIndex: 0,
+            explanation: 'Without siege capability or sustained logistics, tactical victories could not force Rome’s political collapse.'
+          }
+        ],
+        card: {
+          id: 'card-hannibal',
+          name: 'Hannibal Barca',
+          epithet: 'Master of Double Envelopment',
+          era: '247 – c. 181 BCE • Carthaginian General',
+          domain: 'History',
+          rarity: 'Epic',
+          art: 'hist_siege',
+          statLabel: 'Tactical Genius',
+          statValue: '96 / 100',
+          lore: 'Led an army and war elephants over the Alps and engineered the encirclement at Cannae—a timeless lesson in tactics versus grand strategy.'
+        }
+      },
+
+      {
+        id: 'fall-of-constantinople',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Disruptive Technology',
+        title: "The Fall of Constantinople's Walls",
+        subtitle: '1453 • How giant gunpowder cannons and ships hauled overland toppled a thousand-year fortress.',
+        duration: '5 min',
+        xp: 110,
+        slides: [
+          {
+            heading: 'A Millennium Behind the Theodosian Walls',
+            art: 'hist_siege',
+            body: 'For over a thousand years, Constantinople’s triple-layered Theodosian Walls and a massive iron chain across the Golden Horn harbor had repelled more than twenty sieges, preserving the Byzantine Empire.',
+            keyPoint: 'A defense that works for centuries breeds dangerous confidence that old walls will hold forever.'
+          },
+          {
+            heading: 'Urban’s Bombard & Ships Over the Hill',
+            art: 'hist_voyage',
+            body: 'In April 1453, 21-year-old Ottoman Sultan Mehmed II arrived with massive bronze gunpowder cannons—including a 27-foot bombard capable of hurling 1,200-pound stone balls—and 70 warships hauled across greased wooden logs over a hill behind Galata to bypass the harbor chain.',
+            keyPoint: 'Combining breakthrough firepower with lateral geometry neutralizes static defenses.'
+          },
+          {
+            heading: 'End of the Middle Ages',
+            art: 'nero_1',
+            body: 'On May 29, 1453, after 53 days of bombardment, Ottoman troops breached the shattered stone walls. Across Europe, monarchs realized high medieval stone castles were obsolete overnight—ushering in low, angled star forts and the gunpowder age.',
+            keyPoint: 'Lesson: Defenses built for yesterday’s threats can fail abruptly when technology and geometry change the rules.',
+            deepDive: {
+              tag: 'Military & Urban History',
+              title: 'How Gunpowder Reshaped Sovereignty',
+              paragraphs: [
+                'Before heavy siege artillery, rebellious local barons could hold out inside stone castles for years. Once royal treasuries fielded gunpowder cannons, centralized states gained a decisive edge.',
+                'Fleeing Byzantine scholars also carried Greek manuscripts to Italy, accelerating the Renaissance.'
+              ],
+              quote: '“Nothing in the world was ever built to withstand such thunderbolts of stone.” — Eyewitness Chronicle of 1453'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'How did Sultan Mehmed II bypass the heavy iron chain blocking Constantinople’s Golden Horn harbor?',
+            options: [
+              'He transported around 70 ships overland across greased wooden rollers into the harbor behind the chain',
+              'He waited ten years for the harbor to freeze solid',
+              'He dug an underwater tunnel beneath the Bosporus'
+            ],
+            correctIndex: 0,
+            explanation: 'Hauling ships overland bypassed the naval barrier and forced defenders to stretch thin across two fronts.'
+          }
+        ],
+        card: {
+          id: 'card-mehmed-1453',
+          name: 'Constantinople 1453',
+          epithet: 'Dawn of the Gunpowder Age',
+          era: 'May 29, 1453 • End of Byzantium',
+          domain: 'History',
+          rarity: 'Epic',
+          art: 'hist_siege',
+          statLabel: 'Disruptive Innovation',
+          statValue: '94 / 100',
+          lore: 'Showed how heavy artillery and creative flanking shattered fortifications that had stood unconquered for a millennium.'
+        }
+      },
+
+      {
+        id: 'meiji-restoration',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Strategic Adaptation',
+        title: 'The Meiji Restoration: Reinventing a Nation',
+        subtitle: '1868 • How Japan dismantled feudalism in one generation to avoid colonization.',
+        duration: '5 min',
+        xp: 115,
+        slides: [
+          {
+            heading: 'Black Ships in Edo Bay',
+            art: 'hist_voyage',
+            body: 'After over two centuries of Sakoku isolation under the Tokugawa shogunate, Japan was jolted in 1853 when Commodore Matthew Perry’s steam-powered "Black Ships" forced unequal trade treaties—exposing how far Japan’s feudal military lagged behind industrial powers.',
+            keyPoint: 'External shocks force a stark choice: cling to familiar traditions and lose autonomy, or adapt rapidly.'
+          },
+          {
+            heading: 'The Iwakura Mission & Selective Borrowing',
+            art: 'cleo_2',
+            body: 'In 1868, reformist samurai restored power to Emperor Meiji and dispatched the Iwakura Mission around the world to study Western factories, railways, constitutions, schools, and navies—adopting best practices from Britain, Germany, France, and the United States.',
+            keyPoint: 'Pragmatic learners study the best models globally rather than copying blindly from a single source.'
+          },
+          {
+            heading: 'From Feudal Domains to Industrial Power',
+            art: 'hist_republic',
+            body: 'Within three decades, Japan abolished feudal domains, introduced universal public education, built telegraph and rail networks, and renegotiated its unequal treaties—becoming the first non-Western nation to industrialize on its own terms.',
+            keyPoint: 'Lesson: Pragmatic adaptation—borrowing what works while preserving social cohesion—turns vulnerability into strength.',
+            deepDive: {
+              tag: 'Comparative Modernization',
+              title: 'The Charter Oath of 1868',
+              paragraphs: [
+                'Emperor Meiji’s 1868 Charter Oath explicitly declared: "Knowledge shall be sought throughout the world so as to strengthen the foundation of imperial rule."',
+                'By investing heavily in universal literacy and technical universities early, Japan built domestic engineering talent capable of running its own industries.'
+              ],
+              quote: '“Knowledge shall be sought throughout the world so as to strengthen the foundation of imperial rule.” — Charter Oath (April 1868)'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'What strategy enabled Meiji Japan to modernize rapidly after 1868 without being colonized?',
+            options: [
+              'Dismantling feudal barriers, investing in universal education, and systematically adopting global industrial practices',
+              'Banning all foreign books, railways, and telegraphs until 1950',
+              'Refusing to reform its samurai class structure'
+            ],
+            correctIndex: 0,
+            explanation: 'Deliberate institutional reform and global benchmarking transformed Japan into an industrial power in a single generation.'
+          }
+        ],
+        card: {
+          id: 'card-meiji',
+          name: 'The Meiji Reformers',
+          epithet: 'Architects of Rapid Renewal',
+          era: '1868 – 1912 • Modern Japan',
+          domain: 'History',
+          rarity: 'Epic',
+          art: 'hist_republic',
+          statLabel: 'Adaptive Velocity',
+          statValue: '96 / 100',
+          lore: 'Transformed Japan from a closed feudal shogunate into a modern industrial nation in a single generation through pragmatic global learning.'
+        }
+      },
+
+      {
+        id: 'napoleon-1812-russia',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Overextension & Logistics',
+        title: "Napoleon's 1812 Invasion of Russia",
+        subtitle: '1812 • How overstretched supply lines and hollow victories shattered the Grande Armée.',
+        duration: '5 min',
+        xp: 120,
+        slides: [
+          {
+            heading: 'Half a Million Men Cross the Niemen',
+            art: 'hist_siege',
+            body: 'In June 1812, Emperor Napoleon Bonaparte assembled the largest European army ever seen—over 600,000 troops from across his empire—to force Tsar Alexander I back into his Continental System blockade. Napoleon expected a quick border victory within twenty days.',
+            keyPoint: 'Past victories can breed overconfidence that speed alone will conquer vast geography.'
+          },
+          {
+            heading: 'Scorched Earth & An Empty Capital',
+            art: 'nero_1',
+            body: 'Russian commanders refused a decisive early battle, retreating deeper into the interior while burning crops and bridges. Even after the bloody Battle of Borodino, Napoleon entered Moscow in September only to find the city largely abandoned and ablaze—and Tsar Alexander refusing to negotiate.',
+            keyPoint: 'Capturing a symbolic trophy means nothing if the opponent still controls the strategic endgame.'
+          },
+          {
+            heading: 'Minard’s Chart of Collapse',
+            art: 'ebb_2',
+            body: 'Running out of fodder, medicine, and winter gear hundreds of miles from friendly depots, Napoleon ordered a retreat in October. Typhus, starvation, Cossack raids, and sub-zero frost reduced the Grande Armée to a fraction of its size—immortalized in Charles Minard’s famous statistical flow map.',
+            keyPoint: 'Lesson: Overextending logistics and mistaking symbolic captures for strategic victory can turn overwhelming force into collapse.',
+            deepDive: {
+              tag: 'Data Visualization & Strategy',
+              title: 'Charles Joseph Minard’s 1869 Flow Map',
+              paragraphs: [
+                'French engineer Charles Minard plotted six variables on a single sheet: army size, geographic coordinates, direction of movement, and plunging winter temperatures during the retreat.',
+                'The shrinking band visually proves that disease, hunger, and logistics devastated the army even before the deepest frost hit.'
+              ],
+              quote: '“From the sublime to the ridiculous is only one step.” — Napoleon Bonaparte, December 1812'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'Why did capturing Moscow in September 1812 fail to give Napoleon strategic victory?',
+            options: [
+              'The Russians evacuated and burned supplies while refusing to surrender, leaving Napoleon stranded with overextended logistics',
+              'Moscow had no roads leading back to Europe',
+              'Napoleon’s army immediately sailed home from Moscow’s seaport'
+            ],
+            correctIndex: 0,
+            explanation: 'Without a negotiated peace or local winter supplies, occupying an empty city trapped Napoleon deep inside Russia.'
+          }
+        ],
+        card: {
+          id: 'card-napoleon-1812',
+          name: 'Napoleon (1812 Campaign)',
+          epithet: 'Lesson in Strategic Overreach',
+          era: '1812 • Russian Campaign',
+          domain: 'History',
+          rarity: 'Epic',
+          art: 'hist_siege',
+          statLabel: 'Logistics Warning',
+          statValue: '95 / 100',
+          lore: 'Marched over half a million troops into Russia expecting a swift treaty, only to watch stretched supply lines and winter turn tactical gains into collapse.'
+        }
+      },
+
+      {
+        id: 'suez-canal-trade-routes',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Geopolitics & Choke Points',
+        title: 'The Suez Canal & Shifting Trade Routes',
+        subtitle: '1869 • How cutting a 120-mile desert waterway redrew global commerce overnight.',
+        duration: '4 min',
+        xp: 105,
+        slides: [
+          {
+            heading: 'Eliminating the Cape of Good Hope Detour',
+            art: 'hist_voyage',
+            body: 'For centuries, ships sailing between Europe and Asia had to brave stormy seas around the southern tip of Africa. Opened in November 1869 after ten years of excavation led by Ferdinand de Lesseps, the 120-mile Suez Canal linked the Mediterranean directly to the Red Sea.',
+            keyPoint: 'Cutting 4,300 miles off the London-to-Bombay voyage slashed transit times by weeks.'
+          },
+          {
+            heading: 'The Death of Sailing Clippers',
+            art: 'cleo_3',
+            body: 'Because the narrow canal and Red Sea winds favored coal-fired steamships over wind-dependent tall ships, the Suez Canal accelerated the global transition from sail to steam—overnight rendering entire fleets of wooden clippers obsolete.',
+            keyPoint: 'Infrastructure breakthroughs often pick winners among competing technologies.'
+          },
+          {
+            heading: 'Strategic Choke Points & Leverage',
+            art: 'cuba_1',
+            body: 'Handling roughly 12% of global seaborne trade, the canal immediately became one of Earth’s highest-stakes geopolitical arteries—from British control in 1882 to the 1956 Suez Crisis and the 2021 Ever Given blockage.',
+            keyPoint: 'Lesson: Whoever builds or controls critical transit choke points reshapes global commerce and geopolitical leverage.',
+            deepDive: {
+              tag: 'Economic Geography',
+              title: 'How One Choke Point Ripple-Effects Supply Chains',
+              paragraphs: [
+                'When a single container vessel wedged across the Suez Canal for six days in March 2021, an estimated $9.6 billion in daily trade stalled—demonstrating how modern just-in-time logistics still hinges on 19th-century geography.'
+              ],
+              quote: '“Aperire terram gentibus — To open the earth to all nations.” — Suez Canal Inaugural Motto (1869)'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'Besides shortening travel distance between Europe and Asia, how did the 1869 Suez Canal transform shipping?',
+            options: [
+              'It accelerated the shift from wind-powered sailing ships to steamships suited for the canal and Red Sea',
+              'It forced all ships to sail around Antarctica instead',
+              'It eliminated maritime trade completely'
+            ],
+            correctIndex: 0,
+            explanation: 'Steamships could navigate the windless canal reliably, rapidly displacing traditional sailing clippers.'
+          }
+        ],
+        card: {
+          id: 'card-suez',
+          name: 'The Suez Waterway',
+          epithet: 'Artery of Global Trade',
+          era: 'Opened November 17, 1869 • Egypt',
+          domain: 'History',
+          rarity: 'Rare',
+          art: 'hist_voyage',
+          statLabel: 'Choke-Point Leverage',
+          statValue: '91 / 100',
+          lore: 'Joined the Mediterranean and Red Seas, saving 4,300 miles per voyage and becoming one of the world’s premier geopolitical choke points.'
+        }
+      },
+
+      {
+        id: 'semmelweis-handwashing',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Empirical Truth & Resistance',
+        title: 'Ignaz Semmelweis & The Handwashing Discovery',
+        subtitle: '1847 • How simple data saved mothers’ lives—and why offended colleagues rejected the proof.',
+        duration: '5 min',
+        xp: 115,
+        slides: [
+          {
+            heading: 'Two Maternity Wards in Vienna',
+            art: 'hist_science',
+            body: 'In 1847 at Vienna General Hospital, Hungarian physician Ignaz Semmelweis noticed a grim mystery: mothers in the First Clinic—staffed by doctors and medical students—died of childbed fever at nearly three to five times the rate of mothers in the Second Clinic staffed by midwives.',
+            keyPoint: 'Comparing two nearly identical clinics side-by-side created a natural controlled experiment.'
+          },
+          {
+            heading: 'Cadaver Particles & Chlorine Wash',
+            art: 'pav_2',
+            body: 'When a colleague died after a scalpel nick during an autopsy with symptoms identical to childbed fever, Semmelweis saw the link: doctors came straight from dissecting corpses to examining mothers without washing. Ordering doctors to wash hands in chlorinated lime slashed mortality from ~18% to under 2%.',
+            keyPoint: 'A simple, low-cost hygiene barrier prevented invisible contamination decades before germ theory.'
+          },
+          {
+            heading: 'Why Good Data Needs Persuasion',
+            art: 'bias_lens',
+            body: 'Yet without germ theory to explain *why* it worked—and offended by the implication that gentlemen’s hands carried death—Vienna’s medical establishment mocked Semmelweis and ousted him. Only after Louis Pasteur and Joseph Lister proved germ theory was Semmelweis vindicated.',
+            keyPoint: 'Lesson: Empirical observation uncovers life-saving truths even before theory catches up—but adoption requires overcoming status and ego.',
+            deepDive: {
+              tag: 'History of Medicine',
+              title: 'The "Semmelweis Reflex"',
+              paragraphs: [
+                'Today, psychologists use the term "Semmelweis Reflex" for the knee-jerk rejection of new evidence because it contradicts established norms or threatens professional pride.',
+                'Semmelweis’s bitter tone in open letters alienated potential allies—reminding innovators that communicating with empathy matters alongside airtight data.'
+              ],
+              quote: '“Murder must cease! In order to achieve this, I shall keep watch, and anyone who dares to propagate dangerous errors will find in me an active adversary.” — Ignaz Semmelweis (1861)'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'What caused the higher mortality rate in Vienna’s doctor-run maternity clinic compared to the midwife clinic?',
+            options: [
+              'Doctors moved directly from autopsies to childbirth exams without washing infectious particles off their hands',
+              'The midwife clinic had twice as many windows',
+              'Mothers in the first clinic refused all food'
+            ],
+            correctIndex: 0,
+            explanation: 'Chlorinated handwashing immediately caused mortality in the First Clinic to plummet to the low level of the midwife ward.'
+          }
+        ],
+        card: {
+          id: 'card-semmelweis',
+          name: 'Ignaz Semmelweis',
+          epithet: 'Savior of Mothers',
+          era: '1818 – 1865 • Viennese Obstetrician',
+          domain: 'History',
+          rarity: 'Epic',
+          art: 'hist_science',
+          statLabel: 'Empirical Courage',
+          statValue: '95 / 100',
+          lore: 'Proved through comparative ward data that antiseptic handwashing prevented fatal childbed fever decades before germ theory was accepted.'
+        }
+      },
+
+      {
+        id: 'fleming-florey-penicillin',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Serendipity & Scale',
+        title: 'Fleming, Florey & The Penicillin Breakthrough',
+        subtitle: '1928–1945 • Why a lucky moldy Petri dish needed a decade of teamwork to become a miracle drug.',
+        duration: '5 min',
+        xp: 110,
+        slides: [
+          {
+            heading: 'A Contaminated Dish After Vacation',
+            art: 'hist_science',
+            body: 'In September 1928, Scottish bacteriologist Alexander Fleming returned from holiday to St. Mary’s Hospital in London and noticed a bluish-green mold (Penicillium rubens) growing on a Staphylococcus culture dish—surrounded by a clear halo where bacteria had been dissolved.',
+            keyPoint: 'Many researchers might have tossed a contaminated plate in the sink; Fleming paused to ask why.'
+          },
+          {
+            heading: 'From Lab Curiosity to Oxford Engineering',
+            art: 'hist_cosmos',
+            body: 'Fleming published his findings in 1929, but "mold juice" was unstable and hard to purify. A decade later at Oxford, Howard Florey, Ernst Chain, and biochemist Norman Heatley solved extraction and purification—proving penicillin could cure lethal bacterial infections in mice and humans.',
+            keyPoint: 'A raw discovery only changes the world when paired with chemical engineering and clinical trials.'
+          },
+          {
+            heading: 'Peoria Corn Steep Liquor & D-Day',
+            art: 'hist_voyage',
+            body: 'During WWII, Florey and Heatley teamed up with USDA researchers in Peoria, Illinois, who used fermented corn-steep liquor and a moldy cantaloupe strain to boost yields thousandfold—producing enough penicillin by D-Day 1944 to save millions of lives.',
+            keyPoint: 'Lesson: Serendipity favors prepared observers, while real-world impact demands persistent engineering and scale.',
+            deepDive: {
+              tag: 'Nobel Prize • 1945',
+              title: 'The Three-Part Nobel Recognition',
+              paragraphs: [
+                'Alexander Fleming, Howard Florey, and Ernst Chain shared the 1945 Nobel Prize in Physiology or Medicine—recognizing both the initial observation and the biochemical breakthrough that made mass production possible.',
+                'In his Nobel lecture, Fleming also presciently warned that under-dosing antibiotics would breed resistant bacteria.'
+              ],
+              quote: '“One sometimes finds what one is not looking for.” — Sir Alexander Fleming'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'Who turned Alexander Fleming’s 1928 mold observation into a purified, mass-producible medicine?',
+            options: [
+              'Howard Florey, Ernst Chain, Norman Heatley, and agricultural fermentation scientists',
+              'Fleming mass-produced millions of doses alone in 1928',
+              'The Roman Senate during the Punic Wars'
+            ],
+            correctIndex: 0,
+            explanation: 'Oxford biochemists and U.S. fermentation researchers solved purification and deep-tank mass production.'
+          }
+        ],
+        card: {
+          id: 'card-penicillin',
+          name: 'Fleming, Florey & Chain',
+          epithet: 'Pioneers of the Antibiotic Era',
+          era: '1928 – 1945 • Nobel Laureates',
+          domain: 'History',
+          rarity: 'Legendary',
+          art: 'hist_science',
+          statLabel: 'Translational Science',
+          statValue: '98 / 100',
+          lore: 'Combined sharp observation of a contaminated Petri dish with relentless biochemical engineering to usher in modern antibiotics.'
+        }
+      },
+
+      {
+        id: 'john-snow-cholera-map',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Spatial Data & Root Cause',
+        title: 'John Snow & The Broad Street Cholera Map',
+        subtitle: '1854 • How plotting deaths on a London street map defeated a deadly outbreak.',
+        duration: '4 min',
+        xp: 110,
+        slides: [
+          {
+            heading: 'The "Miasma" Dogma of Victorian London',
+            art: 'hist_science',
+            body: 'In August 1854, a ferocious cholera outbreak struck London’s Soho district, killing over 500 people in ten days. Nearly every medical authority blamed "miasma"—foul-smelling air rising from damp soil and sewers.',
+            keyPoint: 'When an incorrect theory dominates, experts look in the wrong place while a crisis escalates.'
+          },
+          {
+            heading: 'Mapping the Outlier Cases',
+            art: 'cuba_1',
+            body: 'Physician John Snow suspected contaminated water. Going door-to-door and plotting deaths as black bars on a Soho map, he saw cases cluster tightly around the Broad Street water pump—while nearby brewery workers (who drank beer instead of pump water) stayed healthy, and a widow miles away who had Broad Street water delivered died.',
+            keyPoint: 'Outliers—who stayed healthy inside a hotspot and who fell sick outside it—provide decisive causal proof.'
+          },
+          {
+            heading: 'Removing the Pump Handle',
+            art: 'hist_republic',
+            body: 'Snow persuaded local officials to remove the Broad Street pump handle on September 8, 1854. Later excavation revealed a leaking cesspool just three feet from the well—founding modern spatial epidemiology.',
+            keyPoint: 'Lesson: Mapping patterns and testing outliers can isolate a root cause even before the underlying mechanism is fully understood.',
+            deepDive: {
+              tag: 'Data Science & Epidemiology',
+              title: 'Reverend Henry Whitehead & The Index Case',
+              paragraphs: [
+                'Local curate Henry Whitehead initially doubted Snow’s water theory, then helped trace the outbreak’s origin to soiled infant diapers washed into the cesspool beside the Broad Street well.',
+                'Snow’s Voronoi-style distance map remains a foundational landmark in data visualization.'
+              ],
+              quote: '“I found that nearly all the deaths had taken place within a short distance of the pump.” — Dr. John Snow (1855)'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'How did John Snow prove the Broad Street pump was spreading cholera in 1854?',
+            options: [
+              'He mapped cases geographically and investigated outliers like healthy brewery workers and a distant woman who drank the pump’s water',
+              'He banned all carriages from entering London',
+              'He measured wind speed across the Thames'
+            ],
+            correctIndex: 0,
+            explanation: 'Spatial clustering plus natural control outliers pointed directly to contaminated well water rather than air.'
+          }
+        ],
+        card: {
+          id: 'card-john-snow',
+          name: 'Dr. John Snow',
+          epithet: 'Founder of Epidemiology',
+          era: '1813 – 1858 • London Physician',
+          domain: 'History',
+          rarity: 'Epic',
+          art: 'hist_science',
+          statLabel: 'Causal Mapping',
+          statValue: '96 / 100',
+          lore: 'Used door-to-door investigation and spatial mapping during the 1854 Soho cholera outbreak to trace waterborne transmission.'
+        }
+      },
+
+      {
+        id: 'edward-jenner-vaccination',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Preventive Immunity',
+        title: 'Edward Jenner & Smallpox Vaccination',
+        subtitle: '1796 • Turning a milkmaid’s folklore observation into the eradication of humanity’s deadliest scourge.',
+        duration: '4 min',
+        xp: 105,
+        slides: [
+          {
+            heading: 'Listening to Rural Observation',
+            art: 'hist_science',
+            body: 'In the 18th century, smallpox killed roughly 400,000 Europeans every year and scarred millions more. English country doctor Edward Jenner took seriously a local farmer’s saying: milkmaids who caught mild cowpox from cattle never seemed to catch deadly smallpox.',
+            keyPoint: 'Frontline practitioners often notice protective patterns long before laboratory instruments exist.'
+          },
+          {
+            heading: 'The 1796 Berkeley Experiment',
+            art: 'pav_2',
+            body: 'In May 1796, Jenner inoculated eight-year-old James Phipps with fluid from a cowpox lesion on milkmaid Sarah Nelmes’s hand. After Phipps recovered from a mild fever, Jenner tested him against smallpox material—and Phipps developed complete immunity.',
+            keyPoint: 'Controlled testing turned folklore into reproducible medical science.'
+          },
+          {
+            heading: 'From Vacca to Global Eradication',
+            art: 'cuba_4',
+            body: 'Jenner named the procedure "vaccination" from vacca (Latin for cow) and published his findings freely rather than patenting them. In 1980, the World Health Organization declared smallpox the first human infectious disease eradicated globally.',
+            keyPoint: 'Lesson: Paying attention to counterintuitive real-world exceptions can spark transformative prevention.',
+            deepDive: {
+              tag: 'Public Health Milestone',
+              title: 'Cross-Immunity Before Virology',
+              paragraphs: [
+                'Jenner knew nothing of viruses or antibodies—yet cowpox and smallpox viruses share surface antigens closely enough that harmless exposure trains the immune system to neutralize the lethal pathogen.',
+                'Thomas Jefferson wrote to Jenner in 1806 praising vaccination for erasing a scourge from human memory.'
+              ],
+              quote: '“I shall never have a moment’s regret at having given it freely to the world.” — Dr. Edward Jenner'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'What real-world clue inspired Edward Jenner to test cowpox as protection against smallpox?',
+            options: [
+              'Milkmaids who contracted mild cowpox appeared immune to deadly smallpox outbreaks',
+              'Smallpox only occurred in coastal ports',
+              'Cows were immune to winter frost'
+            ],
+            correctIndex: 0,
+            explanation: 'Observing natural cross-immunity among dairy workers led Jenner to develop the first vaccine.'
+          }
+        ],
+        card: {
+          id: 'card-jenner',
+          name: 'Edward Jenner',
+          epithet: 'Pioneer of Vaccination',
+          era: '1749 – 1823 • Gloucestershire Physician',
+          domain: 'History',
+          rarity: 'Legendary',
+          art: 'hist_science',
+          statLabel: 'Preventive Impact',
+          statValue: '98 / 100',
+          lore: 'Tested rural observations of cowpox immunity in 1796, launching vaccination and the eventual global eradication of smallpox.'
+        }
+      },
+
+      {
+        id: 'shackleton-endurance',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Adaptive Leadership',
+        title: 'Ernest Shackleton & The Endurance Survival',
+        subtitle: '1914–1917 • When his ship was crushed in Antarctic pack ice, every single crewman came home alive.',
+        duration: '5 min',
+        xp: 120,
+        slides: [
+          {
+            heading: 'Frozen in the Weddell Sea',
+            art: 'hist_voyage',
+            body: 'In January 1915, Ernest Shackleton’s ship Endurance became locked in dense Antarctic pack ice just one day’s sail from its landing goal. For ten months the crew drifted north until crushing ice pressure splintered the hull—forcing 28 men onto drifting sea floes.',
+            keyPoint: 'When the original mission becomes impossible, a great leader immediately redefines success around saving the team.'
+          },
+          {
+            heading: 'Morale, Fairness, and Routine on the Ice',
+            art: 'crowd_nodes',
+            body: 'Camped on melting ice for months, Shackleton kept spirits steady through strict fairness, shared chores, warm meals, evening sing-alongs with Leonard Hussey’s banjo, and keeping restless personalities in his own tent so resentment never festered.',
+            keyPoint: 'Daily structure, humor, and visible fairness prevent despair during prolonged uncertainty.'
+          },
+          {
+            heading: '800 Miles in the James Caird',
+            art: 'hist_cosmos',
+            body: 'After rowing lifeboats to barren Elephant Island, Shackleton and five men sailed a 22-foot open boat—the James Caird—across 800 miles of hurricane-lashed Southern Ocean to South Georgia, hiked across unmapped glaciers, and rescued all 22 stranded men without a single fatality.',
+            keyPoint: 'Lesson: When the original plan fails completely, maintaining morale, fairness, and focus on the next achievable step becomes the mission.',
+            deepDive: {
+              tag: 'Leadership Under Extreme Stress',
+              title: 'Frank Worsley’s Miracle Navigation',
+              paragraphs: [
+                'Captain Frank Worsley took only four brief sextant sightings through gale-swept clouds during the 16-day open-boat crossing—yet guided the James Caird straight to South Georgia Island.',
+                'Shackleton’s family motto—"Fortitudine Vincimus" (By endurance we conquer)—became synonymous with crisis leadership.'
+              ],
+              quote: '“Superhuman effort isn’t worth a damn unless it achieves results.” — Sir Ernest Shackleton'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'How many of Shackleton’s 28 Endurance crew members survived after their ship sank in Antarctic pack ice?',
+            options: [
+              'All 28 men survived without a single fatality',
+              'Only Shackleton made it back',
+              'Half the crew stayed behind permanently'
+            ],
+            correctIndex: 0,
+            explanation: 'Through disciplined morale on the ice and an 800-mile open-boat rescue voyage, every crew member returned alive.'
+          }
+        ],
+        card: {
+          id: 'card-shackleton',
+          name: 'Sir Ernest Shackleton',
+          epithet: 'Captain of Unbreakable Morale',
+          era: '1874 – 1922 • Antarctic Explorer',
+          domain: 'History',
+          rarity: 'Legendary',
+          art: 'hist_voyage',
+          statLabel: 'Crisis Leadership',
+          statValue: '99 / 100',
+          lore: 'Pivoted from an Antarctic crossing to a 22-month survival odyssey after Endurance sank, bringing all 28 men home alive.'
+        }
+      },
+
+      {
+        id: 'rosetta-stone-decipherment',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Pattern Bridging & Decoding',
+        title: 'The Rosetta Stone & Decoding Hieroglyphs',
+        subtitle: '1799 / 1822 • How a three-script decree unlocked three thousand years of silent Egyptian history.',
+        duration: '4 min',
+        xp: 110,
+        slides: [
+          {
+            heading: 'A Broken Basalt Slab in the Nile Delta',
+            art: 'cleo_1',
+            body: 'For fourteen centuries, no one on Earth could read Egyptian hieroglyphs—assuming they were purely mystical picture symbols. In July 1799, French soldiers rebuilding a fort near Rashid (Rosetta) uncovered a granodiorite stele carved with the same 196 BCE decree in three scripts: Hieroglyphic, Demotic, and Ancient Greek.',
+            keyPoint: 'A parallel text containing both a known language and an unknown script provides a Rosetta bridge.'
+          },
+          {
+            heading: 'Young’s Cartouches & Champollion’s Breakthrough',
+            art: 'bias_lens',
+            body: 'English polymath Thomas Young noticed oval loops ("cartouches") enclosing royal names like Ptolemy and realized hieroglyphs carried phonetic sounds. French linguist Jean-François Champollion—fluent in Coptic, the descendant of ancient Egyptian—cracked the dual phonetic-ideographic system in 1822.',
+            keyPoint: 'Deep background knowledge in a related living descendant (Coptic) unlocked the ancient code.'
+          },
+          {
+            heading: 'Giving Voice to Three Millennia',
+            art: 'hist_republic',
+            body: 'Running through Paris streets, Champollion reportedly cried "Je tiens l’affaire!" ("I’ve got it!") before collapsing from exhaustion. His grammar enabled historians to read temple walls, letters, medical papyri, and royal treaties directly in Egyptian voices.',
+            keyPoint: 'Lesson: Finding a shared anchor between a known system and an unknown one unlocks seemingly impenetrable puzzles.',
+            deepDive: {
+              tag: 'Linguistics & Cryptanalysis',
+              title: 'Why Hieroglyphs Fooled Scholars for Centuries',
+              paragraphs: [
+                'Earlier scholars assumed hieroglyphs were either 100% picture ideas or 100% alphabetic letters.',
+                'Champollion proved they were a hybrid—combining sound signs with silent meaning determinatives—a breakthrough that inspired future cryptographers.'
+              ],
+              quote: '“It is a complex system, writing figurative, symbolic, and phonetic all at once...” — Jean-François Champollion (1822)'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'What crucial insight allowed Jean-François Champollion to decipher Egyptian hieroglyphs in 1822?',
+            options: [
+              'Recognizing that hieroglyphs combined phonetic sound signs with symbolic signs, aided by his mastery of Coptic',
+              'Proving that hieroglyphs were written in Ancient Latin',
+              'Finding a dictionary buried inside the Great Pyramid'
+            ],
+            correctIndex: 0,
+            explanation: 'Comparing royal cartouches against Greek and applying Coptic vocabulary unlocked the hybrid phonetic-symbolic script.'
+          }
+        ],
+        card: {
+          id: 'card-champollion',
+          name: 'Jean-François Champollion',
+          epithet: 'Decoder of the Pharaohs',
+          era: '1790 – 1832 • French Philologist',
+          domain: 'History',
+          rarity: 'Epic',
+          art: 'cleo_1',
+          statLabel: 'Pattern Synthesis',
+          statValue: '96 / 100',
+          lore: 'Used the trilingual Rosetta Stone and his mastery of Coptic to decipher Egyptian hieroglyphs in 1822, restoring 3,000 years of written history.'
+        }
+      },
+
+      {
+        id: 'wwii-code-talkers',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Asymmetric Advantage',
+        title: 'The Navajo Code Talkers of World War II',
+        subtitle: '1942–1945 • How an unwritten Indigenous language became the Pacific War’s unbreakable code.',
+        duration: '4 min',
+        xp: 115,
+        slides: [
+          {
+            heading: 'When Machine Ciphers Were Too Slow',
+            art: 'cuba_1',
+            body: 'In Pacific island combat, traditional encryption machines took precious minutes to encode and decode urgent artillery coordinates—while Japanese cryptanalysts rapidly broke standard military codes.',
+            keyPoint: 'In fast-moving crises, a solution must be both unbreakable and instantaneous.'
+          },
+          {
+            heading: 'A Code Inside an Unwritten Language',
+            art: 'crowd_nodes',
+            body: 'In 1942, 29 Navajo Marine recruits—building on WWI Choctaw pioneers—engineered a dual-layer code using Diné Bizaad, an intricate unwritten tonal language known to fewer than 30 non-Navajos worldwide. They mapped English letters to Navajo words (e.g., Wol-la-chee for ant = A) and coined terms like "besh-lo" (iron fish) for submarine.',
+            keyPoint: 'Over 400 Navajo Code Talkers transmitted thousands of messages across Guadalcanal, Tarawa, Saipan, and Iwo Jima without a single breach.'
+          },
+          {
+            heading: 'Silence Until Declassification',
+            art: 'hist_republic',
+            body: 'During the Battle of Iwo Jima alone, six Code Talkers worked nonstop for 48 hours transmitting over 800 error-free messages. Their mission remained classified until 1968, when the nation finally honored the overlooked heritage that saved countless lives.',
+            keyPoint: 'Lesson: Unconventional tools and overlooked human talent often solve problems that standard technology cannot.',
+            deepDive: {
+              tag: 'Cryptology & Heritage',
+              title: 'Why Cryptographers Couldn’t Crack the Navajo Code',
+              paragraphs: [
+                'Even if an eavesdropper recognized a Navajo word like "iron fish," it had no dictionary entry in any Axis library—and multiple synonyms prevented frequency analysis.',
+                'The Navajo Code remains the only spoken military code in modern history never broken by an adversary.'
+              ],
+              quote: '“Were it not for the Navajos, the Marines would never have taken Iwo Jima.” — Major Howard Connor, 5th Marine Division Signal Officer'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'What made the WWII Navajo Code both secure and practical in live Pacific combat?',
+            options: [
+              'It layered custom military metaphors onto a complex, unwritten language with multiple synonyms, transmitting in seconds',
+              'It required hauling 500-pound mechanical rotors onto every beach',
+              'It used printed dictionaries distributed to every ship'
+            ],
+            correctIndex: 0,
+            explanation: 'Spoken fluency plus custom word substitutions allowed 20-second transmission times with zero cryptanalytic breaks.'
+          }
+        ],
+        card: {
+          id: 'card-code-talkers',
+          name: 'The Navajo Code Talkers',
+          epithet: 'Guardians of the Unbroken Code',
+          era: '1942 – 1945 • U.S. Marine Corps',
+          domain: 'History',
+          rarity: 'Legendary',
+          art: 'crowd_nodes',
+          statLabel: 'Cryptographic Edge',
+          statValue: '99 / 100',
+          lore: 'Created and transmitted the only unbroken spoken military code in modern history across every major Pacific campaign.'
+        }
+      },
+
+      {
+        id: 'double-entry-bookkeeping',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Systems & Transparency',
+        title: 'Double-Entry Bookkeeping & The Birth of Trust',
+        subtitle: '1494 • How recording every transaction twice unlocked global trade and modern enterprise.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'When Merchants Guessed Their Own Solvency',
+            art: 'nero_3',
+            body: 'Before Renaissance accounting, merchants scribbled single-line diary notes of cash in and cash out—making it nearly impossible to distinguish liquid cash from true profit, detect fraud, or pool capital safely across distant voyages.',
+            keyPoint: 'Without structured feedback, growing organizations drown in their own complexity.'
+          },
+          {
+            heading: 'Luca Pacioli’s Venetian System (1494)',
+            art: 'hist_republic',
+            body: 'In 1494 in Venice, Franciscan friar and mathematician Luca Pacioli—a close friend of Leonardo da Vinci—published Summa de Arithmetica, codifying "alla Veneziana" double-entry bookkeeping: every transaction enters both as a debit and an equal credit, ensuring Assets = Liabilities + Equity.',
+            keyPoint: 'Built-in mathematical self-checking catches errors immediately whenever the books fail to balance.'
+          },
+          {
+            heading: 'Scaling Trust Across Oceans',
+            art: 'hist_voyage',
+            body: 'Double-entry ledgers let investors audit distant joint-stock ventures without standing on the dock—turning opaque family shops into scalable enterprises and banking networks.',
+            keyPoint: 'Lesson: Clear accounting and structural transparency turn complex enterprises from guesswork into trustworthy systems.',
+            deepDive: {
+              tag: 'Economic History',
+              title: 'Goethe on Double-Entry Bookkeeping',
+              paragraphs: [
+                'German polymath Johann Wolfgang von Goethe called double-entry bookkeeping "one of the finest inventions of the human mind," praising how it lets a merchant survey the whole enterprise at a glance.',
+                'Modern database transactions and blockchain ledgers still rely on the same dual-entry conservation logic.'
+              ],
+              quote: '“A person should not go to sleep at night until the debits equal the credits.” — Luca Pacioli (1494)'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'How does double-entry bookkeeping codified by Luca Pacioli in 1494 create built-in error detection?',
+            options: [
+              'Every transaction is recorded as both a debit and an equal credit, so imbalanced totals immediately flag mistakes',
+              'It deletes all transactions older than seven days',
+              'It replaces numbers with poetic estimates'
+            ],
+            correctIndex: 0,
+            explanation: 'Recording dual sides of every exchange ensures accounts self-verify and separates cash flow from true net worth.'
+          }
+        ],
+        card: {
+          id: 'card-pacioli',
+          name: 'Luca Pacioli',
+          epithet: 'Father of Modern Accounting',
+          era: 'c. 1447 – 1517 • Venetian Mathematician',
+          domain: 'History',
+          rarity: 'Rare',
+          art: 'hist_republic',
+          statLabel: 'System Transparency',
+          statValue: '91 / 100',
+          lore: 'Codified Venetian double-entry bookkeeping in 1494, giving commerce a self-checking language of assets, liabilities, and trust.'
+        }
+      },
+
+      {
+        id: 'dust-bowl-soil-conservation',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Ecological Limits & Stewardship',
+        title: 'The Dust Bowl & Soil Conservation',
+        subtitle: '1930s • How stripping deep-rooted prairie grass turned America’s breadbasket into "Black Blizzards."',
+        duration: '5 min',
+        xp: 110,
+        slides: [
+          {
+            heading: 'The Great Plow-Up',
+            art: 'nero_1',
+            body: 'During the wet 1920s, high wheat prices and new gasoline tractors encouraged farmers across the Southern Great Plains to plow up millions of acres of native buffalo grass—whose six-foot-deep roots had anchored semi-arid topsoil for millennia.',
+            keyPoint: 'Short-term boom incentives often hide slow-building ecological fragility.'
+          },
+          {
+            heading: 'Black Sunday, April 14, 1935',
+            art: 'hist_siege',
+            body: 'When severe multi-year drought hit in the 1930s, exposed topsoil turned to powder. Towering "black blizzards" carried 300 million tons of Plains soil all the way to Washington, D.C., and Atlantic ships—forcing hundreds of thousands of families to migrate west.',
+            keyPoint: 'Removing natural anchors turns a cyclical drought into a full-blown ecological collapse.'
+          },
+          {
+            heading: 'Hugh Hammond Bennett & Shelterbelts',
+            art: 'hist_science',
+            body: 'Soil scientist Hugh Hammond Bennett timed a 1935 Senate testimony just as a Plains dust cloud darkened the Capitol sky—securing funding for the Soil Conservation Service. Contour plowing, crop rotation, cover crops, and 220 million shelterbelt trees cut blowing soil by 65% within three years.',
+            keyPoint: 'Lesson: Short-term extraction that ignores ecological limits turns productive abundance into ruin—until stewardship restores balance.',
+            deepDive: {
+              tag: 'Environmental History',
+              title: 'The Shelterbelt Project & Contour Farming',
+              paragraphs: [
+                'By planting windbreak rows of trees across farms and plowing along natural land contours rather than straight lines, farmers trapped moisture and slowed surface wind speeds.',
+                'The Dust Bowl remains a landmark case study in regenerative agriculture and long-horizon resource management.'
+              ],
+              quote: '“Of all the gifts of nature to mankind, none is more indispensable than soil.” — Hugh Hammond Bennett'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'What human land-use shift turned 1930s Great Plains droughts into catastrophic dust storms?',
+            options: [
+              'Deep-plowing millions of acres of native deep-rooted prairie grasses that had anchored the topsoil',
+              'Planting too many windbreak forests across Kansas',
+              'Flooding the plains with ocean water'
+            ],
+            correctIndex: 0,
+            explanation: 'Without native prairie roots holding the earth, drought and wind lifted hundreds of millions of tons of topsoil.'
+          }
+        ],
+        card: {
+          id: 'card-dust-bowl',
+          name: 'Hugh Hammond Bennett',
+          epithet: 'Champion of Living Soil',
+          era: '1881 – 1960 • Soil Conservationist',
+          domain: 'History',
+          rarity: 'Rare',
+          art: 'hist_science',
+          statLabel: 'Ecological Stewardship',
+          statValue: '92 / 100',
+          lore: 'Led the 1930s soil conservation movement after the Dust Bowl, proving contour farming and shelterbelts could heal stripped landscapes.'
+        }
+      },
+
+      {
+        id: 'apollo-13-oxygen-crisis',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Triage & Constraint Engineering',
+        title: 'Apollo 13: Ingenuity 200,000 Miles from Earth',
+        subtitle: '1970 • How calm triage and a cardboard-and-duct-tape adapter saved three stranded astronauts.',
+        duration: '5 min',
+        xp: 120,
+        slides: [
+          {
+            heading: '"Houston, We\'ve Had a Problem"',
+            art: 'hist_cosmos',
+            body: 'Fifty-six hours into Apollo 13’s April 1970 Moon mission, a damaged wire sparked an explosion inside Service Module Oxygen Tank 2—venting precious oxygen, crippling fuel cells, and leaving the Command Module Odyssey nearly dead 200,000 miles from home.',
+            keyPoint: 'In cascading emergencies, stop diagnosing everything at once and stabilize life-critical systems first.'
+          },
+          {
+            heading: 'Turning Aquarius into a Lifeboat',
+            art: 'cuba_4',
+            body: 'Flight Director Gene Kranz and his Houston teams immediately powered down Odyssey to save its re-entry batteries and moved Jim Lovell, Jack Swigert, and Fred Haise into the Lunar Module Aquarius—designed to support two people for two days, now stretched for three people across four days.',
+            keyPoint: 'Repurposing an adjacent system as a lifeboat bought the crew time to loop around the Moon.'
+          },
+          {
+            heading: 'The Square Peg in a Round Hole',
+            art: 'hist_science',
+            body: 'As carbon dioxide climbed to toxic levels inside Aquarius, engineers on Earth realized Odyssey’s square lithium-hydroxide canisters wouldn’t fit Aquarius’s round sockets. Using only items aboard—plastic bags, flight manual covers, suit hoses, and gray duct tape—Houston built and read out a step-by-step adapter that brought all three men safely home.',
+            keyPoint: 'Lesson: Under severe constraints, calm triage and creative reuse of existing parts beat panic every time.',
+            deepDive: {
+              tag: 'Systems Engineering & Crisis Triage',
+              title: 'The "Mailbox" CO₂ Scrubber Adapter',
+              paragraphs: [
+                'Astronauts nicknamed the improvised scrubber rig "the mailbox." Before transmitting instructions up to the crew, Houston engineers built an identical prototype on the ground using the exact inventory onboard Apollo 13.',
+                'Splashdown in the Pacific on April 17, 1970 turned a near-tragedy into NASA’s "successful failure."'
+              ],
+              quote: '“Let’s work the problem, people. Let’s not make things worse by guessing.” — Flight Director Gene Kranz'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'How did NASA engineers solve the rising carbon dioxide crisis inside Apollo 13’s Lunar Module lifeboat?',
+            options: [
+              'They designed and tested an adapter using only materials already onboard—plastic bags, cardboard, hoses, and duct tape',
+              'They launched a second rocket to deliver spare parts the next morning',
+              'They opened the cabin hatch to vent the air'
+            ],
+            correctIndex: 0,
+            explanation: 'Ground teams prototyped a working adapter strictly from onboard inventory and read step-by-step assembly instructions to the crew.'
+          }
+        ],
+        card: {
+          id: 'card-apollo13',
+          name: 'Apollo 13 Crew & Mission Control',
+          epithet: 'Masters of the Successful Failure',
+          era: 'April 11–17, 1970 • NASA',
+          domain: 'History',
+          rarity: 'Legendary',
+          art: 'hist_cosmos',
+          statLabel: 'Constraint Ingenuity',
+          statValue: '99 / 100',
+          lore: 'Turned a crippled spacecraft 200,000 miles from Earth into a triumph of calm triage, Lunar Module lifeboating, and duct-tape engineering.'
+        }
       }
     ];
 
@@ -1942,7 +4028,7 @@
 
     // Active Reader & Interactive Simulation State
     let player = {
-      view: 'explore', // 'explore' | 'story' | 'vault'
+      view: 'explore', // 'explore' | 'story' | 'lab' | 'vault'
       storyId: null,
       searchQuery: '',
       stepIndex: 0,
@@ -1958,51 +4044,6 @@
       sparkIndex: 0,
       inspectedCardId: null
     };
-
-    /**
-     * ============================================================================
-     * ONE-CLICK SELF-DOWNLOAD (.HTML FILE EXPORT)
-     * ============================================================================
-     */
-    function downloadAppHTML(filename = 'index.html') {
-      try {
-        stopSpeech();
-        const docClone = document.documentElement.cloneNode(true);
-        // Clean transient runtime DOM inside the cloned root so saved file boots fresh
-        const clonedRoot = docClone.querySelector('#app-root');
-        if (clonedRoot) clonedRoot.innerHTML = '';
-        const clonedSpark = docClone.querySelector('#spark-modal');
-        if (clonedSpark) clonedSpark.classList.add('hidden');
-        const clonedToast = docClone.querySelector('#toast-banner');
-        if (clonedToast) clonedToast.classList.add('opacity-0');
-
-        const fullHTML = '<!DOCTYPE html>\n' + docClone.outerHTML;
-        const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast(`Saved ${filename} to your Downloads folder!`);
-      } catch (err) {
-        showToast('Download blocked by browser preview sandbox — copy source or open in new tab.');
-      }
-    }
-
-    function showToast(msg) {
-      const banner = document.getElementById('toast-banner');
-      const text = document.getElementById('toast-text');
-      if (!banner || !text) return;
-      text.textContent = msg;
-      banner.classList.remove('opacity-0', 'translate-y-2');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        banner.classList.add('opacity-0', 'translate-y-2');
-      }, 3200);
-    }
 
     /**
      * ============================================================================
@@ -2101,26 +4142,32 @@
     function syncHeaderUI() {
       const total = STORIES.length;
       const unlocked = state.unlockedCards.length;
-      document.getElementById('header-xp').textContent = `${state.xp} XP`;
+      const level = Math.floor(state.xp / 250) + 1;
+      document.getElementById('header-xp').textContent = `${state.xp} XP · Lv ${level}`;
       document.getElementById('header-streak').textContent = `${state.streak}d`;
       document.getElementById('vault-badge-desktop').textContent = `${unlocked}/${total}`;
       document.getElementById('vault-badge-mobile').textContent = `${unlocked}/${total}`;
 
       const expDesk = document.getElementById('nav-explore-desktop');
+      const labDesk = document.getElementById('nav-lab-desktop');
       const vltDesk = document.getElementById('nav-vault-desktop');
       const expMob = document.getElementById('nav-explore-mobile');
+      const labMob = document.getElementById('nav-lab-mobile');
       const vltMob = document.getElementById('nav-vault-mobile');
 
       const activeDesk = 'px-4 py-1.5 rounded-lg text-sm font-bold bg-parchment text-ink shadow-2xs transition-all';
       const inactiveDesk = 'px-4 py-1.5 rounded-lg text-sm font-semibold text-inkMuted hover:text-ink transition-all';
 
-      if (expDesk && vltDesk) {
-        expDesk.className = player.view !== 'vault' ? activeDesk : inactiveDesk;
+      const isExplore = player.view === 'explore' || player.view === 'story';
+      if (expDesk && labDesk && vltDesk) {
+        expDesk.className = isExplore ? activeDesk : inactiveDesk;
+        labDesk.className = player.view === 'lab' ? activeDesk : inactiveDesk;
         vltDesk.className = player.view === 'vault' ? `${activeDesk} flex items-center gap-1.5` : `${inactiveDesk} flex items-center gap-1.5`;
       }
-      if (expMob && vltMob) {
-        expMob.className = `flex flex-col items-center justify-center gap-0.5 w-1/2 py-1 rounded-xl transition-colors ${player.view !== 'vault' ? 'text-ink font-bold' : 'text-inkMuted'}`;
-        vltMob.className = `flex flex-col items-center justify-center gap-0.5 w-1/2 py-1 rounded-xl transition-colors ${player.view === 'vault' ? 'text-ink font-bold' : 'text-inkMuted'}`;
+      if (expMob && labMob && vltMob) {
+        expMob.className = `flex flex-col items-center justify-center gap-0.5 w-1/3 py-1 rounded-xl transition-colors ${isExplore ? 'text-ink font-bold' : 'text-inkMuted'}`;
+        labMob.className = `flex flex-col items-center justify-center gap-0.5 w-1/3 py-1 rounded-xl transition-colors ${player.view === 'lab' ? 'text-ink font-bold' : 'text-inkMuted'}`;
+        vltMob.className = `flex flex-col items-center justify-center gap-0.5 w-1/3 py-1 rounded-xl transition-colors ${player.view === 'vault' ? 'text-ink font-bold' : 'text-inkMuted'}`;
       }
     }
 
@@ -2470,13 +4517,17 @@
     function renderExploreView() {
       const completedCount = state.completedStories.length;
       const totalStories = STORIES.length;
-      const pct = Math.round((completedCount / totalStories) * 100);
+      const pct = totalStories > 0 ? Math.round((completedCount / totalStories) * 100) : 0;
       const query = (player.searchQuery || '').trim().toLowerCase();
 
+      const historyTotal = STORIES.filter(s => s.pathId === 'history').length;
+      const psychTotal = STORIES.filter(s => s.pathId === 'psychology').length;
+
       const filterBtns = [
-        { id: 'all', label: `All Stories (${STORIES.length})` },
-        { id: 'history', label: `History (${STORIES.filter(s => s.pathId === 'history').length})` },
-        { id: 'psychology', label: `Psychology (${STORIES.filter(s => s.pathId === 'psychology').length})` }
+        { id: 'all', label: `All (${totalStories})` },
+        { id: 'history', label: `History (${historyTotal})` },
+        { id: 'psychology', label: `Psychology (${psychTotal})` },
+        { id: 'completed', label: `Completed (${completedCount})` }
       ].map(tab => {
         const active = state.filter === tab.id;
         return `
@@ -2491,16 +4542,19 @@
         `;
       }).join('');
 
-      const visiblePaths = PATHS.filter(p => state.filter === 'all' || state.filter === p.id);
+      const visiblePaths = PATHS.filter(p => state.filter === 'all' || state.filter === 'completed' || state.filter === p.id);
 
       const pathsHTML = visiblePaths.map(path => {
         const pathStories = STORIES.filter(s => {
           if (s.pathId !== path.id) return false;
+          if (state.filter === 'completed' && !state.completedStories.includes(s.id)) return false;
           if (!query) return true;
           return (
             s.title.toLowerCase().includes(query) ||
             s.subtitle.toLowerCase().includes(query) ||
-            s.crossTag.toLowerCase().includes(query)
+            s.crossTag.toLowerCase().includes(query) ||
+            s.card.name.toLowerCase().includes(query) ||
+            s.slides.some(sl => sl.body.toLowerCase().includes(query) || sl.keyPoint.toLowerCase().includes(query))
           );
         });
         if (pathStories.length === 0) return '';
@@ -2572,9 +4626,9 @@
       const emptySearchHTML = !pathsHTML.trim() ? `
         <div class="rounded-3xl bg-parchment-texture border border-stone-200 p-8 text-center space-y-3">
           <div class="font-serif text-xl font-bold text-ink">No matching stories found</div>
-          <p class="text-xs sm:text-sm text-inkMuted">Try clearing your search term or switching back to All Stories.</p>
-          <button type="button" onclick="setSearchQuery('')" class="px-4 py-2 rounded-xl bg-ink text-parchment text-xs font-bold">
-            Clear Search
+          <p class="text-xs sm:text-sm text-inkMuted">Try clearing your search term or switching back to All (${totalStories}).</p>
+          <button type="button" onclick="player.searchQuery=''; setFilter('all');" class="px-4 py-2 rounded-xl bg-ink text-parchment text-xs font-bold">
+            Reset Filters
           </button>
         </div>
       ` : pathsHTML;
@@ -2890,9 +4944,10 @@
     function renderVaultView() {
       const unlockedCount = state.unlockedCards.length;
       const total = STORIES.length;
+      const pct = total > 0 ? unlockedCount / total : 0;
       const rankTitle =
-        unlockedCount === total ? 'Grand Archivist of Mind & Time' :
-        unlockedCount >= 4 ? 'Senior Fellow of Human Nature' :
+        unlockedCount === total && total > 0 ? 'Grand Archivist of Mind & Time' :
+        pct >= 0.5 ? 'Senior Fellow of Human Nature' :
         unlockedCount >= 1 ? 'Apprentice Chronicler' : 'Curious Initiate';
 
       const cardsGrid = STORIES.map(story => {
@@ -2965,21 +5020,35 @@
                 <div class="text-[11px] font-semibold text-inkMuted">Total XP</div>
               </div>
               <div class="p-3 rounded-2xl bg-parchment border border-stone-200 text-center">
-                <div class="text-lg font-bold text-amber-700">${state.streak}d</div>
+                <div class="text-lg font-bold text-gold">${state.streak}d</div>
                 <div class="text-[11px] font-semibold text-inkMuted">Streak</div>
               </div>
             </div>
           </section>
 
-          <section class="space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="font-serif text-2xl font-bold text-ink">Historical &amp; Psychological Figures</h2>
-              <span class="text-xs font-semibold text-inkMuted">Unlocked cards persist automatically</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              ${cardsGrid}
-            </div>
+          <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            ${cardsGrid}
           </section>
+        </div>
+      `;
+    }
+
+    function renderLabView() {
+      return `
+        <div class="max-w-3xl mx-auto space-y-6 animate-card-enter">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-psych">Spaced Repetition Science</span>
+              <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Ebbinghaus Forgetting Curve Lab</h1>
+            </div>
+            <button type="button" onclick="openStory('ebbinghaus-forgetting-curve')" class="px-4 py-2.5 rounded-2xl bg-ink hover:bg-stone-800 text-parchment text-xs font-bold shadow-xs">
+              Read Ebbinghaus Story →
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
+            Explore Hermann Ebbinghaus’s 1885 exponential memory decay formula <span class="font-mono font-bold text-ink">R = e^(-t / S)</span>. Toggle review checkpoints on Day 1, Day 3, and Day 7, adjust initial memory strength, or scrub the timeline to see how spaced retrieval flattens the forgetting curve.
+          </p>
+          ${buildForgettingSimulatorHTML()}
         </div>
       `;
     }
@@ -2991,11 +5060,58 @@
         root.innerHTML = renderStoryView();
         updateAudioUI();
         renderForgettingSimulatorDOM();
+      } else if (player.view === 'lab') {
+        root.innerHTML = renderLabView();
+        renderForgettingSimulatorDOM();
       } else if (player.view === 'vault') {
         root.innerHTML = renderVaultView();
       } else {
         root.innerHTML = renderExploreView();
       }
+    }
+
+    /**
+     * ============================================================================
+     * ONE-CLICK SELF-DOWNLOAD (.HTML FILE EXPORT)
+     * ============================================================================
+     */
+    function downloadAppHTML(filename = 'index.html') {
+      try {
+        if (typeof stopSpeech === 'function') stopSpeech();
+        const docClone = document.documentElement.cloneNode(true);
+        const clonedRoot = docClone.querySelector('#app-root');
+        if (clonedRoot) clonedRoot.innerHTML = '';
+        const clonedSpark = docClone.querySelector('#spark-modal');
+        if (clonedSpark) clonedSpark.classList.add('hidden');
+        const clonedToast = docClone.querySelector('#toast-banner');
+        if (clonedToast) clonedToast.classList.add('opacity-0');
+
+        const fullHTML = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast(`Saved ${filename} to your Downloads folder!`);
+      } catch (err) {
+        showToast('Download blocked by browser preview sandbox — copy source or open in new tab.');
+      }
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-text');
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-2');
+      }, 3200);
     }
 
     // Boot Application
@@ -3004,5 +5120,5 @@
       render();
     });
   </script>
-</body>
-</html>
+
+</body></html>
