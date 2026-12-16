@@ -1,0 +1,3008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronicle &amp; Mind — History × Psychology Microlearning</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          },
+          colors: {
+            parchment: '#FAF7F2',
+            parchmentDark: '#F2ECE1',
+            ink: '#1E1C1A',
+            inkMuted: '#57524B',
+            gold: '#C88A2E',
+            goldLight: '#F6E8CE',
+            hist: '#9E3B33',
+            histLight: '#F9E6E4',
+            psych: '#2B4C7E',
+            psychLight: '#E5EEF9'
+          },
+          boxShadow: {
+            card: '0 10px 30px -10px rgba(30, 28, 26, 0.12)',
+            glow: '0 8px 24px -4px rgba(200, 138, 46, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1E1C1A;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bg-parchment-texture {
+      background-color: #FFFDF9;
+      background-image: radial-gradient(rgba(200, 138, 46, 0.08) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-card-enter {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* Custom thin scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F2ECE1; }
+    ::-webkit-scrollbar-thumb { background: #D1C7B7; border-radius: 9999px; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-gold/25 selection:text-ink">
+
+  <!-- Top Navigation & Gamification Header -->
+  <header class="sticky top-0 z-30 bg-parchment/95 backdrop-blur-md border-b border-stone-200/90">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <button type="button" onclick="navigateTo('explore')" class="flex items-center gap-3 text-left group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-ink via-[#2B4C7E] to-gold flex items-center justify-center text-parchment shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <div class="font-serif text-lg sm:text-xl font-bold tracking-tight text-ink leading-none">Chronicle &amp; Mind</div>
+          <div class="text-[11px] font-medium text-inkMuted mt-0.5">History &times; Psychology Microlearning</div>
+        </div>
+      </button>
+
+      <!-- Desktop View Switcher -->
+      <nav class="hidden md:flex items-center bg-parchmentDark p-1 rounded-xl border border-stone-200">
+        <button id="nav-explore-desktop" onclick="navigateTo('explore')" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all">
+          Learning Paths
+        </button>
+        <button id="nav-vault-desktop" onclick="navigateTo('vault')" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-1.5">
+          <span>Collection Vault</span>
+          <span id="vault-badge-desktop" class="text-xs px-1.5 py-0.5 rounded-full bg-gold/20 text-ink font-bold">0/26</span>
+        </button>
+      </nav>
+
+      <!-- Gamification Pills & One-Click Download -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs font-bold text-amber-900" title="Daily Learning Streak">
+          <span>🔥</span>
+          <span id="header-streak">1d</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200/80 text-xs font-bold text-psych" title="Scholar Experience Points">
+          <span>✦</span>
+          <span id="header-xp">0 XP</span>
+        </div>
+
+        <button type="button" onclick="openSparkModal()" class="px-3 py-1.5 rounded-xl bg-goldLight hover:bg-gold/25 border border-gold/40 text-xs font-bold text-ink transition-colors flex items-center gap-1.5" title="60-Second Insight Spark">
+          <span>⚡</span>
+          <span class="hidden sm:inline">60s Spark</span>
+        </button>
+
+        <button type="button" onclick="downloadAppHTML('index.html')" class="px-3 py-1.5 rounded-xl bg-ink hover:bg-stone-800 text-parchment text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm" title="Save as index.html for Cloudflare public/index.html">
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Save index.html</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Container -->
+  <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 pb-24 md:pb-12"></main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-parchment/95 backdrop-blur-md border-t border-stone-200 px-3 py-2 flex items-center justify-around">
+    <button id="nav-explore-mobile" onclick="navigateTo('explore')" class="flex flex-col items-center justify-center gap-0.5 w-1/2 py-1 rounded-xl transition-colors">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+      </svg>
+      <span class="text-xs font-semibold">Paths</span>
+    </button>
+    <button id="nav-vault-mobile" onclick="navigateTo('vault')" class="flex flex-col items-center justify-center gap-0.5 w-1/2 py-1 rounded-xl transition-colors relative">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+      </svg>
+      <span class="text-xs font-semibold">Vault (<span id="vault-badge-mobile">0/26</span>)</span>
+    </button>
+  </nav>
+
+  <!-- 60-Second Insight Spark Modal -->
+  <div id="spark-modal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-parchment rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-stone-200 shadow-2xl space-y-5 animate-card-enter">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-goldLight text-ink text-xs font-bold">
+          <span>⚡</span> 60-Second Insight Spark
+        </span>
+        <button type="button" onclick="closeSparkModal()" class="w-8 h-8 rounded-full bg-parchmentDark hover:bg-stone-200 flex items-center justify-center text-inkMuted font-bold">✕</button>
+      </div>
+      <div id="spark-content" class="space-y-3"></div>
+      <div class="flex items-center justify-between pt-2 border-t border-stone-200">
+        <button type="button" onclick="nextSpark()" class="px-4 py-2 rounded-xl bg-parchmentDark hover:bg-stone-200 text-xs font-bold text-ink transition-colors">
+          Next Spark →
+        </button>
+        <button type="button" onclick="closeSparkModal()" class="px-4 py-2 rounded-xl bg-ink text-parchment text-xs font-bold">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-banner" class="pointer-events-none fixed bottom-20 md:bottom-6 right-4 z-50 opacity-0 translate-y-2 transition-all duration-300">
+    <div id="toast-text" class="px-4 py-2.5 rounded-2xl bg-ink text-parchment text-xs font-semibold shadow-xl border border-gold/40"></div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * CUSTOM INLINE SVG ARTWORK GENERATOR
+     * ============================================================================
+     */
+    function getArtSVG(key) {
+      const svgs = {
+        // Story 1: Nero & Great Fire of Rome (64 CE)
+        nero_1: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#2C1412] via-[#7C2D12] to-[#C88A2E] p-3">
+          <rect x="34" y="56" width="22" height="58" rx="2" fill="#1E1C1A" opacity="0.85"/>
+          <rect x="64" y="42" width="30" height="72" rx="2" fill="#1E1C1A" opacity="0.9"/>
+          <path d="M110 114 V62 Q132 42 154 62 V114 Z" fill="#1E1C1A"/>
+          <rect x="166" y="48" width="26" height="66" rx="2" fill="#1E1C1A" opacity="0.85"/>
+          <path d="M50 56 Q65 20 80 48 Q95 16 112 52 Q130 14 148 54 Q170 22 188 56" fill="none" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="246" cy="54" r="24" fill="#FDE68A" opacity="0.22"/>
+          <text x="160" y="136" text-anchor="middle" fill="#FDE68A" font-family="Georgia, serif" font-size="10" letter-spacing="2">CIRCUS MAXIMUS • JULY 64 CE</text>
+        </svg>`,
+        nero_2: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E1C1A] via-[#581C1C] to-[#9E3B33] p-3">
+          <circle cx="160" cy="64" r="34" fill="none" stroke="#F6E8CE" stroke-width="2" stroke-dasharray="5 3"/>
+          <path d="M142 68 L160 44 L178 68 Z" fill="#C88A2E"/>
+          <circle cx="92" cy="70" r="14" fill="#F6E8CE" opacity="0.25"/>
+          <circle cx="228" cy="70" r="14" fill="#F6E8CE" opacity="0.25"/>
+          <text x="160" y="134" text-anchor="middle" fill="#F6E8CE" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">SCAPEGOAT PSYCHOLOGY &amp; BLAME</text>
+        </svg>`,
+        nero_3: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#292524] via-[#78350F] to-[#B45309] p-3">
+          <rect x="64" y="34" width="192" height="72" rx="12" fill="#FAF7F2" opacity="0.12" stroke="#FDE68A" stroke-width="1.5"/>
+          <line x1="88" y1="56" x2="232" y2="56" stroke="#FDE68A" stroke-width="2"/>
+          <line x1="88" y1="72" x2="205" y2="72" stroke="#FDE68A" stroke-width="2" opacity="0.7"/>
+          <line x1="88" y1="88" x2="178" y2="88" stroke="#FDE68A" stroke-width="2" opacity="0.5"/>
+          <text x="160" y="134" text-anchor="middle" fill="#FDE68A" font-family="Georgia, serif" font-size="10" letter-spacing="2">TACITUS • ANNALS XV.44</text>
+        </svg>`,
+        nero_4: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1C1917] via-[#9E3B33] to-[#C88A2E] p-3">
+          <polygon points="160,26 198,96 122,96" fill="none" stroke="#FDE68A" stroke-width="2.5"/>
+          <circle cx="160" cy="70" r="10" fill="#FDE68A"/>
+          <text x="160" y="134" text-anchor="middle" fill="#FAF7F2" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">DOMUS AUREA &amp; IMPERIAL HUBRIS</text>
+        </svg>`,
+
+        // Story 2: Cleopatra
+        cleo_1: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#172554] via-[#1E3A8A] to-[#C88A2E] p-3">
+          <polygon points="56,108 112,38 168,108" fill="#C88A2E" opacity="0.35"/>
+          <polygon points="138,108 196,32 254,108" fill="#FDE68A" opacity="0.25"/>
+          <circle cx="242" cy="40" r="16" fill="#FDE68A" opacity="0.8"/>
+          <text x="160" y="134" text-anchor="middle" fill="#FDE68A" font-family="Georgia, serif" font-size="10" letter-spacing="2">ALEXANDRIA • NINE TONGUES</text>
+        </svg>`,
+        cleo_2: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E1B4B] via-[#312E81] to-[#B45309] p-3">
+          <circle cx="118" cy="68" r="26" fill="none" stroke="#FDE68A" stroke-width="2"/>
+          <circle cx="202" cy="68" r="26" fill="none" stroke="#93C5FD" stroke-width="2"/>
+          <path d="M144 68 H176" stroke="#FAF7F2" stroke-width="2.5" stroke-dasharray="3 3"/>
+          <text x="160" y="134" text-anchor="middle" fill="#FAF7F2" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">DIPLOMATIC MIRRORING &amp; RAPPORT</text>
+        </svg>`,
+        cleo_3: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E3A5F] to-[#C88A2E] p-3">
+          <path d="M60 95 Q160 32 260 95" fill="none" stroke="#FDE68A" stroke-width="2.5"/>
+          <circle cx="160" cy="63" r="12" fill="#C88A2E"/>
+          <text x="160" y="134" text-anchor="middle" fill="#FDE68A" font-family="Georgia, serif" font-size="10" letter-spacing="2">MEDITERRANEAN STATECRAFT</text>
+        </svg>`,
+        cleo_4: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#3B0764] via-[#701A75] to-[#C88A2E] p-3">
+          <rect x="95" y="34" width="130" height="72" rx="14" fill="none" stroke="#FDE68A" stroke-width="2"/>
+          <text x="160" y="75" text-anchor="middle" fill="#FDE68A" font-family="Georgia, serif" font-size="15" font-weight="bold">30 BCE</text>
+          <text x="160" y="134" text-anchor="middle" fill="#FAF7F2" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">NARRATIVE CONTROL &amp; LEGACY</text>
+        </svg>`,
+
+        // Story 3: Cuban Missile Crisis & Groupthink
+        cuba_1: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E3A5F] to-[#9E3B33] p-3">
+          <circle cx="160" cy="68" r="36" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+          <circle cx="160" cy="68" r="22" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="3 3"/>
+          <line x1="160" y1="68" x2="188" y2="46" stroke="#F87171" stroke-width="2.5"/>
+          <circle cx="188" cy="46" r="4" fill="#F87171"/>
+          <text x="160" y="134" text-anchor="middle" fill="#BAE6FD" font-family="monospace" font-size="10" letter-spacing="1.5">U-2 RECON • OCTOBER 1962</text>
+        </svg>`,
+        cuba_2: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E293B] via-[#334155] to-[#475569] p-3">
+          <ellipse cx="160" cy="70" rx="76" ry="30" fill="#0F172A" stroke="#C88A2E" stroke-width="2"/>
+          <circle cx="110" cy="54" r="6" fill="#FDE68A"/>
+          <circle cx="142" cy="46" r="6" fill="#FDE68A"/>
+          <circle cx="178" cy="46" r="6" fill="#FDE68A"/>
+          <circle cx="210" cy="54" r="6" fill="#FDE68A"/>
+          <circle cx="130" cy="88" r="6" fill="#93C5FD"/>
+          <circle cx="190" cy="88" r="6" fill="#93C5FD"/>
+          <text x="160" y="134" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">EXCOMM CABINET ROOM</text>
+        </svg>`,
+        cuba_3: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E3A5F] via-[#2B4C7E] to-[#0D9488] p-3">
+          <path d="M85 70 H145 M175 70 H235" stroke="#FAF7F2" stroke-width="3" stroke-linecap="round"/>
+          <polygon points="160,44 176,70 160,96 144,70" fill="#FDE68A"/>
+          <text x="160" y="134" text-anchor="middle" fill="#FAF7F2" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">BREAKING GROUPTHINK VIA DISSENT</text>
+        </svg>`,
+        cuba_4: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#0F766E] to-[#1E3A5F] p-3">
+          <circle cx="160" cy="68" r="30" fill="none" stroke="#6EE7B7" stroke-width="2.5"/>
+          <path d="M148 68 L157 77 L175 58" fill="none" stroke="#6EE7B7" stroke-width="3" stroke-linecap="round"/>
+          <text x="160" y="134" text-anchor="middle" fill="#D1FAE5" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">DAY 13 • STEPPING BACK FROM THE BRINK</text>
+        </svg>`,
+
+        // Story 4: Stanford Prison Experiment
+        spe_1: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E293B] via-[#2B4C7E] to-[#334155] p-3">
+          <line x1="115" y1="30" x2="115" y2="108" stroke="#94A3B8" stroke-width="3"/>
+          <line x1="145" y1="30" x2="145" y2="108" stroke="#94A3B8" stroke-width="3"/>
+          <line x1="175" y1="30" x2="175" y2="108" stroke="#94A3B8" stroke-width="3"/>
+          <line x1="205" y1="30" x2="205" y2="108" stroke="#94A3B8" stroke-width="3"/>
+          <text x="160" y="134" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="10" letter-spacing="1.5">JORDAN HALL BASEMENT • AUG 1971</text>
+        </svg>`,
+        spe_2: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E1B4B] via-[#312E81] to-[#4338CA] p-3">
+          <rect x="88" y="46" width="60" height="44" rx="10" fill="#0F172A" stroke="#93C5FD" stroke-width="2"/>
+          <rect x="172" y="46" width="60" height="44" rx="10" fill="#0F172A" stroke="#93C5FD" stroke-width="2"/>
+          <line x1="148" y1="64" x2="172" y2="64" stroke="#93C5FD" stroke-width="3"/>
+          <text x="160" y="134" text-anchor="middle" fill="#C7D2FE" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">DEINDIVIDUATION &amp; ROLE SCRIPTS</text>
+        </svg>`,
+        spe_3: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#31102F] via-[#701A75] to-[#9E3B33] p-3">
+          <circle cx="160" cy="68" r="28" fill="none" stroke="#FDE68A" stroke-width="2.5"/>
+          <text x="160" y="73" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-size="12" font-weight="bold">DAY 6</text>
+          <text x="160" y="134" text-anchor="middle" fill="#FCE7F3" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">EARLY TERMINATION &amp; ETHICS</text>
+        </svg>`,
+        spe_4: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E3A5F] to-[#2B4C7E] p-3">
+          <path d="M90 88 L160 36 L230 88 Z" fill="none" stroke="#38BDF8" stroke-width="2.5"/>
+          <circle cx="160" cy="70" r="8" fill="#FDE68A"/>
+          <text x="160" y="134" text-anchor="middle" fill="#BAE6FD" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">ARCHIVAL RE-EXAMINATION &amp; DEMAND CUES</text>
+        </svg>`,
+
+        // Story 5: Kahneman System 1 & 2
+        kah_1: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E3A5F] via-[#2B4C7E] to-[#C88A2E] p-3">
+          <circle cx="114" cy="68" r="28" fill="#FDE68A" opacity="0.9"/>
+          <text x="114" y="73" text-anchor="middle" fill="#1E1C1A" font-family="Inter, sans-serif" font-size="12" font-weight="bold">SYS 1</text>
+          <rect x="178" y="40" width="56" height="56" rx="12" fill="#0F172A" stroke="#93C5FD" stroke-width="2"/>
+          <text x="206" y="73" text-anchor="middle" fill="#93C5FD" font-family="Inter, sans-serif" font-size="12" font-weight="bold">SYS 2</text>
+          <text x="160" y="134" text-anchor="middle" fill="#FAF7F2" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">FAST INTUITION VS. SLOW DELIBERATION</text>
+        </svg>`,
+        kah_2: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#2B4C7E] p-3">
+          <text x="160" y="64" text-anchor="middle" fill="#FDE68A" font-family="Georgia, serif" font-size="18" font-weight="bold">$1.05 + $0.05 = $1.10</text>
+          <text x="160" y="90" text-anchor="middle" fill="#93C5FD" font-family="Inter, sans-serif" font-size="11">Cognitive Reflection Test</text>
+          <text x="160" y="134" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">COGNITIVE MISERLINESS</text>
+        </svg>`,
+        kah_3: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#31102F] via-[#831843] to-[#2B4C7E] p-3">
+          <line x1="60" y1="74" x2="260" y2="74" stroke="#94A3B8" stroke-width="1.5"/>
+          <path d="M160 74 L230 48" stroke="#34D399" stroke-width="3" stroke-linecap="round"/>
+          <path d="M160 74 L92 104" stroke="#F87171" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="160" y="134" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">LOSSES LOOM TWICE AS LARGE AS GAINS</text>
+        </svg>`,
+        kah_4: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E3A5F] via-[#0F766E] to-[#C88A2E] p-3">
+          <circle cx="160" cy="68" r="28" fill="none" stroke="#FDE68A" stroke-width="2.5"/>
+          <circle cx="160" cy="68" r="10" fill="#FDE68A"/>
+          <text x="160" y="134" text-anchor="middle" fill="#FAF7F2" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">DECISION HYGIENE &amp; PRE-MORTEMS</text>
+        </svg>`,
+
+        // Story 6: Pavlov
+        pav_1: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E293B] via-[#2B4C7E] to-[#0284C7] p-3">
+          <path d="M135 84 Q135 44 160 44 Q185 44 185 84 Z" fill="#FDE68A"/>
+          <circle cx="160" cy="88" r="6" fill="#C88A2E"/>
+          <path d="M112 62 Q104 70 112 78 M208 62 Q216 70 208 78" fill="none" stroke="#BAE6FD" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="160" y="134" text-anchor="middle" fill="#E0F2FE" font-family="Georgia, serif" font-size="10" letter-spacing="2">ST. PETERSBURG • 1897</text>
+        </svg>`,
+        pav_2: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E3A5F] to-[#2B4C7E] p-3">
+          <rect x="64" y="48" width="64" height="40" rx="10" fill="#38BDF8" opacity="0.25" stroke="#38BDF8" stroke-width="2"/>
+          <text x="96" y="72" text-anchor="middle" fill="#BAE6FD" font-family="monospace" font-size="12" font-weight="bold">CS + US</text>
+          <path d="M140 68 H180" stroke="#FDE68A" stroke-width="2.5"/>
+          <rect x="192" y="48" width="64" height="40" rx="10" fill="#34D399" opacity="0.25" stroke="#34D399" stroke-width="2"/>
+          <text x="224" y="72" text-anchor="middle" fill="#A7F3D0" font-family="monospace" font-size="12" font-weight="bold">CR</text>
+          <text x="160" y="134" text-anchor="middle" fill="#FAF7F2" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">ASSOCIATIVE NEURAL PAIRING</text>
+        </svg>`,
+        pav_3: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E1B4B] via-[#312E81] to-[#2B4C7E] p-3">
+          <rect x="115" y="34" width="90" height="68" rx="14" fill="#0F172A" stroke="#93C5FD" stroke-width="2"/>
+          <circle cx="160" cy="68" r="14" fill="#38BDF8" opacity="0.85"/>
+          <text x="160" y="134" text-anchor="middle" fill="#C7D2FE" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">MODERN CUE-TRIGGERED HABITS</text>
+        </svg>`,
+        pav_4: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E3A5F] via-[#2B4C7E] to-[#34D399] p-3">
+          <path d="M90 74 A35 35 0 1 1 155 74" fill="none" stroke="#FDE68A" stroke-width="4" stroke-linecap="round"/>
+          <path d="M165 74 A35 35 0 1 1 230 74" fill="none" stroke="#FAF7F2" stroke-width="4" stroke-linecap="round"/>
+          <text x="160" y="134" text-anchor="middle" fill="#FAF7F2" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">EXPOSURE &amp; UNLEARNING</text>
+        </svg>`,
+
+        // Story 7: Hermann Ebbinghaus & The Forgetting Curve (1885)
+        ebb_1: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1C2833] via-[#2B4C7E] to-[#1E1C1A] p-3">
+          <g transform="translate(26, 28)">
+            <rect x="0" y="6" width="54" height="36" rx="6" fill="#FAF7F2" stroke="#C88A2E" stroke-width="1.5" transform="rotate(-6 27 24)"/>
+            <text x="27" y="28" text-anchor="middle" fill="#1E1C1A" font-family="monospace" font-size="12" font-weight="bold" transform="rotate(-6 27 24)">WID</text>
+            <rect x="44" y="42" width="54" height="36" rx="6" fill="#FAF7F2" stroke="#C88A2E" stroke-width="1.5" transform="rotate(4 71 60)"/>
+            <text x="71" y="64" text-anchor="middle" fill="#9E3B33" font-family="monospace" font-size="12" font-weight="bold" transform="rotate(4 71 60)">ZOF</text>
+            <rect x="112" y="14" width="54" height="36" rx="6" fill="#F6E8CE" stroke="#C88A2E" stroke-width="1.5"/>
+            <text x="139" y="36" text-anchor="middle" fill="#2B4C7E" font-family="monospace" font-size="12" font-weight="bold">KAX</text>
+          </g>
+          <polygon points="244,104 258,34 264,34 278,104" fill="#C88A2E" opacity="0.9"/>
+          <line x1="261" y1="98" x2="278" y2="42" stroke="#FDE68A" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="278" cy="42" r="4" fill="#FDE68A"/>
+          <path d="M185 72 Q205 102 238 106" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="160" y="136" text-anchor="middle" fill="#F6E8CE" font-family="Georgia, serif" font-size="10" letter-spacing="2">BERLIN • 2,300 SYLLABLES • 1885</text>
+        </svg>`,
+        ebb_2: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E3A5F] to-[#2B4C7E] p-3">
+          <line x1="48" y1="24" x2="48" y2="114" stroke="#94A3B8" stroke-width="1.5"/>
+          <line x1="48" y1="114" x2="282" y2="114" stroke="#94A3B8" stroke-width="1.5"/>
+          <path d="M48 28 C64 78, 92 98, 275 106" fill="none" stroke="#F87171" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="64" cy="68" r="4.5" fill="#FDE68A"/>
+          <text x="74" y="65" fill="#FDE68A" font-family="Inter, sans-serif" font-size="9.5" font-weight="bold">20m: -42%</text>
+          <circle cx="118" cy="94" r="4.5" fill="#FCA5A5"/>
+          <text x="128" y="90" fill="#FCA5A5" font-family="Inter, sans-serif" font-size="9.5" font-weight="bold">24h: -70%</text>
+          <text x="165" y="136" text-anchor="middle" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">EXPONENTIAL RETENTION CLIFF</text>
+        </svg>`,
+        ebb_3: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E293B] via-[#2B4C7E] to-[#3B82F6] p-3">
+          <polygon points="75,28 245,28 182,82 138,82" fill="none" stroke="#93C5FD" stroke-width="2"/>
+          <circle cx="115" cy="44" r="5" fill="#94A3B8" opacity="0.6"/>
+          <circle cx="160" cy="42" r="6" fill="#FDE68A"/>
+          <circle cx="202" cy="46" r="5" fill="#94A3B8" opacity="0.6"/>
+          <circle cx="160" cy="98" r="7" fill="#34D399"/>
+          <text x="160" y="132" text-anchor="middle" fill="#FAF7F2" font-family="monospace" font-size="11" font-weight="bold">R = e^(-t / S) • ADAPTIVE PRUNING</text>
+        </svg>`,
+        ebb_4: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E3A5F] via-[#2B4C7E] to-[#C88A2E] p-3">
+          <line x1="42" y1="112" x2="282" y2="112" stroke="#CBD5E1" stroke-width="1.2" opacity="0.5"/>
+          <path d="M44 32 Q62 74 78 82 L78 32 Q115 62 146 68 L146 32 Q205 46 276 50" fill="none" stroke="#34D399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="78" cy="32" r="4" fill="#FDE68A"/>
+          <circle cx="146" cy="32" r="4" fill="#FDE68A"/>
+          <text x="78" y="23" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-size="9" font-weight="bold">D1</text>
+          <text x="146" y="23" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-size="9" font-weight="bold">D3</text>
+          <text x="218" y="23" text-anchor="middle" fill="#FDE68A" font-family="Inter, sans-serif" font-size="9" font-weight="bold">D7 → D21</text>
+          <text x="160" y="135" text-anchor="middle" fill="#FAF7F2" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">SPACED REPETITION FLATTENS DECAY</text>
+        </svg>`,
+
+        // Additional Psychology Artwork Keys
+        bias_lens: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#172554] via-[#1E40AF] to-[#0284C7] p-3">
+          <circle cx="132" cy="68" r="30" fill="none" stroke="#93C5FD" stroke-width="2.5"/>
+          <circle cx="188" cy="68" r="30" fill="none" stroke="#FDE68A" stroke-width="2.5"/>
+          <circle cx="160" cy="68" r="9" fill="#FAF7F2"/>
+          <text x="160" y="135" text-anchor="middle" fill="#E0F2FE" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">COGNITIVE LENS &amp; PERCEPTION</text>
+        </svg>`,
+        crowd_nodes: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#1E1B4B] via-[#3730A3] to-[#4F46E5] p-3">
+          <circle cx="160" cy="66" r="11" fill="#FDE68A"/>
+          <circle cx="105" cy="52" r="8" fill="#93C5FD" opacity="0.85"/>
+          <circle cx="215" cy="52" r="8" fill="#93C5FD" opacity="0.85"/>
+          <circle cx="115" cy="88" r="8" fill="#93C5FD" opacity="0.85"/>
+          <circle cx="205" cy="88" r="8" fill="#93C5FD" opacity="0.85"/>
+          <line x1="113" y1="54" x2="149" y2="64" stroke="#C7D2FE" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <line x1="207" y1="54" x2="171" y2="64" stroke="#C7D2FE" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="160" y="135" text-anchor="middle" fill="#E0E7FF" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">SOCIAL DYNAMICS &amp; CONFORMITY</text>
+        </svg>`,
+        curse_maze: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#31102F] via-[#6B21A8] to-[#C88A2E] p-3">
+          <rect x="85" y="34" width="150" height="72" rx="14" fill="none" stroke="#FDE68A" stroke-width="2"/>
+          <path d="M110 70 H145 V50 H175 V88 H210" fill="none" stroke="#FAF7F2" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="210" cy="88" r="5" fill="#FDE68A"/>
+          <text x="160" y="135" text-anchor="middle" fill="#F3E8FF" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">PARADOXES &amp; HIDDEN TRAPS</text>
+        </svg>`,
+        memory_wave: `<svg viewBox="0 0 320 150" class="w-full h-36 rounded-2xl bg-gradient-to-br from-[#064E3B] via-[#0F766E] to-[#1E3A5F] p-3">
+          <path d="M55 72 Q95 34 135 72 T215 72 T265 56" fill="none" stroke="#6EE7B7" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="135" cy="72" r="5" fill="#FDE68A"/>
+          <circle cx="215" cy="72" r="5" fill="#FDE68A"/>
+          <text x="160" y="135" text-anchor="middle" fill="#D1FAE5" font-family="Inter, sans-serif" font-size="10" letter-spacing="1.5">MEMORY TRACES &amp; RECONSTRUCTION</text>
+        </svg>`
+      };
+      return svgs[key] || svgs.nero_1;
+    }
+
+    /**
+     * ============================================================================
+     * COMPLETE CURRICULUM DATA (26 STORIES ACROSS HISTORY & PSYCHOLOGY)
+     * ============================================================================
+     */
+    const PATHS = [
+      {
+        id: 'history',
+        label: 'History Track',
+        title: 'Turning Points & Minds Behind Them',
+        description: 'Explore pivotal moments in world history through the psychological forces—fear, charisma, groupthink, and hubris—that shaped them.'
+      },
+      {
+        id: 'psychology',
+        label: 'Psychology Track',
+        title: 'Effects, Paradoxes & Landmark Studies',
+        description: 'Step inside 23 classic experiments, cognitive biases, and psychological paradoxes that reveal how humans perceive, decide, remember, and conform.'
+      }
+    ];
+
+    const STORIES = [
+      {
+        id: 'nero-rome-64ce',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Scapegoating & Power',
+        title: "The Night Rome Burned & Nero's Scapegoats",
+        subtitle: '64 CE • How a six-day firestorm turned an unpopular emperor into a master of political blame.',
+        duration: '5 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'A Spark at the Circus Maximus',
+            art: 'nero_1',
+            body: 'On the night of July 18, 64 CE, fire erupted in wooden merchant stalls packed along the southeastern end of Rome’s Circus Maximus. Fanned by summer winds through narrow, timber-framed tenements, the blaze raged for six days and seven nights—leveling ten of Rome’s fourteen districts.',
+            keyPoint: 'Ancient Rome’s dense wooden apartment blocks (insulae) turned a localized shop fire into an urban catastrophe.'
+          },
+          {
+            heading: 'Rumors in the Ashes',
+            art: 'nero_2',
+            body: 'Contrary to later myth, Emperor Nero was 35 miles away in Antium when the fire broke out, rushed back to organize relief shelters, and opened imperial gardens to the homeless. Yet as smoke cleared and Nero began seizing prime ruined land for his lavish Golden House (Domus Aurea), a toxic rumor spread: the Emperor himself had ordered the fire.',
+            keyPoint: 'When an authority figure visibly benefits from a disaster, public suspicion rapidly hardens into certainty.'
+          },
+          {
+            heading: 'The Anatomy of a Scapegoat',
+            art: 'nero_3',
+            body: 'To extinguish the rumor, Nero needed a visible villain. In social psychology, scapegoating channels collective anxiety and anger onto a marginalized out-group lacking political protection. Nero targeted Rome’s small, misunderstood Christian community, staging public spectacles in the Vatican gardens to redirect the crowd’s fury.',
+            keyPoint: 'Scapegoating relieves a leader’s accountability by giving an anxious public a concrete target to punish.',
+            deepDive: {
+              tag: 'Primary Source • Tacitus',
+              title: 'How Tacitus Recorded Nero’s Propaganda',
+              paragraphs: [
+                'Writing decades later in his Annals (Book XV, Chapter 44), Roman senator and historian Tacitus noted that neither imperial relief funds nor religious rituals could erase the suspicion that Nero had ordered the conflagration.',
+                'Tacitus explicitly states that Nero fabricated scapegoats ("subdidit reos") to abolish the rumor—demonstrating how ancient observers already recognized the political mechanics of manufactured blame.'
+              ],
+              quote: '“Therefore, to scotch the rumor, Nero substituted as culprits, and punished with the utmost refinements of cruelty, a class of men loathed for their vices, whom the crowd styled Christians.” — Tacitus, Annals XV.44'
+            }
+          },
+          {
+            heading: 'The Backfire Effect of Cruelty',
+            art: 'nero_4',
+            body: 'Nero’s psychological gamble backfired. Even Romans who distrusted the accused began to feel pity, sensing they were being destroyed not for the public good, but to satisfy one man’s cruelty. Four years later, abandoned by the Senate and Praetorian Guard, Nero died by assisted suicide—ending the Julio-Claudian dynasty.',
+            keyPoint: 'Takeaway: Manufactured outrage may buy short-term distraction, but disproportionate cruelty erodes legitimacy.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'Why did rumors persist that Nero started the Great Fire of 64 CE even after he funded disaster relief?',
+            options: [
+              'He refused to return from Greece for six months',
+              'He immediately appropriated ruined city land to build his extravagant Domus Aurea palace',
+              'He abolished all grain shipments to Rome'
+            ],
+            correctIndex: 1,
+            explanation: 'Appropriating prime burned real estate for a private palace convinced Romans that Nero had profited from the fire.'
+          },
+          {
+            question: 'What psychological mechanism did Nero rely on to deflect public suspicion?',
+            options: [
+              'Out-group scapegoating to redirect collective anger onto a vulnerable minority',
+              'Cognitive dissonance reduction through tax cuts',
+              'Spaced repetition of imperial edicts'
+            ],
+            correctIndex: 0,
+            explanation: 'Scapegoating channels public fear and anger onto an isolated group to shield leadership from accountability.'
+          }
+        ],
+        card: {
+          id: 'card-nero',
+          name: 'Nero Claudius Caesar',
+          epithet: 'The Spectacle Autocrat',
+          era: '37 – 68 CE • Roman Emperor',
+          domain: 'History',
+          rarity: 'Epic',
+          art: 'nero_4',
+          statLabel: 'Propaganda & Spectacle',
+          statValue: '88 / 100',
+          lore: 'Last emperor of Rome’s Julio-Claudian dynasty, whose response to the Great Fire of 64 CE remains a textbook case study in political scapegoating and imperial hubris.'
+        }
+      },
+
+      {
+        id: 'cleopatra-strategist',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Persuasion & Statecraft',
+        title: 'Cleopatra: Linguist, Strategist, Survivor',
+        subtitle: '51–30 BCE • Beyond Roman propaganda lies a polyglot monarch who weaponized cultural intelligence.',
+        duration: '5 min',
+        xp: 110,
+        slides: [
+          {
+            heading: 'The First Ptolemy to Speak Egyptian',
+            art: 'cleo_1',
+            body: 'For nearly three centuries, Egypt’s Macedonian-Greek Ptolemaic rulers governed Alexandria without learning the language of their own subjects. Cleopatra VII broke that barrier. Fluent in Egyptian alongside Greek, Latin, Aramaic, Hebrew, and Ethiopian, she addressed local priests and diplomats directly without interpreters.',
+            keyPoint: 'Speaking a counterpart’s native language signals respect and eliminates the filtering bias of intermediaries.'
+          },
+          {
+            heading: 'The Psychology of Cultural Mirroring',
+            art: 'cleo_2',
+            body: 'Modern negotiation psychology shows that linguistic and cultural mirroring rapidly builds trust and in-group affinity. By reviving ancient Egyptian religious festivals and speaking the vernacular, Cleopatra transformed herself from a foreign Greek monarch into a living symbol of Egyptian continuity.',
+            keyPoint: 'Perceived shared identity is one of the strongest drivers of political loyalty.'
+          },
+          {
+            heading: 'Navigating the Roman Civil Wars',
+            art: 'cleo_3',
+            body: 'Surrounding Egypt was an expanding Roman Republic tearing itself apart in civil war. Cleopatra repeatedly bet on Roman leaders—first Julius Caesar, then Mark Antony—not out of passive romance, but calculated statecraft: leveraging Egypt’s immense grain wealth and treasury to preserve Egyptian independence.',
+            keyPoint: 'Economic leverage paired with theatrical diplomacy allowed a smaller kingdom to shape Roman politics.',
+            deepDive: {
+              tag: 'Primary Source • Plutarch',
+              title: 'Plutarch on Cleopatra’s Vocal Intelligence',
+              paragraphs: [
+                'Even Greco-Roman biographers writing under Augustus’s shadow acknowledged Cleopatra’s extraordinary intellect. Plutarch noted that her true power lay not in conventional beauty, but in the irresistible charm of her conversation and linguistic agility.',
+                'She rarely needed an interpreter when receiving embassies from Ethiopians, Troglodytes, Hebrews, Arabians, Syrians, Medes, and Parthians.'
+              ],
+              quote: '“Her tongue, like an instrument of many strings, she could readily turn to whatever language she pleased.” — Plutarch, Life of Antony (27.3)'
+            }
+          },
+          {
+            heading: 'History Written by the Victor',
+            art: 'cleo_4',
+            body: 'After Octavian (later Emperor Augustus) defeated Antony and Cleopatra at Actium in 31 BCE, Roman poets and historians recast Cleopatra as a decadent seductress to frame a Roman civil war as a foreign crusade. Understanding her reign requires separating Augustan propaganda from strategic reality.',
+            keyPoint: 'Takeaway: Victors often reframe complex political rivals into moral caricatures to justify conquest.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'How did Cleopatra VII distinguish herself from nearly 300 years of previous Ptolemaic rulers?',
+            options: [
+              'She moved Egypt’s capital from Alexandria to Rome',
+              'She learned to speak Egyptian and multiple regional languages without interpreters',
+              'She disbanded the Egyptian fleet to avoid war'
+            ],
+            correctIndex: 1,
+            explanation: 'Cleopatra was the first Ptolemy to learn the Egyptian language, dramatically strengthening her legitimacy.'
+          },
+          {
+            question: 'Why did Augustan writers portray Cleopatra primarily as a seductive temptress rather than a statesman?',
+            options: [
+              'To frame Octavian’s civil war against Mark Antony as a patriotic defense against a foreign threat',
+              'Because no records of her diplomacy survived in Alexandria',
+              'Because she refused to meet any Roman officials'
+            ],
+            correctIndex: 0,
+            explanation: 'Demonizing Cleopatra allowed Octavian to disguise a politically unpopular civil war against fellow Romans.'
+          }
+        ],
+        card: {
+          id: 'card-cleopatra',
+          name: 'Cleopatra VII Philopator',
+          epithet: 'The Polyglot Sovereign',
+          era: '69 – 30 BCE • Queen of Egypt',
+          domain: 'History',
+          rarity: 'Legendary',
+          art: 'cleo_4',
+          statLabel: 'Diplomatic Intelligence',
+          statValue: '97 / 100',
+          lore: 'Master of nine languages and Egypt’s last active pharaoh, who defended Ptolemaic sovereignty for two decades against the full military weight of Rome.'
+        }
+      },
+
+      {
+        id: 'cuban-missile-crisis-groupthink',
+        pathId: 'history',
+        category: 'History',
+        crossTag: 'Groupthink & Brinkmanship',
+        title: 'The Cuban Missile Crisis: 13 Days on the Brink',
+        subtitle: '1962 • How structural dissent saved the world from nuclear miscalculation.',
+        duration: '5 min',
+        xp: 120,
+        slides: [
+          {
+            heading: 'Missiles Ninety Miles from Florida',
+            art: 'cuba_1',
+            body: 'On October 16, 1962, U-2 reconnaissance photographs revealed Soviet medium-range nuclear missile sites under construction in Cuba. President John F. Kennedy convened a secret advisory body—ExComm—knowing a single misstep could trigger thermonuclear war.',
+            keyPoint: 'Extreme time pressure and existential stakes create the prime conditions for flawed group decision-making.'
+          },
+          {
+            heading: 'The Ghost of the Bay of Pigs',
+            art: 'cuba_2',
+            body: 'Eighteen months earlier, Kennedy had approved the disastrous Bay of Pigs invasion because senior advisors suppressed their doubts to preserve consensus. Psychologist Irving Janis later named this phenomenon Groupthink: when the desire for harmony in a cohesive group overrides realistic appraisal of alternatives.',
+            keyPoint: 'Cohesive teams often mistake silence for agreement and self-censor critical warnings.'
+          },
+          {
+            heading: 'Engineering Deliberate Dissent',
+            art: 'cuba_3',
+            body: 'Determined not to repeat 1961, Kennedy redesigned how ExComm met. He intentionally stepped out of key sessions so advisors wouldn’t simply echo the President’s leanings, split the committee into competing sub-teams, and assigned his brother Robert Kennedy to play Devil’s Advocate.',
+            keyPoint: 'Removing the highest-ranking leader from early debates frees subordinates to voice uncomfortable truths.',
+            deepDive: {
+              tag: 'Psychology × Cold War History',
+              title: 'Irving Janis on Groupthink Antidotes',
+              paragraphs: [
+                'In his landmark 1972 study Victims of Groupthink, Yale psychologist Irving Janis contrasted the Bay of Pigs fiasco with the Cuban Missile Crisis—using the exact same administration as a controlled historical comparison.',
+                'Janis showed that leaders prevent groupthink not by hiring smarter people, but by changing meeting norms: inviting outside experts, requiring critical evaluation, and encouraging second-chance doubt.'
+              ],
+              quote: '“The greater the amiability and esprit de corps among the members of a policy-making in-group, the greater is the danger that independent critical thinking will be replaced by groupthink.” — Irving Janis (1972)'
+            }
+          },
+          {
+            heading: 'The Quarantine Off-Ramp',
+            art: 'cuba_4',
+            body: 'Instead of an immediate surprise airstrike—which risked killing Soviet technicians and forcing Moscow into nuclear retaliation—ExComm engineered a naval "quarantine" paired with a secret backchannel pledge to remove U.S. Jupiter missiles from Turkey. On October 28, Premier Nikita Khrushchev agreed to withdraw the Cuban missiles.',
+            keyPoint: 'Takeaway: Institutionalizing dissent and giving an adversary a face-saving exit can defuse seemingly impossible crises.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'Why did President Kennedy deliberately leave the room during several ExComm deliberations in October 1962?',
+            options: [
+              'To avoid preventing advisors from speaking freely out of deference to presidential authority',
+              'Because military briefings were classified above the White House',
+              'To draft a declaration of war in private'
+            ],
+            correctIndex: 0,
+            explanation: 'Kennedy realized his presence caused advisors to conform to his perceived preferences, fueling groupthink.'
+          },
+          {
+            question: 'According to psychologist Irving Janis, what is the core danger of "Groupthink"?',
+            options: [
+              'Individual team members refuse to share any information',
+              'The drive for consensus and harmony suppresses critical evaluation of risky alternatives',
+              'Meetings take too long to reach a vote'
+            ],
+            correctIndex: 1,
+            explanation: 'Groupthink occurs when maintaining group unanimity becomes more important than rigorously testing assumptions.'
+          }
+        ],
+        card: {
+          id: 'card-excomm',
+          name: 'JFK & The ExComm Council',
+          epithet: 'Architects of Deliberate Dissent',
+          era: 'October 1962 • Cold War Crisis',
+          domain: 'History',
+          rarity: 'Epic',
+          art: 'cuba_4',
+          statLabel: 'Crisis De-escalation',
+          statValue: '96 / 100',
+          lore: 'Transformed decision-making norms after the Bay of Pigs by institutionalizing Devil’s Advocacy, navigating 13 days of nuclear brinkmanship without firing a shot.'
+        }
+      },
+
+      {
+        id: 'stanford-prison-experiment',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Situational Power & Ethics',
+        title: 'The Stanford Prison Experiment & Situational Power',
+        subtitle: '1971 • What really happened inside a simulated basement jail—and what modern archives revealed.',
+        duration: '5 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'A Basement Jail in Palo Alto',
+            art: 'spe_1',
+            body: 'In August 1971, Stanford psychologist Philip Zimbardo converted the basement of Jordan Hall into a mock prison. Twenty-four screened male college students were randomly assigned by coin flip to be either "guards" or "prisoners" for a planned two-week study of institutional roles.',
+            keyPoint: 'Random assignment was designed to test whether behavior stemmed from personality or social environment.'
+          },
+          {
+            heading: 'Uniforms, Numbers, and Deindividuation',
+            art: 'spe_2',
+            body: 'Guards received khaki uniforms, whistles, and reflective sunglasses that hid their eyes; prisoners were stripped of personal clothing, issued smocks, and addressed only by ID numbers. Within 36 hours, escalating power struggles, sleep deprivation, and humiliation led to acute emotional breakdowns among several prisoners.',
+            keyPoint: 'Deindividuation—stripping away personal identity cues—weakens ordinary moral restraints.'
+          },
+          {
+            heading: 'Halted After Six Days',
+            art: 'spe_3',
+            body: 'Originally scheduled for 14 days, the study was terminated after just six days after graduate student Christina Maslach objected to the degrading conditions she witnessed during evening visits. The experiment instantly became a global symbol of how ordinary people can turn cruel inside toxic systems.',
+            keyPoint: 'An outside observer unentangled in the system often sees moral boundary violations that insiders normalize.'
+          },
+          {
+            heading: 'The Archival Twist: Demand Characteristics',
+            art: 'spe_4',
+            body: 'Decades later, researchers examining original Stanford audio recordings uncovered a crucial nuance: Zimbardo—acting as "Prison Superintendent"—had actively coached guards to be tough, and some guards later admitted they were "performing" what they thought the researchers wanted. Situational power is real, but leadership cues and demand characteristics played a decisive role.',
+            keyPoint: 'Takeaway: People rarely conform blindly to roles—they respond to explicit and implicit signals from authority.',
+            deepDive: {
+              tag: 'Modern Psychological Critique',
+              title: 'Re-examining the 1971 Stanford Tapes',
+              paragraphs: [
+                'In 2018–2019, researchers Thibault Le Texier and Ben Blum analyzed archival recordings from the Stanford University archives, revealing that wardens briefed guards beforehand to act "tough" to produce publishable results.',
+                'Rather than refuting situational psychology, this finding sharpens it: toxic institutions rarely emerge spontaneously—they are engineered by leaders who normalize cruelty.'
+              ],
+              quote: '“The line between good and evil is permeable and almost anyone can be induced to cross it when pressured by situational forces.” — Philip Zimbardo, The Lucifer Effect'
+            }
+          }
+        ],
+        quiz: [
+          {
+            question: 'Why was the 1971 Stanford Prison Experiment shut down after 6 days instead of the planned 14?',
+            options: [
+              'The university ran out of grant funding',
+              'Severe emotional distress among participants and ethical objections raised by Christina Maslach',
+              'All participants escaped the basement'
+            ],
+            correctIndex: 1,
+            explanation: 'Christina Maslach’s outside intervention prompted Zimbardo to recognize the ethical harm and end the study early.'
+          },
+          {
+            question: 'What did later archival reviews of the Stanford Prison recordings reveal about the guards’ harsh behavior?',
+            options: [
+              'The guards had hidden criminal records',
+              'Research staff had coached guards to act tough, illustrating "demand characteristics" and authority cues',
+              'The recordings had been completely erased'
+            ],
+            correctIndex: 1,
+            explanation: 'Archival audio showed experimenters actively encouraged tough guard behavior rather than leaving roles purely unscripted.'
+          }
+        ],
+        card: {
+          id: 'card-zimbardo',
+          name: 'Philip Zimbardo',
+          epithet: 'Observer of Role Immersion',
+          era: '1933 – 2024 • Social Psychologist',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'spe_4',
+          statLabel: 'Situational Analysis',
+          statValue: '86 / 100',
+          lore: 'Lead investigator of the 1971 Stanford Prison Experiment whose work sparked decades of research into institutional power, deindividuation, and research ethics.'
+        }
+      },
+
+      {
+        id: 'kahneman-two-systems',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Behavioral Economics',
+        title: 'Daniel Kahneman & The Two Systems of Thought',
+        subtitle: '1970s–2011 • Why our fast intuitive brain systematically tricks our slow analytical mind.',
+        duration: '5 min',
+        xp: 115,
+        slides: [
+          {
+            heading: 'Two Characters Inside Your Head',
+            art: 'kah_1',
+            body: 'Working alongside Amos Tversky, Nobel laureate Daniel Kahneman mapped human cognition into two modes. System 1 is fast, automatic, emotional, and effortless—it lets you read an angry face or compute 2 + 2 instantly. System 2 is slow, deliberate, logical, and metabolically expensive.',
+            keyPoint: 'Because System 2 requires conscious effort, your brain defaults to System 1 whenever possible.'
+          },
+          {
+            heading: 'The Cognitive Reflection Trap',
+            art: 'kah_2',
+            interactiveCRT: true,
+            body: 'System 1 doesn’t wait to be asked—it volunteers rapid, plausible-sounding guesses. When System 2 is lazy ("cognitive miserliness"), it endorses those guesses without checking the math. Try the classic Bat & Ball problem below to watch System 1 and System 2 collide in real time.',
+            keyPoint: 'Intelligence doesn’t automatically prevent bias—you have to actively trigger System 2 to audit intuition.'
+          },
+          {
+            heading: 'Loss Aversion & Prospect Theory',
+            art: 'kah_3',
+            body: 'Kahneman and Tversky shattered classical economics by proving humans don’t weigh gains and losses symmetrically. Losing $100 hurts roughly twice as much as winning $100 feels good. This asymmetry—Loss Aversion—explains why investors hold losing stocks too long and why politicians frame policies around avoiding loss.',
+            keyPoint: 'The psychological pain of a loss is roughly 2× stronger than the pleasure of an equivalent gain.',
+            deepDive: {
+              tag: 'Primary Source • Behavioral Science',
+              title: 'Kahneman & Tversky’s Partnership',
+              paragraphs: [
+                'Beginning in Jerusalem in 1969, Daniel Kahneman and Amos Tversky spent hours walking and debating thought experiments, testing intuitive statistical errors on themselves first.',
+                'Their 1979 paper "Prospect Theory: An Analysis of Decision under Risk" became one of the most cited papers in social science and earned Kahneman the 2002 Nobel Memorial Prize in Economic Sciences.'
+              ],
+              quote: '“A reliable way to make people believe in falsehoods is frequent repetition, because familiarity is not easily distinguished from truth.” — Daniel Kahneman, Thinking, Fast and Slow'
+            }
+          },
+          {
+            heading: 'Building Decision Hygiene',
+            art: 'kah_4',
+            body: 'Kahneman admitted that even after studying cognitive biases for 40 years, he still fell for them personally. Instead of relying on willpower, he advocated "decision hygiene": checklists, blind evaluations, base-rate statistics, and pre-mortems ("Imagine it is one year from today and this project failed—why?").',
+            keyPoint: 'Takeaway: You can’t silence System 1, so design structured checklists that force System 2 to check the work.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'In Kahneman’s dual-process framework, why does System 2 often fail to catch System 1’s errors?',
+            options: [
+              'System 2 only operates while we are asleep',
+              'System 2 is effortful and "lazy," frequently endorsing System 1’s fast intuitive answers without checking',
+              'System 1 has higher mathematical accuracy than System 2'
+            ],
+            correctIndex: 1,
+            explanation: 'Mental effort is costly, so System 2 acts as a lazy monitor unless a puzzle surprises us.'
+          },
+          {
+            question: 'What does "Loss Aversion" in Prospect Theory demonstrate about human decision-making?',
+            options: [
+              'People care only about long-term expected value',
+              'The psychological pain of losing something is roughly twice as intense as the pleasure of gaining the exact same thing',
+              'People prefer guaranteed losses over uncertain gains'
+            ],
+            correctIndex: 1,
+            explanation: 'Losses loom roughly twice as large as equivalent gains, driving risk-averse or loss-chasing choices.'
+          }
+        ],
+        card: {
+          id: 'card-kahneman',
+          name: 'Daniel Kahneman',
+          epithet: 'Cartographer of Cognitive Bias',
+          era: '1934 – 2024 • Nobel Behavioral Economist',
+          domain: 'Psychology',
+          rarity: 'Legendary',
+          art: 'kah_4',
+          statLabel: 'Cognitive Insight',
+          statValue: '98 / 100',
+          lore: 'Co-creator of Prospect Theory and author of Thinking, Fast and Slow, revealing the predictable heuristics and biases behind human judgment.'
+        }
+      },
+
+      {
+        id: 'pavlov-classical-conditioning',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Associative Learning',
+        title: "Pavlov's Dogs & Classical Conditioning",
+        subtitle: '1897 • How a digestive physiologist uncovered the wiring behind involuntary habits and triggers.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'The Footsteps Before the Food',
+            art: 'pav_1',
+            body: 'In 1897, Russian physiologist Ivan Pavlov wasn’t studying psychology—he was researching salivary and gastric glands in dogs, work that would earn him the 1904 Nobel Prize. Yet he noticed an annoying flaw in his data: the dogs began salivating before food arrived, triggered simply by the sound of the lab assistant’s footsteps.',
+            keyPoint: 'Scientific breakthroughs often hide inside anomalies that disrupt an experiment’s original plan.'
+          },
+          {
+            heading: 'Pairing a Neutral Bell with Reflex',
+            art: 'pav_2',
+            body: 'Pavlov systematically paired a neutral stimulus—a ticking metronome or bell—right before presenting meat powder. After repeated pairings, the sound alone triggered salivation. A neutral signal (Conditioned Stimulus) had hijacked an automatic biological reflex (Conditioned Response).',
+            keyPoint: 'When two events repeatedly co-occur closely in time, the brain wires the first as a predictive trigger for the second.'
+          },
+          {
+            heading: 'Conditioning in the Digital Age',
+            art: 'pav_3',
+            body: 'Classical conditioning silently governs modern life. A smartphone notification chime triggers an anticipatory dopamine spike before you even unlock the screen; the smell of a hospital corridor can elevate heart rate decades after a childhood illness; brand jingles link products to warmth and nostalgia.',
+            keyPoint: 'Your nervous system continuously forms subconscious cue-response loops outside conscious awareness.',
+            deepDive: {
+              tag: 'Primary Source • 1927 Lectures',
+              title: 'Pavlov on the Cerebral Cortex as a Signal System',
+              paragraphs: [
+                'Pavlov viewed conditioned reflexes not as robotic trivialities, but as the nervous system’s vital survival mechanism for anticipating future events from distant sensory cues.',
+                'In his 1927 Conditioned Reflexes lectures, he also mapped "extinction"—showing that repeatedly presenting the bell without food gradually weakens the conditioned response, though it can spontaneously recover later.'
+              ],
+              quote: '“It is obvious that the different kinds of habits based on training, education and discipline of any sort are nothing but a long chain of conditioned reflexes.” — Ivan Pavlov (1927)'
+            }
+          },
+          {
+            heading: 'Extinction & Rewiring Triggers',
+            art: 'pav_4',
+            body: 'Because conditioned responses are learned, they can also be unlearned. Modern exposure therapy for phobias and PTSD relies directly on Pavlovian extinction: safely experiencing a feared trigger without the expected danger until the brain writes a new, calm association over the old alarm.',
+            keyPoint: 'Takeaway: Identifying the sensory cues that launch automatic habits is the first step to rewiring them.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What was Ivan Pavlov originally researching in St. Petersburg when he discovered classical conditioning?',
+            options: [
+              'Childhood language acquisition',
+              'The physiology of digestion and salivary glands in dogs',
+              'Sleep deprivation in factory workers'
+            ],
+            correctIndex: 1,
+            explanation: 'Pavlov won the 1904 Nobel Prize in Physiology or Medicine for his research on digestive secretions.'
+          },
+          {
+            question: 'How does Pavlovian "extinction" work in modern behavioral therapy?',
+            options: [
+              'By punishing every anxious thought immediately',
+              'By repeatedly presenting a conditioned trigger in a safe context without the feared outcome so the association weakens',
+              'By avoiding all triggers permanently'
+            ],
+            correctIndex: 1,
+            explanation: 'Safe repeated exposure without the unconditioned stimulus gradually decouples the trigger from the automatic fear response.'
+          }
+        ],
+        card: {
+          id: 'card-pavlov',
+          name: 'Ivan Pavlov',
+          epithet: 'Pioneer of Associative Reflex',
+          era: '1849 – 1936 • Nobel Physiologist',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'pav_4',
+          statLabel: 'Behavioral Precision',
+          statValue: '94 / 100',
+          lore: 'Turned an accidental observation about footsteps in a St. Petersburg lab into the foundational laws of associative learning, habit loops, and modern behavioral therapy.'
+        }
+      },
+
+      {
+        id: 'ebbinghaus-forgetting-curve',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Memory Science & History',
+        title: 'Ebbinghaus & The Architecture of Forgetting',
+        subtitle: '1885 CE • How a solitary Berlin self-experiment uncovered the mathematical curve of memory decay.',
+        duration: '4 min',
+        xp: 110,
+        slides: [
+          {
+            heading: 'The Lonely Laboratory (1880–1885)',
+            art: 'ebb_1',
+            body: 'In 1880, German philosopher Hermann Ebbinghaus began a grueling self-experiment in Berlin. Frustrated that memory was treated as poetry rather than measurable science, he invented 2,300 nonsense syllables—consonant-vowel-consonant triplets like WID, ZOF, and KAX—specifically stripped of meaning so prior associations couldn’t contaminate the data.',
+            keyPoint: 'Removing semantic meaning allowed Ebbinghaus to isolate the raw mechanics of human memory for the first time in history.'
+          },
+          {
+            heading: 'The Steep Cliff of Memory',
+            art: 'ebb_2',
+            interactiveForgettingCurve: true,
+            body: 'Ebbinghaus memorized lists of syllables until he could recite them cleanly, then tested himself at fixed intervals using a metronome. The resulting graph wasn’t a gentle slope—it was a cliff. Within 20 minutes, roughly 42% of newly learned information vanished; after 1 hour, more than 55% was gone; and within 24 hours, nearly 70% had evaporated.',
+            keyPoint: 'Forgetting is front-loaded: most memory loss happens in the very first hours after learning.'
+          },
+          {
+            heading: 'Why the Brain Discards Fast',
+            art: 'ebb_3',
+            interactiveForgettingCurve: true,
+            body: 'Far from a design flaw, rapid forgetting acts as a cognitive filter. Your brain processes millions of sensory details daily; without aggressive pruning, trivial noise (what you ate for lunch three Tuesdays ago) would crowd out critical survival patterns. Memory decay follows an exponential curve: R = e^(-t/S), where R is retention, t is time elapsed, and S is memory stability.',
+            keyPoint: 'Forgetting keeps working memory agile by clearing low-value clutter.',
+            deepDive: {
+              tag: 'Primary Source & Replication',
+              title: 'Über das Gedächtnis (1885) & Modern Replications',
+              paragraphs: [
+                'Published in 1885, Ebbinghaus’s monograph Über das Gedächtnis (Memory: A Contribution to Experimental Psychology) proved that higher mental processes could be measured quantitatively.',
+                'In 2015, cognitive psychologists Jaap Murre and Joeri Dros replicated Ebbinghaus’s exhaustive experiment 130 years later—confirming that his logarithmic decay curve holds remarkably steady, though meaningful narratives decay significantly slower than isolated nonsense syllables.'
+              ],
+              quote: '“Left to itself, every mental content gradually loses its capacity for being revived, or at least suffers loss in this regard under the influence of time.” — Hermann Ebbinghaus, Über das Gedächtnis (1885)'
+            }
+          },
+          {
+            heading: 'Flattening the Curve (The Spacing Effect)',
+            art: 'ebb_4',
+            interactiveForgettingCurve: true,
+            body: 'Ebbinghaus also discovered the antidote. Each time he relearned a fading list just before it vanished, the forgetting curve flattened dramatically. Instead of cramming once for hours, spaced repetition—reviewing at expanding intervals (Day 1, Day 3, Day 7, Day 21)—signals to the brain that a pattern is recurring and worth consolidating into long-term memory.',
+            keyPoint: 'Takeaway: Timing your reviews just before memory fades converts fragile short-term traces into durable mastery.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'Why did Ebbinghaus invent 2,300 nonsense syllables (WID, ZOF, KAX) instead of memorizing poems?',
+            options: [
+              'To test vocal pronunciation speed under stress',
+              'To eliminate prior meaning and personal associations so he could measure pure memory decay',
+              'Because poetry books were banned in his Berlin laboratory'
+            ],
+            correctIndex: 1,
+            explanation: 'Familiar words carry emotional and semantic hooks; nonsense syllables isolated pure retention and decay.'
+          },
+          {
+            question: 'According to the Forgetting Curve, when does the sharpest drop in memory retention occur after a single study session?',
+            options: [
+              'Between Day 7 and Day 14',
+              'Within the first 20 minutes to 24 hours after learning',
+              'Only after 30 days without sleep'
+            ],
+            correctIndex: 1,
+            explanation: 'Retention drops precipitously right away—losing roughly 42% in 20 minutes and nearly 70% within 24 hours without review.'
+          }
+        ],
+        card: {
+          id: 'card-ebbinghaus',
+          name: 'Hermann Ebbinghaus',
+          epithet: 'The Cartographer of Memory',
+          era: '1850 – 1909 • Experimental Psychologist',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'ebb_1',
+          statLabel: 'Experimental Rigor',
+          statValue: '95 / 100',
+          lore: 'Used 2,300 self-invented nonsense syllables and a ticking metronome in Berlin to chart the exponential Forgetting Curve and discover the Spacing Effect—laying the foundation for modern learning science.'
+        }
+      },
+
+      {
+        id: 'dunning-kruger-effect',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Metacognition & Blind Spots',
+        title: 'The Dunning–Kruger Calibration Gap',
+        subtitle: '1999 • Why the skills needed to produce great work are the same skills needed to spot bad work.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'The Double Burden of Incompetence',
+            art: 'bias_lens',
+            body: 'In 1999, Cornell psychologists David Dunning and Justin Kruger tested students on logical reasoning, English grammar, and humor. Participants in the bottom quartile scored in the 12th percentile on average—yet estimated their own performance at the 62nd percentile.',
+            keyPoint: 'Novices lack the metacognitive yardstick required to recognize their own errors.'
+          },
+          {
+            heading: 'The Expert’s Mirror Illusion',
+            art: 'kah_2',
+            body: 'Interestingly, top performers made the opposite calibration error: they underestimated how well they ranked relative to peers. Because tasks felt effortless to them, they falsely assumed everyone else found the material equally straightforward.',
+            keyPoint: 'Training novices in a skill simultaneously sharpens their ability to judge their own accuracy.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'Why do novices frequently overestimate their competence in an unfamiliar field?',
+            options: [
+              'The exact skills needed to recognize mistakes are the skills they have not yet learned',
+              'They always receive inflated test grades',
+              'Experts deliberately hide feedback'
+            ],
+            correctIndex: 0,
+            explanation: 'Competence and accurate self-evaluation rely on the same underlying domain knowledge.'
+          }
+        ],
+        card: {
+          id: 'card-dunning-kruger',
+          name: 'Dunning & Kruger',
+          epithet: 'Mirrors of Metacognition',
+          era: '1999 • Cornell University Study',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'bias_lens',
+          statLabel: 'Self-Calibration',
+          statValue: '91 / 100',
+          lore: 'Demonstrated that acquiring competence is the very antidote that reveals how much more there is to learn.'
+        }
+      },
+
+      {
+        id: 'bystander-effect',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Social Influence & Action',
+        title: 'Crowds and the Bystander Effect',
+        subtitle: '1968 • Why adding more witnesses to an emergency can lower the odds that anyone steps in.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'Safety in Numbers—Or Paralysis?',
+            art: 'crowd_nodes',
+            body: 'Intuition suggests a crowded street is safer during a crisis. Yet Bibb Latané and John Darley discovered the reverse: in controlled smoke-filled room and seizure experiments, 85% of lone participants helped quickly, compared to just 31% when four passive bystanders were present.',
+            keyPoint: 'Pluralistic ignorance leads everyone to glance around, see calm faces, and assume nothing is wrong.'
+          },
+          {
+            heading: 'Breaking Diffusion of Responsibility',
+            art: 'cuba_3',
+            body: 'When dozens of people witness a crisis, moral responsibility fractures into tiny pieces—everyone assumes someone else has already called for help. Emergency responders teach a simple counter-hack: point directly to one person ("You in the blue jacket, call 911") to re-assign singular accountability.',
+            keyPoint: 'Takeaway: Naming or pointing to a specific individual instantly shatters bystander paralysis.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What two psychological forces drive the Bystander Effect in a crowd?',
+            options: [
+              'Diffusion of responsibility and pluralistic ignorance (looking to calm peers for cues)',
+              'Sensory overload and short-term amnesia',
+              'Fear of financial fines'
+            ],
+            correctIndex: 0,
+            explanation: 'Witnesses share responsibility across the group and misread others’ calm outward behavior as proof there is no emergency.'
+          }
+        ],
+        card: {
+          id: 'card-bystander',
+          name: 'Latané & Darley',
+          epithet: 'Analysts of Crowd Hesitation',
+          era: '1968 • Social Psychology',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'crowd_nodes',
+          statLabel: 'Social Dynamics',
+          statValue: '90 / 100',
+          lore: 'Uncovered how pluralistic ignorance and diffused responsibility stall action in groups—and how direct personal appeals restore agency.'
+        }
+      },
+
+      {
+        id: 'zeigarnik-effect',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Working Memory & Focus',
+        title: 'Unfinished Loops & The Zeigarnik Effect',
+        subtitle: '1927 • How a Vienna café observation revealed why interrupted tasks cling to working memory.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'The Café Waiter’s Memory',
+            art: 'memory_wave',
+            body: 'In the 1920s, Lithuanian-Soviet psychologist Bluma Zeigarnik noticed Viennese waiters effortlessly juggling complex unpaid orders—only to forget them completely the moment the bill was paid. Back in Kurt Lewin’s Berlin lab, she confirmed that people recalled interrupted puzzles nearly twice as well as completed ones.',
+            keyPoint: 'Starting a task creates a task-specific mental tension that keeps it active until closure.'
+          },
+          {
+            heading: 'Closing Open Loops',
+            art: 'kah_4',
+            body: 'The Zeigarnik Effect explains why cliffhangers hook TV viewers and why unfinished tasks nag at you at 2:00 AM. You don’t need to finish everything before bed to quiet your mind—writing down a concrete next-step plan satisfies the brain’s need for closure.',
+            keyPoint: 'Takeaway: Use a 2-minute start to overcome procrastination, and a written plan to park open loops.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What did Bluma Zeigarnik discover about interrupted tasks versus completed tasks?',
+            options: [
+              'Unfinished tasks remain more accessible in memory due to unresolved cognitive tension',
+              'Completed tasks are remembered three times better than interrupted ones',
+              'Interruptions permanently erase short-term memory'
+            ],
+            correctIndex: 0,
+            explanation: 'Unresolved goals stay primed in working memory until completed or deliberately offloaded.'
+          }
+        ],
+        card: {
+          id: 'card-zeigarnik',
+          name: 'Bluma Zeigarnik',
+          epithet: 'Keeper of Open Loops',
+          era: '1901 – 1988 • Gestalt Psychologist',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'memory_wave',
+          statLabel: 'Memory Tension',
+          statValue: '89 / 100',
+          lore: 'Turned an observation about café waiters into one of cognitive psychology’s most practical laws of attention, productivity, and storytelling.'
+        }
+      },
+
+      {
+        id: 'halo-effect',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Judgment & First Impressions',
+        title: 'First Impressions & The Halo Effect',
+        subtitle: '1920 • How a single standout trait spills over to color every unrelated judgment.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'Thorndike’s Military Ratings',
+            art: 'bias_lens',
+            body: 'In 1920, psychologist Edward Thorndike asked military officers to rate soldiers across unrelated traits—physique, intelligence, leadership, and character. He discovered impossibly high correlations: an officer who rated a soldier impressive in appearance automatically rated him higher in intelligence and loyalty.',
+            keyPoint: 'The mind strives for narrative coherence, smoothing contradictions to match a dominant first impression.'
+          },
+          {
+            heading: 'Guardrails Against the Halo',
+            art: 'kah_4',
+            body: 'Whether evaluating job candidates, historical figures, or sleek products, one dazzling strength (or one early blunder—the "Horn Effect") distorts every subsequent score. Structured interviews that grade one question at a time across all candidates break the Halo Effect’s spell.',
+            keyPoint: 'Takeaway: Evaluate specific criteria independently before forming a holistic verdict.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'How does the Halo Effect distort human evaluation?',
+            options: [
+              'A single strong impression biases judgments of completely unrelated traits',
+              'People ignore first impressions completely',
+              'Evaluators always penalize attractive or articulate speakers'
+            ],
+            correctIndex: 0,
+            explanation: 'One salient positive trait radiates a "halo" that inflates ratings across unrelated dimensions.'
+          }
+        ],
+        card: {
+          id: 'card-thorndike',
+          name: 'Edward Thorndike',
+          epithet: 'Observer of the Spillover Glow',
+          era: '1874 – 1949 • Behavioral Pioneer',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'bias_lens',
+          statLabel: 'Evaluation Clarity',
+          statValue: '87 / 100',
+          lore: 'Identified the Halo Effect in 1920, exposing how overall impressions silently override trait-by-trait objectivity.'
+        }
+      },
+
+      {
+        id: 'confirmation-bias',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Reasoning & Evidence',
+        title: 'The Pull of Confirmation Bias',
+        subtitle: '1960 • Why smart minds act like defense lawyers for beliefs they already hold.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'Wason’s 2–4–6 Rule Puzzle',
+            art: 'kah_2',
+            body: 'In 1960, British psychologist Peter Wason gave subjects the sequence "2, 4, 6" and asked them to discover his hidden rule by proposing new triplets. Most proposed "8, 10, 12" or "20, 22, 24"—seeking examples that confirmed their guess ("evens increasing by two") rather than testing triplets that could falsify it (like "1, 2, 3", which fit the true rule: any ascending numbers).',
+            keyPoint: 'Humans naturally test hypotheses by looking for confirming hits rather than disconfirming counterexamples.'
+          },
+          {
+            heading: 'Asymmetric Skepticism',
+            art: 'bias_lens',
+            body: 'When evidence supports our view, we ask "Can I believe this?" When evidence challenges us, we ask "Must I believe this?" Deliberately asking "What evidence would prove me wrong?" shifts the mind from advocate to scientist.',
+            keyPoint: 'Takeaway: Seek falsification—one counterexample teaches more than ten confirming anecdotes.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What did Peter Wason’s 2–4–6 experiment reveal about how people test ideas?',
+            options: [
+              'People overwhelmingly test examples that confirm their hypothesis rather than trying to falsify it',
+              'People always test random numbers first',
+              'Confirmation bias occurs only in politics'
+            ],
+            correctIndex: 0,
+            explanation: 'Participants repeatedly tested confirming triples instead of proposing counterexamples that would narrow down the rule.'
+          }
+        ],
+        card: {
+          id: 'card-wason',
+          name: 'Peter Wason',
+          epithet: 'Challenger of Friendly Proof',
+          era: '1924 – 2003 • Cognitive Psychologist',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'kah_2',
+          statLabel: 'Falsification Rigor',
+          statValue: '92 / 100',
+          lore: 'Designed the classic 2–4–6 and Selection Tasks, proving how easily human reasoning gravitates toward confirming preexisting assumptions.'
+        }
+      },
+
+      {
+        id: 'availability-heuristic',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Risk & Probability',
+        title: 'Vivid Stories & The Availability Heuristic',
+        subtitle: '1973 • Why dramatic headlines make rare dangers feel common while quiet risks go unseen.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'Words Starting with K vs. K as Third Letter',
+            art: 'kah_1',
+            body: 'Amos Tversky and Daniel Kahneman asked people whether English has more words starting with the letter K (like king) or words with K as the third letter (like ask, make, take). Most guessed K-first—even though third-letter K words are twice as common—because starting letters are far easier to retrieve from memory.',
+            keyPoint: 'Ease of mental retrieval gets mistaken for objective statistical frequency.'
+          },
+          {
+            heading: 'Media Vividness & Risk Distortion',
+            art: 'bias_lens',
+            body: 'Because dramatic events—plane crashes, shark attacks, lottery winners—are vivid and endlessly replayed, System 1 overestimates their probability, while silent statistical killers (like heart disease or distracted driving) feel distant. Checking base rates anchors intuition back to reality.',
+            keyPoint: 'Takeaway: Never confuse how easily a story comes to mind with how often it actually occurs.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'How does the Availability Heuristic estimate the likelihood of an event?',
+            options: [
+              'By how quickly and vividly examples come to mind',
+              'By consulting actuarial tables automatically',
+              'By averaging the last ten years of census data'
+            ],
+            correctIndex: 0,
+            explanation: 'Mental fluency—how easily an example pops into awareness—acts as a shortcut for probability.'
+          }
+        ],
+        card: {
+          id: 'card-tversky',
+          name: 'Amos Tversky',
+          epithet: 'Master of Heuristics',
+          era: '1937 – 1996 • Mathematical Psychologist',
+          domain: 'Psychology',
+          rarity: 'Epic',
+          art: 'kah_1',
+          statLabel: 'Probabilistic Intuition',
+          statValue: '97 / 100',
+          lore: 'Co-discoverer of the availability and representativeness heuristics, transforming how psychology, medicine, and economics understand human judgment under uncertainty.'
+        }
+      },
+
+      {
+        id: 'sunk-cost-fallacy',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Decision Traps & Loss',
+        title: 'Chasing Ghosts: The Sunk Cost Fallacy',
+        subtitle: '1985 • Why past time, money, and pride trap us in failing projects.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'The Non-Refundable Theater Ticket',
+            art: 'kah_3',
+            body: 'In 1985, psychologists Hal Arkes and Catherine Blumer offered theater patrons season subscriptions at full price or steep discounts. Those who paid full price attended significantly more plays—even when they didn’t enjoy them—just to "get their money’s worth."',
+            keyPoint: 'Rational decisions weigh only future costs and future benefits—past spending is gone regardless.'
+          },
+          {
+            heading: 'Escaping Escalation of Commitment',
+            art: 'curse_maze',
+            body: 'From staying in an unfulfilling career to governments pouring billions into doomed campaigns (the "Concorde Fallacy"), sunk costs combine loss aversion with ego protection: quitting feels like admitting waste. Asking "If I were starting fresh today with zero prior investment, would I choose this?" cuts through the fog.',
+            keyPoint: 'Takeaway: Don’t cling to a mistake just because you spent a long time making it.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'According to rational decision theory, which costs should guide whether to continue a project?',
+            options: [
+              'Only future incremental costs and expected future rewards',
+              'Every dollar and hour already spent since day one',
+              'Whichever option protects past pride most'
+            ],
+            correctIndex: 0,
+            explanation: 'Sunk costs cannot be recovered regardless of your next choice, so only marginal future value matters.'
+          }
+        ],
+        card: {
+          id: 'card-arkes',
+          name: 'Hal Arkes',
+          epithet: 'Breaker of Sunk Traps',
+          era: '1985 • Decision Science',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'kah_3',
+          statLabel: 'Forward Rationality',
+          statValue: '88 / 100',
+          lore: 'Demonstrated how irrecoverable investments distort economic and personal choices—and how clean-slate framing restores clarity.'
+        }
+      },
+
+      {
+        id: 'pygmalion-effect',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Expectations & Growth',
+        title: 'Self-Fulfilling Prophecies & The Pygmalion Effect',
+        subtitle: '1968 • How a leader’s or teacher’s quiet expectations measurably reshape performance.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'The Oak School Experiment',
+            art: 'crowd_nodes',
+            body: 'In 1968, Robert Rosenthal and Lenore Jacobson gave elementary students a standard IQ test—then told teachers that 20% of the children (chosen completely at random) were "intellectual bloomers" poised for rapid growth. Eight months later, those randomly labeled students showed significantly larger IQ gains than peers.',
+            keyPoint: 'Beliefs held by mentors subtly alter tone, patience, feedback quality, and stretch opportunities.'
+          },
+          {
+            heading: 'The Golem Effect Mirror',
+            art: 'bias_lens',
+            body: 'Rosenthal identified four channels through which high expectations operate: warmer climate, richer input, more chances to respond, and constructive feedback. Conversely, low expectations ("the Golem Effect") starve people of challenge. Setting high standards paired with belief unlocks latent potential.',
+            keyPoint: 'Takeaway: Treat people as capable of growth, and your behavior will help make it true.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'How were the "intellectual bloomers" selected in Rosenthal and Jacobson’s 1968 study?',
+            options: [
+              'Completely at random, proving teacher expectations drove the subsequent performance gains',
+              'By selecting only students with the highest baseline scores',
+              'By giving extra tutoring outside school hours'
+            ],
+            correctIndex: 0,
+            explanation: 'Random selection isolated the causal power of teacher expectations on student achievement.'
+          }
+        ],
+        card: {
+          id: 'card-rosenthal',
+          name: 'Robert Rosenthal',
+          epithet: 'Architect of High Expectations',
+          era: '1933 – 2024 • Social Psychologist',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'crowd_nodes',
+          statLabel: 'Expectancy Influence',
+          statValue: '91 / 100',
+          lore: 'Proved that interpersonal expectations act as self-fulfilling prophecies in classrooms, workplaces, and laboratories.'
+        }
+      },
+
+      {
+        id: 'curse-of-knowledge',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Communication & Empathy',
+        title: 'The Curse of Knowledge: The Tappers & Listeners',
+        subtitle: '1990 • Why expertise makes it nearly impossible to remember what not knowing felt like.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'Tapping "Happy Birthday" on a Desk',
+            art: 'curse_maze',
+            body: 'In 1990, Stanford graduate student Elizabeth Newton assigned participants to be "tappers" or "listeners." Tappers tapped the rhythm of well-known songs like "Happy Birthday" on a table and predicted listeners would guess the song 50% of the time. In reality, listeners guessed right only 2.5% of the time (3 out of 120 songs).',
+            keyPoint: 'Tappers heard the full orchestra inside their heads; listeners heard only disconnected Morse-code knocks.'
+          },
+          {
+            heading: 'Bridging the Knowledge Gap',
+            art: 'cleo_2',
+            body: 'Once you master a concept, history timeline, or technical term, you cannot un-hear the melody in your head. Great teachers, writers, and leaders deliberately test explanations on beginners and use concrete analogies so listeners hear the music too.',
+            keyPoint: 'Takeaway: Clarity requires rebuilding the bridge from the beginner’s shore, not shouting from the expert’s.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'In Elizabeth Newton’s 1990 tapping study, what percentage of songs did listeners actually recognize?',
+            options: [
+              'Only 2.5%, far below the 50% tappers predicted',
+              'Over 75% on the first try',
+              'Exactly 50%, matching tappers’ predictions'
+            ],
+            correctIndex: 0,
+            explanation: 'Tappers could not mute the melody playing in their own minds, vastly overestimating how obvious the taps sounded.'
+          }
+        ],
+        card: {
+          id: 'card-curse-knowledge',
+          name: 'Elizabeth Newton',
+          epithet: 'Exposer of the Expert Blind Spot',
+          era: '1990 • Stanford Study',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'curse_maze',
+          statLabel: 'Empathic Clarity',
+          statValue: '89 / 100',
+          lore: 'Showed with a simple tabletop tapping experiment why experts struggle to anticipate beginner confusion.'
+        }
+      },
+
+      {
+        id: 'winners-curse',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Auctions & Overconfidence',
+        title: "The Winner's Curse: When Victory Means Overpaying",
+        subtitle: '1971 • Why winning a competitive bidding war often signals you were the most overly optimistic bidder.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'The Jar of Coins Auction',
+            art: 'curse_maze',
+            body: 'Behavioral economist Richard Thaler famously auctioned a jar containing $8.00 in coins to MBA students. While average estimates hovered below $8.00, the winning bid routinely exceeded $10.00—guaranteeing a financial loss for the "winner."',
+            keyPoint: 'In common-value auctions, estimates scatter around true value—and the highest outlier wins.'
+          },
+          {
+            heading: 'Shaving Your Bid for Reality',
+            art: 'kah_3',
+            body: 'First spotted in 1971 oil-lease auctions by Capen, Clapp, and Campbell, the Winner’s Curse strikes corporate acquisitions, sports free agency, and house bidding wars whenever bidders fail to ask: "What does it imply about true value that nobody else was willing to pay this much?"',
+            keyPoint: 'Takeaway: Account for competitive optimism before celebrating a winning bid.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'Why does winning an uncertain common-value auction frequently result in overpaying?',
+            options: [
+              'The winning bid usually represents the single most optimistic estimation error among all bidders',
+              'Auctioneers always double the price after the gavel falls',
+              'Bidders always know the exact hidden value beforehand'
+            ],
+            correctIndex: 0,
+            explanation: 'When estimates vary around true worth, the highest bid wins precisely because it overshot the most.'
+          }
+        ],
+        card: {
+          id: 'card-thaler',
+          name: 'Richard Thaler',
+          epithet: 'Chronicler of the Winner’s Curse',
+          era: '1945 – Present • Nobel Behavioral Economist',
+          domain: 'Psychology',
+          rarity: 'Epic',
+          art: 'curse_maze',
+          statLabel: 'Market Realism',
+          statValue: '95 / 100',
+          lore: 'Demonstrated how competitive euphoria and failure to condition on winning turn apparent auction victories into systematic losses.'
+        }
+      },
+
+      {
+        id: 'curse-of-dimensionality',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Complexity & Decision Signal',
+        title: 'Lost in Space: The Curse of Dimensionality',
+        subtitle: '1957 • Why adding too many criteria or variables makes patterns vanish into noise.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'Bellman’s Exponential Volume Explosion',
+            art: 'curse_maze',
+            body: 'Mathematician Richard Bellman coined the "Curse of Dimensionality" in 1957 while studying optimization. Imagine 10 points spaced along a 1-foot line: they sit close together. Spread those same 10 points across a 10-dimensional hypercube, and the space expands so astronomically that every point becomes an isolated island.',
+            keyPoint: 'As dimensions grow, data becomes sparse and every option looks equally distant from every other.'
+          },
+          {
+            heading: 'Why Simpler Heuristics Often Beat Complex Models',
+            art: 'kah_4',
+            body: 'In both machine learning and human decision-making, tracking 30 minor pros and cons overfits noise and paralyzes judgment. Focusing on the 2 or 3 highest-leverage dimensions preserves signal and clarity.',
+            keyPoint: 'Takeaway: Cut noisy variables—mastery comes from isolating the vital few dimensions that truly matter.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What happens to a fixed set of data points as you add many extra dimensions or variables?',
+            options: [
+              'The space expands exponentially, making points sparse and patterns harder to distinguish from noise',
+              'Every variable becomes 100% predictive',
+              'Data points cluster tightly into a single spot'
+            ],
+            correctIndex: 0,
+            explanation: 'High-dimensional spaces grow exponentially in volume, diluting sample density and obscuring real patterns.'
+          }
+        ],
+        card: {
+          id: 'card-bellman',
+          name: 'Richard Bellman',
+          epithet: 'Navigator of High Dimensions',
+          era: '1920 – 1984 • Applied Mathematician',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'curse_maze',
+          statLabel: 'Signal Extraction',
+          statValue: '90 / 100',
+          lore: 'Named the Curse of Dimensionality, warning decision-makers and algorithms alike against drowning signal in excessive variables.'
+        }
+      },
+
+      {
+        id: 'paradox-of-choice',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Autonomy & Regret',
+        title: 'The Jam Tasting Study & Paradox of Choice',
+        subtitle: '2000 • When expanding freedom from 6 flavors to 24 cuts action by tenfold.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: '6 Jams vs. 24 Jams in Menlo Park',
+            art: 'curse_maze',
+            body: 'In 2000, psychologists Sheena Iyengar and Mark Lepper set up gourmet jam tasting booths at an upscale California market. A display of 24 jams attracted more curious browsers (60% stopped), yet only 3% bought a jar. When just 6 jams were displayed, 30% of stoppers bought—a tenfold jump in conversion.',
+            keyPoint: 'Abundant choice attracts attention, but excessive trade-offs trigger cognitive overload and paralysis.'
+          },
+          {
+            heading: 'Maximizers vs. Satisficers',
+            art: 'kah_4',
+            body: 'Psychologist Barry Schwartz highlighted how endless menus inflate expectations and post-decision regret ("What if another option was slightly better?"). "Satisficers"—who pick the first option meeting clear core criteria—report markedly higher well-being than perfectionist "Maximizers."',
+            keyPoint: 'Takeaway: Constrain your shortlist early and choose what meets your core standards.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What happened in Iyengar and Lepper’s 2000 jam study when shoppers saw 6 flavors instead of 24?',
+            options: [
+              'A tenfold higher percentage of shoppers actually purchased a jar',
+              'Shoppers refused to look at the table',
+              'Nobody bought any jam from either display'
+            ],
+            correctIndex: 0,
+            explanation: '30% purchased from the 6-jam display versus just 3% from the overwhelming 24-jam display.'
+          }
+        ],
+        card: {
+          id: 'card-iyengar',
+          name: 'Sheena Iyengar',
+          epithet: 'Explorer of Choice Overload',
+          era: '2000 • Columbia Decision Lab',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'curse_maze',
+          statLabel: 'Choice Architecture',
+          statValue: '91 / 100',
+          lore: 'Showed through the iconic jam-tasting field experiment that curating fewer, clearer options liberates action and satisfaction.'
+        }
+      },
+
+      {
+        id: 'hedonic-treadmill',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Adaptation & Well-Being',
+        title: 'Running in Place: The Hedonic Treadmill',
+        subtitle: '1971 • Why windfalls and upgrades fade back into normal faster than we predict.',
+        duration: '4 min',
+        xp: 100,
+        slides: [
+          {
+            heading: 'The Illusion of Permanent Arrival',
+            art: 'memory_wave',
+            body: 'In 1971, psychologists Philip Brickman and Donald Campbell coined the "Hedonic Treadmill" to describe how humans rapidly adapt to new circumstances. A promotion, luxury car, or lottery win sparks a genuine surge of joy—before shifting expectations turn yesterday’s thrill into today’s baseline.',
+            keyPoint: 'Sensory and emotional systems are wired to detect changes rather than static states.'
+          },
+          {
+            heading: 'Stepping Off the Treadmill',
+            art: 'kah_4',
+            body: 'Later research refined the model: while baselines are resilient, they aren’t fixed in stone. Novel experiences, deep relationships, gratitude practices, and purposeful autonomy resist adaptation far better than material upgrades.',
+            keyPoint: 'Takeaway: Invest in shared experiences and mastery rather than chasing permanent happiness from a single purchase.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What does the Hedonic Treadmill describe?',
+            options: [
+              'The tendency to quickly adapt to major positive or negative changes and drift back toward a baseline happiness level',
+              'Running faster on a treadmill increases IQ',
+              'A single windfall permanently doubles happiness for life'
+            ],
+            correctIndex: 0,
+            explanation: 'Hedonic adaptation recalibrates expectations so new luxuries soon feel ordinary.'
+          }
+        ],
+        card: {
+          id: 'card-brickman',
+          name: 'Philip Brickman',
+          epithet: 'Observer of Baseline Adaptation',
+          era: '1943 – 1982 • Social Psychologist',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'memory_wave',
+          statLabel: 'Well-Being Insight',
+          statValue: '88 / 100',
+          lore: 'Coined the Hedonic Treadmill in 1971, revealing why rising expectations absorb material gains—and why meaningful experiences endure.'
+        }
+      },
+
+      {
+        id: 'asch-conformity-experiments',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Social Pressure & Dissent',
+        title: "Asch's Line Experiments & Group Conformity",
+        subtitle: '1951 • How a unanimous room can bend public judgment—and how one ally breaks the spell.',
+        duration: '4 min',
+        xp: 105,
+        slides: [
+          {
+            heading: 'The Unmistakable Line Comparison',
+            art: 'crowd_nodes',
+            body: 'In 1951, Solomon Asch placed a single real participant in a room with seven actors posing as fellow students. Shown a target line and three comparison lines of obviously different lengths, the actors unanimously named a clearly wrong line on 12 critical trials.',
+            keyPoint: 'Alone, participants erred less than 1% of the time; facing a unanimous group, 75% conformed at least once.'
+          },
+          {
+            heading: 'The Power of a Single Ally',
+            art: 'cuba_3',
+            body: 'Across all critical trials, participants gave the obviously false group answer 37% of the time—some doubting their eyes, others fearing ridicule. Yet when Asch instructed just ONE actor to give the true answer, conformity plummeted by over 75%.',
+            keyPoint: 'Takeaway: You don’t need a majority to stop group conformity—one dissenting voice frees others to speak honestly.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What happened in Solomon Asch’s experiments when even a single confederate disagreed with the unanimous wrong majority?',
+            options: [
+              'Conformity dropped dramatically, cutting false answers by more than three-quarters',
+              'Participants conformed even more strongly',
+              'Participants walked out of the building immediately'
+            ],
+            correctIndex: 0,
+            explanation: 'Breaking unanimity shattered social pressure and empowered participants to trust their own perception.'
+          }
+        ],
+        card: {
+          id: 'card-asch',
+          name: 'Solomon Asch',
+          epithet: 'Tester of Unanimous Pressure',
+          era: '1907 – 1996 • Gestalt Social Psychologist',
+          domain: 'Psychology',
+          rarity: 'Epic',
+          art: 'crowd_nodes',
+          statLabel: 'Independence Index',
+          statValue: '94 / 100',
+          lore: 'Proved both how strongly unanimous groups bend individual judgment and how decisively a single courageous ally restores truth.'
+        }
+      },
+
+      {
+        id: 'milgram-obedience-studies',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Authority & Escalation',
+        title: "Milgram's Obedience Studies & Gradual Escalation",
+        subtitle: '1961 • How incremental steps and institutional authority override personal conscience.',
+        duration: '5 min',
+        xp: 110,
+        slides: [
+          {
+            heading: 'The Yale Shock Generator',
+            art: 'spe_1',
+            body: 'Beginning in 1961 at Yale University, Stanley Milgram recruited ordinary adults for what they believed was a memory study. Instructed by a lab-coated experimenter to administer escalating simulated electric shocks (from 15V up to 450V) to an unseen learner whenever he missed a word pair, 65% of participants continued all the way to the maximum switch.',
+            keyPoint: 'Before the study, psychiatrists predicted fewer than 1% of people would go to the end.'
+          },
+          {
+            heading: 'The Foot-in-the-Door Trap',
+            art: 'spe_3',
+            body: 'Milgram’s study did not start at 450 volts—it climbed in tiny 15-volt increments, making each step feel barely different from the last, while the authority figure assumed responsibility ("The experiment requires that you continue"). When two experimenters disagreed in front of the participant, obedience dropped to zero.',
+            keyPoint: 'Takeaway: Watch out for incremental escalations—draw bright ethical lines before taking the first small compromise.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What structural feature of Milgram’s procedure made it harder for participants to stop?',
+            options: [
+              'Incremental 15-volt escalations paired with an authority figure claiming responsibility',
+              'Participants were locked inside the room',
+              'Participants were paid a million-dollar bonus'
+            ],
+            correctIndex: 0,
+            explanation: 'Gradual step-by-step escalation and diffusion of responsibility to an institutional authority entrapped participants.'
+          }
+        ],
+        card: {
+          id: 'card-milgram',
+          name: 'Stanley Milgram',
+          epithet: 'Investigator of Authority',
+          era: '1933 – 1984 • Social Psychologist',
+          domain: 'Psychology',
+          rarity: 'Epic',
+          art: 'spe_1',
+          statLabel: 'Authority Analysis',
+          statValue: '93 / 100',
+          lore: 'Revealed how institutional prestige, proximity, and gradual escalation shape human obedience—sparking enduring insights into ethical courage.'
+        }
+      },
+
+      {
+        id: 'skinner-operant-conditioning',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Habits & Variable Rewards',
+        title: "Skinner's Operant Conditioning & Variable Schedules",
+        subtitle: '1938 • Why unpredictable rewards forge the most persistent habits on Earth.',
+        duration: '4 min',
+        xp: 105,
+        slides: [
+          {
+            heading: 'Shaping Behavior Through Consequences',
+            art: 'pav_2',
+            body: 'While Pavlov studied involuntary reflexes triggered before an action, Harvard psychologist B.F. Skinner mapped Operant Conditioning: how voluntary behaviors are strengthened or weakened by the consequences that immediately follow them.',
+            keyPoint: 'Actions followed by timely rewards repeat; actions followed by friction or indifference fade.'
+          },
+          {
+            heading: 'The Slot-Machine Schedule',
+            art: 'pav_3',
+            body: 'Skinner discovered that *when* a reward arrives matters more than how big it is. Fixed schedules (a paycheck every two weeks) produce steady pauses, whereas Variable-Ratio schedules—where rewards arrive after an unpredictable number of tries—generate relentless engagement, powering everything from slot machines to pull-to-refresh social feeds.',
+            keyPoint: 'Takeaway: Notice where variable rewards hijack your attention, and use small immediate rewards to build good habits.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'Which reinforcement schedule produces the highest, most persistent response rate?',
+            options: [
+              'Variable-ratio schedules, where rewards arrive after an unpredictable number of actions',
+              'Never rewarding the behavior at all',
+              'Fixed-interval schedules once per year'
+            ],
+            correctIndex: 0,
+            explanation: 'Unpredictable variable-ratio rewards sustain rapid, extinction-resistant behavior.'
+          }
+        ],
+        card: {
+          id: 'card-skinner',
+          name: 'B.F. Skinner',
+          epithet: 'Mapmaker of Reinforcement',
+          era: '1904 – 1990 • Behavioral Psychologist',
+          domain: 'Psychology',
+          rarity: 'Rare',
+          art: 'pav_2',
+          statLabel: 'Habit Architecture',
+          statValue: '92 / 100',
+          lore: 'Charted the schedules of reinforcement that govern habit formation, skill shaping, and modern digital interface loops.'
+        }
+      },
+
+      {
+        id: 'loftus-misinformation-effect',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Eyewitness Memory & Suggestion',
+        title: "Loftus & Palmer's Misinformation Effect",
+        subtitle: '1974 • How changing a single verb rewrites eyewitness memories of a car crash.',
+        duration: '4 min',
+        xp: 105,
+        slides: [
+          {
+            heading: '"Smashed" vs. "Contacted"',
+            art: 'memory_wave',
+            body: 'In 1974, cognitive psychologists Elizabeth Loftus and John Palmer showed participants films of traffic accidents and asked how fast the cars were going when they hit. Changing a single verb transformed memory: subjects asked about cars that "smashed" estimated 40.8 mph, versus 31.8 mph for "contacted."',
+            keyPoint: 'Human memory is not a video camera—it actively reconstructs events using post-event cues.'
+          },
+          {
+            heading: 'Planting Broken Glass That Never Existed',
+            art: 'bias_lens',
+            body: 'One week later, without rewatching the video, participants who heard the word "smashed" were more than twice as likely to falsely remember seeing broken glass at the scene—even though none existed. Leading questions in courtrooms, journalism, and everyday arguments can quietly edit past recollections.',
+            keyPoint: 'Takeaway: Record observations immediately with neutral, open-ended questions before hindsight reshapes them.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'What happened one week later to participants asked how fast the cars were going when they "smashed"?',
+            options: [
+              'They were significantly more likely to falsely recall seeing broken glass that was never in the film',
+              'They recalled the exact speedometer reading to the decimal',
+              'They forgot watching any video at all'
+            ],
+            correctIndex: 0,
+            explanation: 'The violent verb "smashed" blended with the original memory trace, generating false recall of broken glass.'
+          }
+        ],
+        card: {
+          id: 'card-loftus',
+          name: 'Elizabeth Loftus',
+          epithet: 'Investigator of Reconstructive Memory',
+          era: '1944 – Present • Cognitive Psychologist',
+          domain: 'Psychology',
+          rarity: 'Epic',
+          art: 'memory_wave',
+          statLabel: 'Forensic Insight',
+          statValue: '96 / 100',
+          lore: 'Demonstrated the malleability of human recollection, reshaping legal standards for eyewitness testimony around the world.'
+        }
+      },
+
+      {
+        id: 'festinger-cognitive-dissonance',
+        pathId: 'psychology',
+        category: 'Psychology',
+        crossTag: 'Self-Justification & Attitude Shift',
+        title: "Festinger & Carlsmith's $1 Cognitive Dissonance Study",
+        subtitle: '1959 • Why getting paid LESS to tell a lie makes you believe it more.',
+        duration: '4 min',
+        xp: 105,
+        slides: [
+          {
+            heading: 'Turning Wooden Pegs for an Hour',
+            art: 'kah_3',
+            body: 'In 1959, Leon Festinger and James Carlsmith had Stanford students spend an hour turning wooden pegs a quarter-turn at a time—a mind-numbing task. Afterward, students were paid either $1 or $20 to tell the next waiting participant that the task was exciting and fun.',
+            keyPoint: 'Holding two conflicting cognitions ("I am an honest person" vs. "I just lied for almost nothing") creates uncomfortable tension.'
+          },
+          {
+            heading: 'Insufficient Justification Changes Beliefs',
+            art: 'kah_4',
+            body: 'When surveyed privately later, the $20 group admitted the peg task was boring—they had a big external excuse for lying. Shockingly, the $1 group rated the task genuinely enjoyable! Without enough money to justify the lie, their minds resolved the dissonance by convincing themselves they actually liked it.',
+            keyPoint: 'Takeaway: Attitudes often follow actions—when we sacrifice or suffer for something with little external reward, we rationalize its value.'
+          }
+        ],
+        quiz: [
+          {
+            question: 'Why did participants paid $1 rate the boring peg task as more enjoyable than those paid $20?',
+            options: [
+              'With insufficient external money to justify lying, they reduced cognitive dissonance by shifting their private attitude',
+              '$1 was worth more than $20 in 1959',
+              'The $20 group never performed the peg task'
+            ],
+            correctIndex: 0,
+            explanation: 'Lacking an external financial excuse for saying the task was fun, the $1 group aligned their internal belief with their behavior.'
+          }
+        ],
+        card: {
+          id: 'card-festinger',
+          name: 'Leon Festinger',
+          epithet: 'Resolver of Inner Tension',
+          era: '1919 – 1989 • Social Psychologist',
+          domain: 'Psychology',
+          rarity: 'Epic',
+          art: 'kah_3',
+          statLabel: 'Self-Justification',
+          statValue: '95 / 100',
+          lore: 'Formulated Cognitive Dissonance Theory, explaining how the drive for internal consistency shapes beliefs, rationalization, and attitude change.'
+        }
+      }
+    ];
+
+    const INSIGHT_SPARKS = [
+      {
+        tag: 'History × Cognitive Bias',
+        title: 'The Hindsight Bias Trap',
+        body: 'Once a historical outcome happens (like the 1929 crash or the fall of Rome), our brains retroactively rewrite memories to make the event feel "inevitable"—blinding us to how uncertain contemporaries truly felt.'
+      },
+      {
+        tag: 'Memory × Learning',
+        title: 'The Testing Effect',
+        body: 'Closing a book and struggling to recall an idea strengthens neural pathways far more than rereading highlighted text three times—even when recall feels difficult.'
+      },
+      {
+        tag: 'Leadership × Psychology',
+        title: 'The Abilene Paradox',
+        body: 'Groups frequently agree on a course of action that nobody actually wants because each individual falsely assumes everyone else favors it.'
+      },
+      {
+        tag: 'Ancient Rhetoric × Persuasion',
+        title: 'The Pratfall Effect',
+        body: 'Psychologist Elliot Aronson found that highly competent leaders actually become more likable and persuasive when they admit a minor human blunder.'
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * APPLICATION STATE & PERSISTENCE
+     * ============================================================================
+     */
+    const STORAGE_KEY = 'chronicle_and_mind_v2';
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            xp: parsed.xp || 0,
+            streak: parsed.streak || 1,
+            completedStories: Array.isArray(parsed.completedStories) ? parsed.completedStories : [],
+            unlockedCards: Array.isArray(parsed.unlockedCards) ? parsed.unlockedCards : [],
+            filter: parsed.filter || 'all'
+          };
+        }
+      } catch (e) {
+        console.warn('Storage unavailable, using session memory.');
+      }
+      return {
+        xp: 0,
+        streak: 1,
+        completedStories: [],
+        unlockedCards: [],
+        filter: 'all'
+      };
+    }
+
+    let state = loadProgress();
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // ignore storage quota errors
+      }
+      syncHeaderUI();
+    }
+
+    // Active Reader & Interactive Simulation State
+    let player = {
+      view: 'explore', // 'explore' | 'story' | 'vault'
+      storyId: null,
+      searchQuery: '',
+      stepIndex: 0,
+      quizAnswers: {},
+      crtAnswer: null,
+      fcStrength: 0.85,
+      fcMultiplier: 2.4,
+      fcReviews: { 1: true, 3: true, 7: true },
+      fcHoverDay: 5.0,
+      isSpeaking: false,
+      autoAdvance: false,
+      speechRate: 1.0,
+      sparkIndex: 0,
+      inspectedCardId: null
+    };
+
+    /**
+     * ============================================================================
+     * ONE-CLICK SELF-DOWNLOAD (.HTML FILE EXPORT)
+     * ============================================================================
+     */
+    function downloadAppHTML(filename = 'index.html') {
+      try {
+        stopSpeech();
+        const docClone = document.documentElement.cloneNode(true);
+        // Clean transient runtime DOM inside the cloned root so saved file boots fresh
+        const clonedRoot = docClone.querySelector('#app-root');
+        if (clonedRoot) clonedRoot.innerHTML = '';
+        const clonedSpark = docClone.querySelector('#spark-modal');
+        if (clonedSpark) clonedSpark.classList.add('hidden');
+        const clonedToast = docClone.querySelector('#toast-banner');
+        if (clonedToast) clonedToast.classList.add('opacity-0');
+
+        const fullHTML = '<!DOCTYPE html>\n' + docClone.outerHTML;
+        const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast(`Saved ${filename} to your Downloads folder!`);
+      } catch (err) {
+        showToast('Download blocked by browser preview sandbox — copy source or open in new tab.');
+      }
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-text');
+      if (!banner || !text) return;
+      text.textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-2');
+      }, 3200);
+    }
+
+    /**
+     * ============================================================================
+     * WEB SPEECH API NARRATOR
+     * ============================================================================
+     */
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      player.isSpeaking = false;
+      updateAudioUI();
+    }
+
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) {
+        showToast('Audio narration is not supported in this browser.');
+        return;
+      }
+      if (player.isSpeaking) {
+        stopSpeech();
+        return;
+      }
+
+      const story = STORIES.find(s => s.id === player.storyId);
+      if (!story || player.stepIndex >= story.slides.length) return;
+
+      const slide = story.slides[player.stepIndex];
+      const utterance = new SpeechSynthesisUtterance(`${slide.heading}. ${slide.body}`);
+      utterance.rate = player.speechRate;
+      utterance.pitch = 1.0;
+
+      utterance.onend = () => {
+        player.isSpeaking = false;
+        updateAudioUI();
+        if (player.autoAdvance && player.view === 'story' && player.stepIndex < story.slides.length - 1) {
+          player.stepIndex += 1;
+          render();
+          setTimeout(() => toggleSpeech(), 250);
+        }
+      };
+
+      utterance.onerror = () => {
+        player.isSpeaking = false;
+        updateAudioUI();
+      };
+
+      window.speechSynthesis.cancel();
+      player.isSpeaking = true;
+      updateAudioUI();
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function cycleSpeechRate() {
+      const rates = [1.0, 1.25, 1.5];
+      const nextIdx = (rates.indexOf(player.speechRate) + 1) % rates.length;
+      player.speechRate = rates[nextIdx];
+      if (player.isSpeaking) {
+        stopSpeech();
+        toggleSpeech();
+      } else {
+        updateAudioUI();
+      }
+    }
+
+    function toggleAutoAdvance() {
+      player.autoAdvance = !player.autoAdvance;
+      updateAudioUI();
+    }
+
+    function updateAudioUI() {
+      const playBtn = document.getElementById('audio-play-btn');
+      const rateBtn = document.getElementById('audio-rate-btn');
+      const autoBtn = document.getElementById('audio-auto-btn');
+      if (playBtn) {
+        playBtn.innerHTML = player.isSpeaking
+          ? `<span>⏸</span><span>Pause Audio</span>`
+          : `<span>▶</span><span>Listen</span>`;
+        playBtn.className = player.isSpeaking
+          ? 'px-3.5 py-2 rounded-xl bg-gold text-ink text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all'
+          : 'px-3.5 py-2 rounded-xl bg-ink text-parchment text-xs font-bold flex items-center gap-1.5 hover:bg-stone-800 transition-all';
+      }
+      if (rateBtn) rateBtn.textContent = `${player.speechRate}x`;
+      if (autoBtn) {
+        autoBtn.className = player.autoAdvance
+          ? 'px-2.5 py-2 rounded-xl bg-emerald-100 border border-emerald-300 text-emerald-900 text-xs font-bold transition-colors'
+          : 'px-2.5 py-2 rounded-xl bg-parchmentDark border border-stone-200 text-inkMuted text-xs font-semibold hover:text-ink transition-colors';
+      }
+    }
+
+    /**
+     * ============================================================================
+     * NAVIGATION & ACTIONS
+     * ============================================================================
+     */
+    function syncHeaderUI() {
+      const total = STORIES.length;
+      const unlocked = state.unlockedCards.length;
+      document.getElementById('header-xp').textContent = `${state.xp} XP`;
+      document.getElementById('header-streak').textContent = `${state.streak}d`;
+      document.getElementById('vault-badge-desktop').textContent = `${unlocked}/${total}`;
+      document.getElementById('vault-badge-mobile').textContent = `${unlocked}/${total}`;
+
+      const expDesk = document.getElementById('nav-explore-desktop');
+      const vltDesk = document.getElementById('nav-vault-desktop');
+      const expMob = document.getElementById('nav-explore-mobile');
+      const vltMob = document.getElementById('nav-vault-mobile');
+
+      const activeDesk = 'px-4 py-1.5 rounded-lg text-sm font-bold bg-parchment text-ink shadow-2xs transition-all';
+      const inactiveDesk = 'px-4 py-1.5 rounded-lg text-sm font-semibold text-inkMuted hover:text-ink transition-all';
+
+      if (expDesk && vltDesk) {
+        expDesk.className = player.view !== 'vault' ? activeDesk : inactiveDesk;
+        vltDesk.className = player.view === 'vault' ? `${activeDesk} flex items-center gap-1.5` : `${inactiveDesk} flex items-center gap-1.5`;
+      }
+      if (expMob && vltMob) {
+        expMob.className = `flex flex-col items-center justify-center gap-0.5 w-1/2 py-1 rounded-xl transition-colors ${player.view !== 'vault' ? 'text-ink font-bold' : 'text-inkMuted'}`;
+        vltMob.className = `flex flex-col items-center justify-center gap-0.5 w-1/2 py-1 rounded-xl transition-colors ${player.view === 'vault' ? 'text-ink font-bold' : 'text-inkMuted'}`;
+      }
+    }
+
+    function navigateTo(view) {
+      stopSpeech();
+      player.view = view;
+      if (view !== 'story') player.storyId = null;
+      syncHeaderUI();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setFilter(filter) {
+      state.filter = filter;
+      saveProgress();
+      render();
+    }
+
+    function setSearchQuery(val) {
+      player.searchQuery = val;
+      render();
+      const input = document.getElementById('story-search-input');
+      if (input) {
+        input.focus();
+        input.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function openStory(storyId) {
+      stopSpeech();
+      player.view = 'story';
+      player.storyId = storyId;
+      player.stepIndex = 0;
+      player.quizAnswers = {};
+      player.crtAnswer = null;
+      syncHeaderUI();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function nextStep() {
+      const story = STORIES.find(s => s.id === player.storyId);
+      if (!story) return;
+      stopSpeech();
+      player.stepIndex += 1;
+
+      // Completing quiz moves to celebration step and grants XP + card
+      if (player.stepIndex === story.slides.length + 1) {
+        const firstCompletion = !state.completedStories.includes(story.id);
+        if (firstCompletion) {
+          state.completedStories.push(story.id);
+          state.xp += story.xp;
+          if (!state.unlockedCards.includes(story.card.id)) {
+            state.unlockedCards.push(story.card.id);
+          }
+          saveProgress();
+        }
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function prevStep() {
+      if (player.stepIndex > 0) {
+        stopSpeech();
+        player.stepIndex -= 1;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function selectQuizOption(qIdx, optIdx) {
+      if (player.quizAnswers[qIdx] !== undefined) return;
+      player.quizAnswers[qIdx] = optIdx;
+      render();
+    }
+
+    function answerCRT(val) {
+      player.crtAnswer = val;
+      render();
+    }
+
+    function openSparkModal() {
+      renderSparkContent();
+      document.getElementById('spark-modal').classList.remove('hidden');
+    }
+
+    function closeSparkModal() {
+      document.getElementById('spark-modal').classList.add('hidden');
+    }
+
+    function nextSpark() {
+      player.sparkIndex = (player.sparkIndex + 1) % INSIGHT_SPARKS.length;
+      renderSparkContent();
+    }
+
+    function renderSparkContent() {
+      const spark = INSIGHT_SPARKS[player.sparkIndex];
+      document.getElementById('spark-content').innerHTML = `
+        <div class="text-xs font-bold uppercase tracking-wider text-psych">${spark.tag}</div>
+        <h3 class="font-serif text-2xl font-bold text-ink">${spark.title}</h3>
+        <p class="text-sm sm:text-base text-inkMuted leading-relaxed">${spark.body}</p>
+      `;
+    }
+
+    /**
+     * ============================================================================
+     * INTERACTIVE EBBINGHAUS FORGETTING CURVE SIMULATOR
+     * ============================================================================
+     */
+    function computeForgettingPoint(day, s0, mult, reviews) {
+      const noReview = 100 * Math.exp(-day / s0);
+      const checkpoints = [1, 3, 7].filter(d => reviews[d]);
+      let lastReviewDay = 0;
+      let currentS = s0;
+
+      for (const cp of checkpoints) {
+        if (day >= cp) {
+          lastReviewDay = cp;
+          currentS *= mult;
+        }
+      }
+      const spaced = 100 * Math.exp(-(day - lastReviewDay) / currentS);
+      return {
+        noReview: Math.max(0, Math.min(100, noReview)),
+        spaced: Math.max(0, Math.min(100, spaced))
+      };
+    }
+
+    function updateForgettingSim(param, value) {
+      if (param === 'strength') {
+        player.fcStrength = parseFloat(value);
+      } else if (param === 'multiplier') {
+        player.fcMultiplier = parseFloat(value);
+      } else if (param === 'hoverDay') {
+        player.fcHoverDay = parseFloat(value);
+      }
+      renderForgettingSimulatorDOM();
+    }
+
+    function toggleReviewCheckpoint(day) {
+      player.fcReviews[day] = !player.fcReviews[day];
+      renderForgettingSimulatorDOM();
+    }
+
+    function buildForgettingSimulatorHTML() {
+      return `
+        <div id="fc-simulator-box" class="p-4 sm:p-5 rounded-2xl bg-psychLight/65 border border-psych/25 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-psych">Interactive Memory Lab</span>
+              <h3 class="font-serif text-lg font-bold text-ink leading-tight">Forgetting Curve &amp; Spaced Repetition Simulator</h3>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-semibold">
+              <span class="inline-flex items-center gap-1.5 text-hist">
+                <span class="w-2.5 h-2.5 rounded-full bg-hist inline-block"></span>No Review
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-emerald-800">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span>Spaced Review
+              </span>
+            </div>
+          </div>
+
+          <!-- Live 4-Metric Readout -->
+          <div id="fc-readout" class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 rounded-xl bg-parchment border border-stone-200 text-center"></div>
+
+          <!-- Interactive SVG Dual-Curve Chart -->
+          <div class="bg-parchment rounded-2xl border border-stone-200 p-2 sm:p-3">
+            <svg id="fc-chart-svg" viewBox="0 0 420 205" class="w-full h-auto select-none cursor-crosshair touch-none"></svg>
+          </div>
+
+          <!-- Day Scrubber Slider -->
+          <label class="block p-3 rounded-xl bg-parchment border border-stone-200 space-y-1">
+            <div class="flex justify-between text-xs font-semibold">
+              <span class="text-ink">Inspect Elapsed Time (Scrub Chart or Slider)</span>
+              <span id="fc-day-label" class="font-mono text-gold font-bold">Day ${player.fcHoverDay.toFixed(1)}</span>
+            </div>
+            <input id="fc-day-slider" type="range" min="0" max="14" step="0.1" value="${player.fcHoverDay}"
+              oninput="updateForgettingSim('hoverDay', this.value)"
+              class="w-full accent-[#C88A2E] cursor-pointer" />
+          </label>
+
+          <!-- Review Day Checkpoints -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <span class="text-xs font-semibold text-ink">Active Review Boosts:</span>
+            <div id="fc-checkpoints" class="flex items-center gap-2"></div>
+          </div>
+
+          <!-- Sliders for S0 and Multiplier -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <label class="block p-3 rounded-xl bg-parchment border border-stone-200 space-y-1.5">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-ink">Initial Memory Strength (S₀)</span>
+                <span id="fc-s0-label" class="font-mono text-psych font-bold">${player.fcStrength.toFixed(2)}d</span>
+              </div>
+              <input type="range" min="0.4" max="2.0" step="0.05" value="${player.fcStrength}"
+                oninput="updateForgettingSim('strength', this.value)"
+                class="w-full accent-[#2B4C7E] cursor-pointer" />
+              <div class="flex justify-between text-[10px] text-inkMuted">
+                <span>Nonsense (0.4d)</span>
+                <span>Rich Story (2.0d)</span>
+              </div>
+            </label>
+
+            <label class="block p-3 rounded-xl bg-parchment border border-stone-200 space-y-1.5">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-ink">Review Stability Multiplier</span>
+                <span id="fc-mult-label" class="font-mono text-emerald-700 font-bold">${player.fcMultiplier.toFixed(1)}x</span>
+              </div>
+              <input type="range" min="1.5" max="3.5" step="0.1" value="${player.fcMultiplier}"
+                oninput="updateForgettingSim('multiplier', this.value)"
+                class="w-full accent-[#059669] cursor-pointer" />
+              <div class="flex justify-between text-[10px] text-inkMuted">
+                <span>Passive Reread (1.5x)</span>
+                <span>Active Recall (3.5x)</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderForgettingSimulatorDOM() {
+      const svg = document.getElementById('fc-chart-svg');
+      const readout = document.getElementById('fc-readout');
+      const cpContainer = document.getElementById('fc-checkpoints');
+      if (!svg || !readout || !cpContainer) return;
+
+      const s0Label = document.getElementById('fc-s0-label');
+      const multLabel = document.getElementById('fc-mult-label');
+      const dayLabel = document.getElementById('fc-day-label');
+      const daySlider = document.getElementById('fc-day-slider');
+      if (s0Label) s0Label.textContent = `${player.fcStrength.toFixed(2)}d`;
+      if (multLabel) multLabel.textContent = `${player.fcMultiplier.toFixed(1)}x`;
+      if (dayLabel) dayLabel.textContent = `Day ${player.fcHoverDay.toFixed(1)}`;
+      if (daySlider) daySlider.value = player.fcHoverDay;
+
+      cpContainer.innerHTML = [1, 3, 7].map(d => {
+        const active = !!player.fcReviews[d];
+        return `
+          <button type="button" onclick="toggleReviewCheckpoint(${d})"
+            class="px-2.5 py-1 rounded-lg text-xs font-bold border transition-all ${
+              active
+                ? 'bg-emerald-600 text-white border-emerald-700 shadow-2xs'
+                : 'bg-parchment text-inkMuted border-stone-300 hover:text-ink'
+            }">
+            Day ${d} ${active ? '✓' : '+'}
+          </button>
+        `;
+      }).join('');
+
+      const hoverStats = computeForgettingPoint(player.fcHoverDay, player.fcStrength, player.fcMultiplier, player.fcReviews);
+      const gain = Math.max(0, Math.round(hoverStats.spaced - hoverStats.noReview));
+      readout.innerHTML = `
+        <div>
+          <div class="text-[10px] font-bold uppercase text-inkMuted">Day Elapsed</div>
+          <div class="font-mono text-sm font-bold text-ink">Day ${player.fcHoverDay.toFixed(1)}</div>
+        </div>
+        <div>
+          <div class="text-[10px] font-bold uppercase text-hist">No Review</div>
+          <div class="font-mono text-sm font-bold text-hist">${Math.round(hoverStats.noReview)}%</div>
+        </div>
+        <div>
+          <div class="text-[10px] font-bold uppercase text-emerald-700">Spaced Review</div>
+          <div class="font-mono text-sm font-bold text-emerald-700">${Math.round(hoverStats.spaced)}%</div>
+        </div>
+        <div>
+          <div class="text-[10px] font-bold uppercase text-psych">Retention Gain</div>
+          <div class="font-mono text-sm font-bold text-psych">+${gain}%</div>
+        </div>
+      `;
+
+      const padL = 38, padR = 14, padT = 16, padB = 28;
+      const w = 420 - padL - padR;
+      const h = 205 - padT - padB;
+      const maxDays = 14;
+
+      const xOf = (d) => padL + (d / maxDays) * w;
+      const yOf = (pct) => padT + ((100 - pct) / 100) * h;
+
+      const sampleDays = [];
+      for (let i = 0; i <= 140; i++) {
+        const d = Number((i * 0.1).toFixed(1));
+        if ([1, 3, 7].includes(d) && player.fcReviews[d]) {
+          sampleDays.push(d - 0.001);
+        }
+        sampleDays.push(d);
+      }
+
+      let noReviewPath = '';
+      let spacedPath = '';
+      sampleDays.forEach((d, idx) => {
+        const pt = computeForgettingPoint(d, player.fcStrength, player.fcMultiplier, player.fcReviews);
+        const cmd = idx === 0 ? 'M' : 'L';
+        noReviewPath += `${cmd}${xOf(d).toFixed(1)},${yOf(pt.noReview).toFixed(1)} `;
+        spacedPath += `${cmd}${xOf(d).toFixed(1)},${yOf(pt.spaced).toFixed(1)} `;
+      });
+
+      const hoverX = xOf(player.fcHoverDay);
+      const hoverYNo = yOf(hoverStats.noReview);
+      const hoverYSp = yOf(hoverStats.spaced);
+
+      const yTicks = [0, 25, 50, 75, 100].map(pct => `
+        <line x1="${padL}" y1="${yOf(pct)}" x2="${padL + w}" y2="${yOf(pct)}" stroke="#E7E2D8" stroke-width="1" />
+        <text x="${padL - 6}" y="${yOf(pct) + 3}" text-anchor="end" fill="#57524B" font-family="monospace" font-size="9">${pct}%</text>
+      `).join('');
+
+      const xTicks = [0, 1, 3, 7, 10, 14].map(d => `
+        <text x="${xOf(d)}" y="${padT + h + 16}" text-anchor="middle" fill="#57524B" font-family="monospace" font-size="9">D${d}</text>
+      `).join('');
+
+      const peakMarkers = [1, 3, 7].filter(d => player.fcReviews[d]).map(d => `
+        <circle cx="${xOf(d)}" cy="${yOf(100)}" r="3.5" fill="#059669" stroke="#FAF7F2" stroke-width="1.2" />
+      `).join('');
+
+      svg.innerHTML = `
+        ${yTicks}
+        ${xTicks}
+        <path d="${spacedPath}" fill="none" stroke="#059669" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="${noReviewPath}" fill="none" stroke="#9E3B33" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round" />
+        ${peakMarkers}
+        <line x1="${hoverX}" y1="${padT}" x2="${hoverX}" y2="${padT + h}" stroke="#C88A2E" stroke-width="1.5" stroke-dasharray="2 2" />
+        <circle cx="${hoverX}" cy="${hoverYNo}" r="4" fill="#9E3B33" stroke="#FAF7F2" stroke-width="1.5" />
+        <circle cx="${hoverX}" cy="${hoverYSp}" r="4.5" fill="#059669" stroke="#FAF7F2" stroke-width="1.5" />
+      `;
+
+      if (!svg.dataset.bound) {
+        svg.dataset.bound = '1';
+        const handleScrub = (clientX) => {
+          const rect = svg.getBoundingClientRect();
+          const relX = ((clientX - rect.left) / rect.width) * 420;
+          const clampedX = Math.max(padL, Math.min(padL + w, relX));
+          const dayVal = ((clampedX - padL) / w) * maxDays;
+          player.fcHoverDay = Math.max(0, Math.min(14, dayVal));
+          renderForgettingSimulatorDOM();
+        };
+        svg.addEventListener('pointermove', (e) => handleScrub(e.clientX));
+        svg.addEventListener('pointerdown', (e) => handleScrub(e.clientX));
+      }
+    }
+
+    /**
+     * ============================================================================
+     * VIEW RENDERERS (EXPLORE PATHS, STORY READER, COLLECTION VAULT)
+     * ============================================================================
+     */
+    function renderExploreView() {
+      const completedCount = state.completedStories.length;
+      const totalStories = STORIES.length;
+      const pct = Math.round((completedCount / totalStories) * 100);
+      const query = (player.searchQuery || '').trim().toLowerCase();
+
+      const filterBtns = [
+        { id: 'all', label: `All Stories (${STORIES.length})` },
+        { id: 'history', label: `History (${STORIES.filter(s => s.pathId === 'history').length})` },
+        { id: 'psychology', label: `Psychology (${STORIES.filter(s => s.pathId === 'psychology').length})` }
+      ].map(tab => {
+        const active = state.filter === tab.id;
+        return `
+          <button type="button" onclick="setFilter('${tab.id}')"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+              active
+                ? 'bg-ink text-parchment shadow-sm'
+                : 'bg-parchmentDark text-inkMuted hover:text-ink border border-stone-200/80'
+            }">
+            ${tab.label}
+          </button>
+        `;
+      }).join('');
+
+      const visiblePaths = PATHS.filter(p => state.filter === 'all' || state.filter === p.id);
+
+      const pathsHTML = visiblePaths.map(path => {
+        const pathStories = STORIES.filter(s => {
+          if (s.pathId !== path.id) return false;
+          if (!query) return true;
+          return (
+            s.title.toLowerCase().includes(query) ||
+            s.subtitle.toLowerCase().includes(query) ||
+            s.crossTag.toLowerCase().includes(query)
+          );
+        });
+        if (pathStories.length === 0) return '';
+        const isHist = path.id === 'history';
+
+        const cardsHTML = pathStories.map(story => {
+          const isDone = state.completedStories.includes(story.id);
+          return `
+            <article onclick="openStory('${story.id}')"
+              class="group cursor-pointer rounded-3xl bg-parchment-texture border border-stone-200/90 hover:border-gold/70 shadow-card hover:shadow-glow transition-all duration-200 p-4 sm:p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-3">
+                <div class="relative overflow-hidden rounded-2xl">
+                  ${getArtSVG(story.slides[0].art)}
+                  <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-bold backdrop-blur-md ${
+                      isHist ? 'bg-histLight/95 text-hist' : 'bg-psychLight/95 text-psych'
+                    }">
+                      ${story.crossTag}
+                    </span>
+                  </div>
+                  ${isDone ? `
+                    <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold shadow-xs">
+                      ✓ Completed
+                    </span>
+                  ` : ''}
+                </div>
+
+                <div class="space-y-1.5">
+                  <h3 class="font-serif text-xl font-bold text-ink group-hover:text-psych transition-colors leading-snug">
+                    ${story.title}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-inkMuted leading-relaxed">
+                    ${story.subtitle}
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-stone-200/80 flex items-center justify-between text-xs">
+                <div class="flex items-center gap-3 text-inkMuted font-semibold">
+                  <span>⏱ ${story.duration}</span>
+                  <span>✦ +${story.xp} XP</span>
+                </div>
+                <span class="font-bold text-ink group-hover:translate-x-0.5 transition-transform">
+                  ${isDone ? 'Replay →' : 'Start Story →'}
+                </span>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <section class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <span class="inline-block text-xs font-bold uppercase tracking-wider ${isHist ? 'text-hist' : 'text-psych'}">
+                  ${path.label} (${pathStories.length})
+                </span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink">${path.title}</h2>
+                <p class="text-xs sm:text-sm text-inkMuted mt-1 max-w-2xl">${path.description}</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${cardsHTML}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      const emptySearchHTML = !pathsHTML.trim() ? `
+        <div class="rounded-3xl bg-parchment-texture border border-stone-200 p-8 text-center space-y-3">
+          <div class="font-serif text-xl font-bold text-ink">No matching stories found</div>
+          <p class="text-xs sm:text-sm text-inkMuted">Try clearing your search term or switching back to All Stories.</p>
+          <button type="button" onclick="setSearchQuery('')" class="px-4 py-2 rounded-xl bg-ink text-parchment text-xs font-bold">
+            Clear Search
+          </button>
+        </div>
+      ` : pathsHTML;
+
+      return `
+        <div class="space-y-8 animate-card-enter">
+          <!-- Hero Progress Banner -->
+          <section class="rounded-3xl bg-gradient-to-br from-ink via-[#262320] to-[#1E3A5F] text-parchment p-6 sm:p-8 shadow-card flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-xl">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-goldLight text-xs font-bold">
+                <span>✦</span> ${totalStories} Interactive Microlearning Stories
+              </span>
+              <h1 class="font-serif text-2xl sm:text-4xl font-bold leading-tight">
+                Where Turning Points Meet Human Nature
+              </h1>
+              <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">
+                Listen or read bite-sized lessons pairing pivotal historical moments with cognitive psychology, biases, and landmark studies. Complete quizzes to unlock collectible scholar cards.
+              </p>
+            </div>
+
+            <div class="w-full md:w-64 p-4 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-xs space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-stone-200">Curriculum Mastery</span>
+                <span class="text-goldLight">${completedCount} / ${totalStories} Stories</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-black/30 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-gold to-amber-300 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-stone-300 pt-0.5">
+                <span>Cards Unlocked: ${state.unlockedCards.length}/${totalStories}</span>
+                <button type="button" onclick="navigateTo('vault')" class="underline text-goldLight font-semibold">Open Vault →</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Track Filter Tabs & Search Input -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              ${filterBtns}
+            </div>
+            <div class="relative w-full sm:w-64">
+              <input id="story-search-input" type="search" value="${player.searchQuery.replace(/"/g, '&quot;')}"
+                oninput="setSearchQuery(this.value)"
+                placeholder="Search effects, studies, figures..."
+                class="w-full pl-9 pr-3 py-2 rounded-xl bg-parchment border border-stone-300 focus:border-gold focus:outline-none text-xs sm:text-sm text-ink placeholder:text-inkMuted" />
+              <svg class="w-4 h-4 text-inkMuted absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M16.65 10.825a5.825 5.825 0 11-11.65 0 5.825 5.825 0 0111.65 0z" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Guided Learning Paths -->
+          <div class="space-y-10">
+            ${emptySearchHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStoryView() {
+      const story = STORIES.find(s => s.id === player.storyId);
+      if (!story) return renderExploreView();
+
+      const totalSteps = story.slides.length + 2; // slides + quiz + reward
+      const progressPct = Math.round(((player.stepIndex + 1) / totalSteps) * 100);
+      const isHist = story.pathId === 'history';
+
+      // Step 0..slides.length-1: Narrative Story Card
+      if (player.stepIndex < story.slides.length) {
+        const slide = story.slides[player.stepIndex];
+        return `
+          <div class="max-w-2xl mx-auto space-y-5 animate-card-enter">
+            <!-- Top Reader Controls & Progress -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="navigateTo('explore')" class="px-3 py-1.5 rounded-xl bg-parchmentDark hover:bg-stone-200 text-xs font-bold text-ink transition-colors">
+                  ← All Paths
+                </button>
+                <span class="text-xs font-bold text-inkMuted">
+                  Card ${player.stepIndex + 1} of ${story.slides.length}
+                </span>
+                <div class="flex items-center gap-1.5">
+                  <button id="audio-play-btn" type="button" onclick="toggleSpeech()" class="px-3.5 py-2 rounded-xl bg-ink text-parchment text-xs font-bold flex items-center gap-1.5">
+                    <span>▶</span><span>Listen</span>
+                  </button>
+                  <button id="audio-rate-btn" type="button" onclick="cycleSpeechRate()" class="px-2.5 py-2 rounded-xl bg-parchmentDark border border-stone-200 text-xs font-bold text-ink" title="Playback Speed">
+                    ${player.speechRate}x
+                  </button>
+                  <button id="audio-auto-btn" type="button" onclick="toggleAutoAdvance()" class="px-2.5 py-2 rounded-xl bg-parchmentDark border border-stone-200 text-xs font-semibold text-inkMuted" title="Auto-advance cards when audio ends">
+                    Auto
+                  </button>
+                </div>
+              </div>
+
+              <div class="w-full h-2 rounded-full bg-parchmentDark overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-gold to-amber-500 transition-all duration-300" style="width: ${progressPct}%"></div>
+              </div>
+            </div>
+
+            <!-- Main Story Card -->
+            <article class="rounded-3xl bg-parchment-texture border border-stone-200/90 shadow-card p-5 sm:p-8 space-y-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isHist ? 'bg-histLight text-hist' : 'bg-psychLight text-psych'}">
+                  ${story.category} • ${story.crossTag}
+                </span>
+                <span class="text-xs font-semibold text-inkMuted">${story.title}</span>
+              </div>
+
+              ${getArtSVG(slide.art)}
+
+              <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-tight">
+                ${slide.heading}
+              </h1>
+
+              <p class="text-base sm:text-[17px] text-ink/90 leading-relaxed">
+                ${slide.body}
+              </p>
+
+              <!-- Interactive Cognitive Reflection Test (Kahneman Story) -->
+              ${slide.interactiveCRT ? `
+                <div class="p-4 sm:p-5 rounded-2xl bg-psychLight/70 border border-psych/25 space-y-3">
+                  <div class="text-xs font-bold uppercase tracking-wider text-psych">Interactive Thought Experiment</div>
+                  <p class="text-sm font-semibold text-ink">
+                    A bat and a ball cost <strong>$1.10</strong> in total. The bat costs <strong>$1.00 more</strong> than the ball. How much does the ball cost?
+                  </p>
+                  <div class="flex flex-wrap gap-2">
+                    ${['$0.10', '$0.05', '$0.01'].map(opt => {
+                      const chosen = player.crtAnswer === opt;
+                      return `
+                        <button type="button" onclick="answerCRT('${opt}')"
+                          class="px-4 py-2 rounded-xl text-xs font-bold border transition-all ${
+                            chosen
+                              ? (opt === '$0.05' ? 'bg-emerald-600 text-white border-emerald-700' : 'bg-hist text-white border-hist')
+                              : 'bg-parchment hover:bg-white text-ink border-stone-300'
+                          }">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                  ${player.crtAnswer ? `
+                    <div class="text-xs sm:text-sm p-3 rounded-xl bg-parchment border border-stone-200 text-ink leading-relaxed">
+                      ${player.crtAnswer === '$0.05'
+                        ? '<strong>Spot on! System 2 engaged.</strong> If the ball is $0.05 and the bat is $1.00 more ($1.05), together they equal $1.10.'
+                        : '<strong>System 1 got you!</strong> If the ball were $0.10, the bat ($1.10) + ball ($0.10) would total $1.20. The true answer is <strong>$0.05</strong> ($0.05 + $1.05 = $1.10).'
+                      }
+                    </div>
+                  ` : ''}
+                </div>
+              ` : ''}
+
+              <!-- Interactive Ebbinghaus Forgetting Curve Simulator -->
+              ${slide.interactiveForgettingCurve ? buildForgettingSimulatorHTML() : ''}
+
+              <!-- Key Insight Callout -->
+              <div class="p-4 rounded-2xl bg-goldLight/60 border border-gold/30 flex items-start gap-3">
+                <span class="text-gold text-lg leading-none mt-0.5">✦</span>
+                <p class="text-xs sm:text-sm font-medium text-ink leading-relaxed">
+                  ${slide.keyPoint}
+                </p>
+              </div>
+
+              <!-- Optional Primary Source Deep Dive Drawer -->
+              ${slide.deepDive ? `
+                <details class="group rounded-2xl bg-parchmentDark/80 border border-stone-200 overflow-hidden">
+                  <summary class="cursor-pointer px-4 py-3.5 flex items-center justify-between text-xs sm:text-sm font-bold text-ink select-none">
+                    <span class="flex items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-md bg-ink text-parchment text-[10px] uppercase tracking-wider">Deep Dive</span>
+                      <span>${slide.deepDive.title}</span>
+                    </span>
+                    <span class="text-inkMuted group-open:rotate-180 transition-transform">▼</span>
+                  </summary>
+                  <div class="px-4 pb-4 pt-1 space-y-3 border-t border-stone-200/80 text-xs sm:text-sm text-ink/90 leading-relaxed">
+                    ${slide.deepDive.paragraphs.map(p => `<p>${p}</p>`).join('')}
+                    <blockquote class="p-3 rounded-xl bg-parchment border-l-4 border-gold italic text-ink font-serif">
+                      ${slide.deepDive.quote}
+                    </blockquote>
+                  </div>
+                </details>
+              ` : ''}
+            </article>
+
+            <!-- Bottom Navigation Buttons -->
+            <div class="flex items-center justify-between gap-3">
+              <button type="button" onclick="prevStep()" ${player.stepIndex === 0 ? 'disabled' : ''}
+                class="px-5 py-3 rounded-2xl bg-parchmentDark hover:bg-stone-200 disabled:opacity-40 text-sm font-bold text-ink transition-colors">
+                ← Previous
+              </button>
+              <button type="button" onclick="nextStep()"
+                class="px-6 py-3 rounded-2xl bg-ink hover:bg-stone-800 text-parchment text-sm font-bold shadow-sm transition-all">
+                ${player.stepIndex === story.slides.length - 1 ? 'Take Active-Recall Quiz →' : 'Continue →'}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Step slides.length: Active-Recall Quiz
+      if (player.stepIndex === story.slides.length) {
+        const allAnswered = story.quiz.every((_, idx) => player.quizAnswers[idx] !== undefined);
+        const questionsHTML = story.quiz.map((q, qIdx) => {
+          const chosen = player.quizAnswers[qIdx];
+          const answered = chosen !== undefined;
+
+          const optsHTML = q.options.map((opt, optIdx) => {
+            let btnStyle = 'bg-parchment hover:bg-white border-stone-300 text-ink';
+            if (answered) {
+              if (optIdx === q.correctIndex) {
+                btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-bold';
+              } else if (optIdx === chosen) {
+                btnStyle = 'bg-histLight border-hist text-hist font-semibold';
+              } else {
+                btnStyle = 'bg-parchment/60 border-stone-200 text-inkMuted opacity-70';
+              }
+            }
+            return `
+              <button type="button" onclick="selectQuizOption(${qIdx}, ${optIdx})"
+                class="w-full text-left p-3.5 rounded-2xl border text-xs sm:text-sm transition-all flex items-start gap-2.5 ${btnStyle}">
+                <span class="font-mono font-bold">${String.fromCharCode(65 + optIdx)}.</span>
+                <span>${opt}</span>
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="p-5 rounded-3xl bg-parchment-texture border border-stone-200 shadow-card space-y-3.5">
+              <div class="text-xs font-bold uppercase tracking-wider text-psych">Question ${qIdx + 1} of ${story.quiz.length}</div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-ink">${q.question}</h3>
+              <div class="space-y-2">${optsHTML}</div>
+              ${answered ? `
+                <div class="p-3 rounded-xl bg-goldLight/60 border border-gold/30 text-xs sm:text-sm text-ink leading-relaxed">
+                  <strong>Insight:</strong> ${q.explanation}
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="max-w-2xl mx-auto space-y-5 animate-card-enter">
+            <div class="flex items-center justify-between">
+              <button type="button" onclick="prevStep()" class="px-3 py-1.5 rounded-xl bg-parchmentDark hover:bg-stone-200 text-xs font-bold text-ink">
+                ← Back to Story
+              </button>
+              <span class="text-xs font-bold text-gold">Active Recall Check</span>
+            </div>
+
+            <div class="space-y-1">
+              <h1 class="font-serif text-2xl sm:text-3xl font-bold text-ink">Lock In What You Learned</h1>
+              <p class="text-xs sm:text-sm text-inkMuted">Answer both questions to claim +${story.xp} XP and unlock the collectible figure card.</p>
+            </div>
+
+            <div class="space-y-4">${questionsHTML}</div>
+
+            <div class="flex justify-end pt-2">
+              <button type="button" onclick="nextStep()" ${!allAnswered ? 'disabled' : ''}
+                class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-ink to-[#2B4C7E] text-parchment text-sm font-bold shadow-md disabled:opacity-40 transition-all">
+                Complete Lesson &amp; Unlock Card ✦
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Final Step: Celebration & Unlocked Collectible Card
+      const card = story.card;
+      const rarityBadge = {
+        Rare: 'bg-sky-100 text-sky-900 border-sky-300',
+        Epic: 'bg-purple-100 text-purple-950 border-purple-300',
+        Legendary: 'bg-amber-100 text-amber-950 border-amber-400'
+      }[card.rarity] || 'bg-goldLight text-ink border-gold';
+
+      return `
+        <div class="max-w-xl mx-auto text-center space-y-6 py-4 animate-card-enter">
+          <div class="space-y-2">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">
+              ✓ Lesson Mastered • +${story.xp} XP Earned
+            </span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ink">Figure Card Unlocked!</h1>
+            <p class="text-xs sm:text-sm text-inkMuted">Added permanently to your Collection Vault.</p>
+          </div>
+
+          <div class="rounded-3xl bg-parchment-texture border-2 border-gold/60 shadow-glow p-6 text-left space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full border text-xs font-bold ${rarityBadge}">${card.rarity}</span>
+              <span class="text-xs font-bold text-inkMuted">${card.domain}</span>
+            </div>
+            ${getArtSVG(card.art)}
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-gold">${card.epithet}</div>
+              <h2 class="font-serif text-2xl font-bold text-ink">${card.name}</h2>
+              <div class="text-xs text-inkMuted mt-0.5">${card.era}</div>
+            </div>
+            <p class="text-xs sm:text-sm text-ink/90 leading-relaxed">${card.lore}</p>
+            <div class="pt-3 border-t border-stone-200 flex items-center justify-between text-xs font-bold">
+              <span class="text-inkMuted">${card.statLabel}</span>
+              <span class="font-mono text-psych">${card.statValue}</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onclick="navigateTo('vault')" class="px-5 py-3 rounded-2xl bg-parchmentDark hover:bg-stone-200 text-sm font-bold text-ink">
+              View Collection Vault
+            </button>
+            <button type="button" onclick="navigateTo('explore')" class="px-6 py-3 rounded-2xl bg-ink hover:bg-stone-800 text-parchment text-sm font-bold">
+              Explore Next Story →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderVaultView() {
+      const unlockedCount = state.unlockedCards.length;
+      const total = STORIES.length;
+      const rankTitle =
+        unlockedCount === total ? 'Grand Archivist of Mind & Time' :
+        unlockedCount >= 4 ? 'Senior Fellow of Human Nature' :
+        unlockedCount >= 1 ? 'Apprentice Chronicler' : 'Curious Initiate';
+
+      const cardsGrid = STORIES.map(story => {
+        const card = story.card;
+        const unlocked = state.unlockedCards.includes(card.id);
+        const rarityBadge = {
+          Rare: 'bg-sky-100 text-sky-900 border-sky-300',
+          Epic: 'bg-purple-100 text-purple-950 border-purple-300',
+          Legendary: 'bg-amber-100 text-amber-950 border-amber-400'
+        }[card.rarity] || 'bg-goldLight text-ink border-gold';
+
+        if (!unlocked) {
+          return `
+            <div onclick="openStory('${story.id}')"
+              class="cursor-pointer rounded-3xl bg-parchmentDark/70 border border-dashed border-stone-300 p-5 flex flex-col justify-between gap-4 hover:border-gold transition-colors">
+              <div class="space-y-3">
+                <div class="h-36 rounded-2xl bg-stone-200/80 flex flex-col items-center justify-center text-inkMuted gap-1.5">
+                  <span class="text-2xl">🔒</span>
+                  <span class="text-xs font-bold">Locked Figure</span>
+                </div>
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-inkMuted">${card.domain} • ${card.rarity}</span>
+                  <h3 class="font-serif text-lg font-bold text-inkMuted mt-0.5">???</h3>
+                  <p class="text-xs text-inkMuted mt-1">Complete "${story.title}" to unlock this collectible card.</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-psych">Start Lesson →</span>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="rounded-3xl bg-parchment-texture border border-gold/50 shadow-card p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full border text-[11px] font-bold ${rarityBadge}">${card.rarity}</span>
+                <span class="text-[11px] font-bold text-inkMuted">${card.domain}</span>
+              </div>
+              ${getArtSVG(card.art)}
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-gold">${card.epithet}</div>
+                <h3 class="font-serif text-xl font-bold text-ink">${card.name}</h3>
+                <div class="text-[11px] text-inkMuted">${card.era}</div>
+              </div>
+              <p class="text-xs text-ink/90 leading-relaxed">${card.lore}</p>
+            </div>
+            <div class="pt-3 border-t border-stone-200 flex items-center justify-between text-xs font-bold">
+              <span class="text-inkMuted">${card.statLabel}</span>
+              <span class="font-mono text-psych">${card.statValue}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-8 animate-card-enter">
+          <section class="bg-parchment-texture rounded-3xl border border-stone-200/90 shadow-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div class="space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold">Scholar Rank</span>
+              <h1 class="font-serif text-3xl font-bold text-ink">${rankTitle}</h1>
+              <p class="text-sm text-inkMuted">Complete stories across History and Psychology to unlock all ${STORIES.length} collectible cards.</p>
+            </div>
+            <div class="grid grid-cols-3 gap-3 w-full sm:w-auto">
+              <div class="p-3 rounded-2xl bg-parchment border border-stone-200 text-center">
+                <div class="text-lg font-bold text-ink">${unlockedCount}/${total}</div>
+                <div class="text-[11px] font-semibold text-inkMuted">Cards</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-parchment border border-stone-200 text-center">
+                <div class="text-lg font-bold text-psych">${state.xp}</div>
+                <div class="text-[11px] font-semibold text-inkMuted">Total XP</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-parchment border border-stone-200 text-center">
+                <div class="text-lg font-bold text-amber-700">${state.streak}d</div>
+                <div class="text-[11px] font-semibold text-inkMuted">Streak</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-serif text-2xl font-bold text-ink">Historical &amp; Psychological Figures</h2>
+              <span class="text-xs font-semibold text-inkMuted">Unlocked cards persist automatically</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${cardsGrid}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function render() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+      if (player.view === 'story') {
+        root.innerHTML = renderStoryView();
+        updateAudioUI();
+        renderForgettingSimulatorDOM();
+      } else if (player.view === 'vault') {
+        root.innerHTML = renderVaultView();
+      } else {
+        root.innerHTML = renderExploreView();
+      }
+    }
+
+    // Boot Application
+    window.addEventListener('DOMContentLoaded', () => {
+      syncHeaderUI();
+      render();
+    });
+  </script>
+</body>
+</html>
