@@ -851,26 +851,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <button id="nav-explore-desktop" onclick="navigateTo('explore')" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-parchment text-ink shadow-2xs transition-all">Learning Paths</button>
         <button id="nav-lab-desktop" onclick="navigateTo('lab')" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-inkMuted hover:text-ink transition-all">Forgetting Curve Lab</button>
         <button id="nav-vault-desktop" onclick="navigateTo('vault')" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-inkMuted hover:text-ink transition-all flex items-center gap-1.5">
-          <span>Collection Vault</span>
+          <span>Learned</span>
           <span id="vault-badge-desktop" class="text-xs px-1.5 py-0.5 rounded-full bg-gold/20 text-ink font-bold">0/178</span>
         </button>
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs font-bold text-amber-900" title="Daily Learning Streak">
-          <span>🔥</span><span id="header-streak">1d</span>
-        </div>
-        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200/80 text-xs font-bold text-psych" title="Scholar Experience Points &amp; Level">
-          <span>✦</span><span id="header-xp">0 XP · Lv 1</span>
-        </div>
         <button type="button" onclick="openSparkModal()" class="px-3 py-1.5 rounded-xl bg-goldLight hover:bg-gold/25 border border-gold/40 text-xs font-bold text-ink transition-colors flex items-center gap-1.5">
           <span>⚡</span><span class="hidden sm:inline">60s Spark</span>
-        </button>
-        <button type="button" onclick="downloadAppHTML('index.html')" class="px-3 py-1.5 rounded-xl bg-ink hover:bg-stone-800 text-parchment text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-sm">
-          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-          </svg>
-          <span>Save index.html</span>
         </button>
       </div>
     </div>
@@ -889,7 +877,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </button>
     <button id="nav-vault-mobile" onclick="navigateTo('vault')" class="flex flex-col items-center justify-center gap-0.5 w-1/3 py-1 rounded-xl text-inkMuted">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-      <span class="text-xs font-semibold">Vault (<span id="vault-badge-mobile">0/178</span>)</span>
+      <span class="text-xs font-semibold">Learned (<span id="vault-badge-mobile">0/178</span>)</span>
     </button>
   </nav>
 
@@ -10504,6 +10492,1686 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           "body": "Napoleon won battles but lost the campaign, since his plan depended on a quick decisive fight that the enemy denied him. Long supply lines, a harsh climate, and an opponent willing to trade space for time were fatal. Before you commit to a plan, ask what happens if the other side refuses to play by your assumptions.",
           "keyPoint": "Plans that rely on the enemy's cooperation fail when the enemy refuses to cooperate."
         }
+      ],
+      "psych-31": [
+        {
+          "heading": "1. A Coin Flip Nobody Takes",
+          "art": "hist_republic",
+          "body": "Offer people a coin flip: heads they win $150, tails they lose $100. The average outcome is a $25 profit, yet most people refuse. In the 1970s, Daniel Kahneman and Amos Tversky kept seeing this in their questionnaires. The math said yes. The gut said no. Something in the way people feel numbers was lopsided.",
+          "keyPoint": "A favorable bet is often rejected, even though the math says take it."
+        },
+        {
+          "heading": "2. Two Men in Jerusalem",
+          "art": "hist_republic",
+          "body": "Kahneman and Tversky were psychologists at the Hebrew University of Jerusalem, trading puzzles in each other's offices for hours at a time. They asked students to choose between sure things and gambles, and then flipped the same choices into losses. The answers did not mirror. People who played it safe with gains turned into risk-takers when facing a certain loss.",
+          "keyPoint": "The same people were cautious with gains and daring with losses."
+        },
+        {
+          "heading": "3. The 1979 Paper",
+          "art": "hist_republic",
+          "body": "In 1979, they published \"Prospect Theory\" in the journal Econometrica. It replaced the idea that people judge wealth in absolute terms. Instead, people judge changes from a reference point, such as what they had yesterday. And the curve is steeper below that point: a loss hurts more than a gain of the same size pleases. The paper became one of the most cited in economics.",
+          "keyPoint": "People judge outcomes as gains or losses from a reference point, and losses weigh more."
+        },
+        {
+          "heading": "4. The Exchange Rate of Pain",
+          "art": "hist_republic",
+          "body": "Later work put a number on it. In their 1992 follow-up, Tversky and Kahneman estimated that losses loom about twice as large as gains, with a ratio near 2.25. That is why the $150-versus-$100 flip fails. You need to be offered roughly twice what you can lose before the bet feels fair. Studies since have found the ratio varies by person and context, but it is rarely close to one.",
+          "keyPoint": "A loss feels roughly twice as strong as an equal gain."
+        },
+        {
+          "heading": "5. Disease Words",
+          "art": "hist_republic",
+          "body": "In 1981, Tversky and Kahneman gave people a scenario: a disease threatens 600 people. Program A saves 200 for sure. Program B has a one-third chance of saving everyone and a two-thirds chance of saving nobody. Most chose A. Then the same programs were described as deaths: with A, 400 die; with B, a one-third chance nobody dies. Now most picked B. Same facts, different frame.",
+          "keyPoint": "Describing the same outcome as lives lost rather than lives saved flipped the choice."
+        },
+        {
+          "heading": "6. The Putt on Hole Eighteen",
+          "art": "hist_republic",
+          "body": "Economists Devin Pope and Maurice Schweitzer studied over a million putts by professional golfers on the PGA Tour. A birdie is a gain. A par is avoiding a loss. They found players sank the same distance putt more often when it was for par than when it was for birdie. Even the best in the world treat a dropped stroke as worse than a gained one.",
+          "keyPoint": "Pro golfers putt harder to avoid a bogey than to make a birdie."
+        },
+        {
+          "heading": "7. Why Prices Hide Behind Discounts",
+          "art": "hist_republic",
+          "body": "Stores know this. A \"$10 surcharge for using a credit card\" feels like a loss, while a \"$10 discount for paying cash\" feels like a gain, even though the amounts are the same. Credit card firms lobbied for years to have the second wording used. Free trials work the same way. Once something is yours, giving it up registers as a loss, and the cancel button feels heavier than the sign-up button.",
+          "keyPoint": "Wording a price as a surcharge or a discount changes how it feels."
+        },
+        {
+          "heading": "8. When It Costs You",
+          "art": "hist_republic",
+          "body": "Loss aversion keeps investors holding losing stocks to avoid \"realizing\" the loss, and it makes them sell winners too soon. It also freezes decisions: people stay with their current plan, insurer, or job because the downside of change looms larger than the upside. The reference point matters. If you reset it, by asking \"if I owned nothing, would I buy this today?\", the pull weakens.",
+          "keyPoint": "Asking whether you would buy it today resets the reference point."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "Losses hurt about twice as much as gains please, and the feeling depends on the starting point you pick. Before a decision, restate it both ways, as a loss and as a gain, and see whether your answer changes. If it does, the frame is steering you, not the facts. Kahneman won the 2002 Nobel in economics for this work; Tversky had died in 1996.",
+          "keyPoint": "Restate every decision as both a gain and a loss before you choose."
+        }
+      ],
+      "psych-32": [
+        {
+          "heading": "1. A Treat on a Plate",
+          "art": "hist_republic",
+          "body": "In the late 1960s, at the Bing Nursery School on the Stanford campus, a four-year-old sat alone at a small table. A researcher placed one marshmallow in front of her and made an offer: eat it now, or wait until I come back and get two. Then he left the room. The wait could last up to about fifteen minutes. For a child, that is an eternity.",
+          "keyPoint": "A child was offered one treat now or two if she waited alone."
+        },
+        {
+          "heading": "2. The Man Behind the Table",
+          "art": "hist_republic",
+          "body": "The psychologist was Walter Mischel. He was not trying to rank children. He wanted to know how a small child resists temptation at all. He watched through a one-way mirror and noticed that the kids who lasted did not stare at the treat. They covered their eyes, sang, kicked the table, or turned the marshmallow into a pretend cloud in their heads.",
+          "keyPoint": "Children who waited used distraction, not raw willpower."
+        },
+        {
+          "heading": "3. Tricks That Worked",
+          "art": "hist_republic",
+          "body": "Mischel tested the tricks directly. Children who had been told to think about how the treat was \"fun and chewy\" waited far less than those who imagined it as a picture, like a frame around a cloud. The lesson in his lab was about attention: the longer you look at the temptation as something to eat, the shorter you last. Waiting was a skill that could be taught.",
+          "keyPoint": "Thinking of the treat as a picture, not as food, made waiting easier."
+        },
+        {
+          "heading": "4. The Follow-Up That Made It Famous",
+          "art": "hist_republic",
+          "body": "Years later, Mischel and colleagues tracked down many of the children. In a 1990 report, those who had waited longer as preschoolers had higher SAT scores as teenagers, and parents rated them as more able to cope with stress. The sample was small, under a hundred children, mostly from the families of Stanford staff. The headline spread far beyond the paper: patience predicts success.",
+          "keyPoint": "A small study linked longer waits to higher test scores later on."
+        },
+        {
+          "heading": "5. The Test Becomes a Parable",
+          "art": "hist_republic",
+          "body": "The marshmallow test turned into a pop-culture story about grit and character. Parenting books and school programs drew on it. The suggestion was simple: a child who can't wait is headed for trouble, and willpower is mostly something you are born with. Mischel himself never said the test was a destiny. But the story was tidy, and tidy stories travel.",
+          "keyPoint": "The popular version turned a small study into a claim about destiny."
+        },
+        {
+          "heading": "6. A Broken Promise",
+          "art": "hist_republic",
+          "body": "In 2013, University of Rochester researcher Celeste Kidd ran a twist. Some children first met an unreliable adult, who promised better art supplies and never delivered. Others met a reliable one who kept the promise. Then came the marshmallow. Children who had been let down waited about three minutes on average; the reliable group waited around twelve. A child who doubts the adult will return is making a sensible choice.",
+          "keyPoint": "Kids who had been let down by an adult stopped waiting much sooner."
+        },
+        {
+          "heading": "7. The Bigger Sample",
+          "art": "hist_republic",
+          "body": "In 2018, Tyler Watts, Greg Duncan, and Haonan Quan reran the idea with about nine hundred children from a national study, a far more varied group. They found the link between waiting and later achievement was only about half as large as the original. When they accounted for family background, early thinking skills, and home environment, it shrank to near zero by age fifteen.",
+          "keyPoint": "With a larger, more varied sample and controls, the effect was much weaker."
+        },
+        {
+          "heading": "8. What Survives",
+          "art": "hist_republic",
+          "body": "Self-control matters; the evidence for that is wide and solid. What the marshmallow test does not show is that a single wait in a preschool room sorts the future. Circumstances, trust, and the child's home carry much of the weight. Mischel's own lasting finding, that strategies for managing attention can be learned, held up better than the headline did.",
+          "keyPoint": "Self-control is real and teachable, but one test does not decide a life."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "Be careful with a famous result that arrives as a neat story about character. Ask who the subjects were, how many, and what else could explain the pattern. And when someone does not wait, consider whether waiting was a reasonable bet. Trust is part of patience. Build it, and people wait.",
+          "keyPoint": "Check the sample and the surrounding trust before trusting a tidy story about character."
+        }
+      ],
+      "psych-33": [
+        {
+          "heading": "1. A Night in Queens",
+          "art": "hist_republic",
+          "body": "Just after 3 a.m. on March 13, 1964, a 28-year-old bar manager named Catherine \"Kitty\" Genovese was walking home from work in the Kew Gardens neighborhood of Queens, New York. A man named Winston Moseley followed her from his car and attacked her with a knife. She screamed. The attack stretched across a street, a parking lot, and finally the hallway of her apartment building.",
+          "keyPoint": "Kitty Genovese was attacked on a Queens street in the early hours of March 13, 1964."
+        },
+        {
+          "heading": "2. The Headline",
+          "art": "hist_republic",
+          "body": "Two weeks later, the New York Times ran a front-page story with a number in its lead: thirty-eight witnesses had watched from their windows, and none called the police. The metro editor, A. M. Rosenthal, pushed the piece. Readers were horrified. The city seemed to have turned cold, and the number thirty-eight stuck like a brand.",
+          "keyPoint": "The Times reported thirty-eight silent witnesses, and the figure took hold."
+        },
+        {
+          "heading": "3. Two Professors Ask Why",
+          "art": "hist_republic",
+          "body": "Two New York psychologists, John Darley of New York University and Bibb Latané of Columbia, met the week the story broke and asked a different question: not \"what's wrong with those people,\" but what happens to a person when others are present. Their answer was a set of experiments that became the foundation of research on the bystander effect.",
+          "keyPoint": "Darley and Latané turned a shocking story into a set of experiments."
+        },
+        {
+          "heading": "4. The Smoke-Filled Room",
+          "art": "hist_republic",
+          "body": "In one famous study, students waited in a room to fill out a questionnaire when smoke began to pour through a vent. Alone, about three-quarters reported it within six minutes. When three people sat together, only about 38 percent did. In groups that included confederates told to stay passive, only one in ten reported it. People checked each other's faces and read calm as a sign nothing was wrong.",
+          "keyPoint": "Alone, most reported the smoke; in groups, far fewer did."
+        },
+        {
+          "heading": "5. The Seizure on the Intercom",
+          "art": "hist_republic",
+          "body": "In the 1968 study, a student believed he was in a discussion over an intercom, with others in separate rooms. One voice began to choke and ask for help, as if having a seizure. When the student thought he was the only one listening, 85 percent left the room to report it. When he thought four others also heard it, only 31 percent did. Responsibility had dissolved across the group.",
+          "keyPoint": "When people believed others also heard the seizure, far fewer went for help."
+        },
+        {
+          "heading": "6. What the Records Show",
+          "art": "hist_republic",
+          "body": "Decades later, researchers looked at the case again. The number thirty-eight was not supported by court records. Many residents heard only fragments, and some thought it was a lovers' quarrel or a drunk. At least one neighbor called the police. Another, Sophia Farrar, ran to Genovese and held her as she died. The story had been simplified by the newspaper.",
+          "keyPoint": "Later research found the \"thirty-eight silent witnesses\" claim was exaggerated."
+        },
+        {
+          "heading": "7. The Man Who Did It",
+          "art": "hist_republic",
+          "body": "Moseley, who confessed to killing Genovese and two other women, was convicted and sentenced. He remained in prison until his death in 2016. The case that became a symbol of apathy was, at its core, the work of one violent man. The social science held up even when the newspaper story did not: in many experiments, the more people are present, the less likely any one of them is to act.",
+          "keyPoint": "The experiments held up, even though the original report was overstated."
+        },
+        {
+          "heading": "8. When Crowds Do Help",
+          "art": "hist_republic",
+          "body": "Later studies found the effect depends on the situation. In clearly dangerous, face-to-face emergencies, people often do step in, and a 2019 review of real surveillance footage of street fights found bystanders intervened most of the time. Help comes when people know what is happening, feel able to help, and are not left wondering what everyone else thinks.",
+          "keyPoint": "In clear, dangerous emergencies, people often help, even in crowds."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "If you are in trouble in a crowd, do not ask \"someone\". Point at one person: \"You in the blue jacket, call 911.\" If you are the witness, assume you are the one who must act. Naming a person breaks the spell, because it ends the hope that someone else will handle it.",
+          "keyPoint": "Assign the job to one specific person."
+        }
+      ],
+      "psych-34": [
+        {
+          "heading": "1. Words Nobody Knew",
+          "art": "hist_republic",
+          "body": "In the 1960s at the University of Michigan, a social psychologist named Robert Zajonc asked a quiet question: does simply seeing something again and again make us like it? He tried it with nonsense. Volunteers saw made-up words and Chinese-looking characters flashed a few times each, and were then asked to guess whether each meant something good or bad.",
+          "keyPoint": "Zajonc tested whether seeing something often makes us like it, using meaningless symbols."
+        },
+        {
+          "heading": "2. More Looks, More Liking",
+          "art": "hist_republic",
+          "body": "The pattern was clean. The symbols seen more often were guessed to mean something more positive. Nobody knew what they were. No one had a reason to like them. They had just been seen, again and again. Zajonc published his 1968 paper on this, calling it the mere exposure effect, and in his view, familiarity itself was the cause.",
+          "keyPoint": "The more often people saw a meaningless symbol, the better it seemed."
+        },
+        {
+          "heading": "3. The Student Newspaper",
+          "art": "hist_republic",
+          "body": "In another version, a campus newspaper ran small ads with unfamiliar word-like items. Some appeared once, some many times, with no explanation. Later, students were asked how positive they thought each one was. The ones that had appeared more often drew warmer ratings, even though readers had not noticed they were being tested.",
+          "keyPoint": "Words repeated in a campus paper felt warmer to the readers who had seen them."
+        },
+        {
+          "heading": "4. Faces in a Lecture Hall",
+          "art": "hist_republic",
+          "body": "In 1992, Richard Moreland and Scott Beach sent four women to attend a large college class, appearing zero, five, ten, or fifteen times. They never spoke to anyone. At the end of term, students who had seen them more often rated them as more attractive, more likable, and as people they would like to know. The more times a face walked past, the more it felt like a friend.",
+          "keyPoint": "Women who attended class more often were rated as more attractive and likable."
+        },
+        {
+          "heading": "5. Flashes Too Fast to See",
+          "art": "hist_republic",
+          "body": "Zajonc went further. In 1980, with William Kunst-Wilson, he flashed shapes so briefly, about a millisecond, that people could not tell which they had seen. Yet when asked which shapes they preferred, they chose the ones they had been shown, more often than chance. The liking came without any memory of having seen the shape. Familiarity works beneath awareness.",
+          "keyPoint": "People preferred shapes they could not consciously recall having seen."
+        },
+        {
+          "heading": "6. Your Mirror Face",
+          "art": "hist_republic",
+          "body": "Other researchers photographed people and printed two versions: the true face and its mirror image. Individuals preferred the mirror version, which is what they saw every morning. Their friends preferred the true one, which is how they saw them. Each side liked the version it had looked at most. Neither was objectively better; it was a matter of habit.",
+          "keyPoint": "People liked the version of a face they had seen most often."
+        },
+        {
+          "heading": "7. The Catch",
+          "art": "hist_republic",
+          "body": "The effect has limits. Repeating something too much leads to boredom, and liking can fall off after dozens of exposures. A meta-analysis by Robert Bornstein in 1989 found that the effect is strongest with simple stimuli, brief exposures, and some delay between showings. It does not rescue a bad song or a disliked person. Seeing something you dislike more often can make you dislike it more.",
+          "keyPoint": "Too many exposures, or a bad starting impression, can reverse the effect."
+        },
+        {
+          "heading": "8. Where You See It",
+          "art": "hist_republic",
+          "body": "Advertisers repeat slogans for this reason. Playlists feel better on the fifth listen. A new neighbor becomes a friend partly through the stairwell. Even a stock you've heard of, such as one that appears often in the news, feels safer than an unknown one, though its risk has not changed. Familiarity is easy to mistake for quality.",
+          "keyPoint": "Familiar things feel safer and better, even when nothing about them has improved."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "You like what you see often, and others can use that. When you pick between something familiar and something new, ask what you would think of both if you had seen them equally often. And if you want to make a place for someone new, just keep them around: a friendly presence repeated is a reason to feel at ease.",
+          "keyPoint": "Ask whether you like it or have just seen it a lot."
+        }
+      ],
+      "psych-35": [
+        {
+          "heading": "1. Twenty-Two Boys and a Bus",
+          "art": "hist_republic",
+          "body": "In the summer of 1954, twenty-two eleven-year-old boys were driven to Robbers Cave State Park in Oklahoma for what they were told was a summer camp. They were strangers, all from similar white, middle-class, Protestant families. The camp staff were actually researchers led by the social psychologist Muzafer Sherif. The boys were the subjects of an experiment on how groups form and how they come to hate each other.",
+          "keyPoint": "Twenty-two boys were unknowingly recruited for an experiment in group conflict."
+        },
+        {
+          "heading": "2. Two Camps, Two Names",
+          "art": "hist_republic",
+          "body": "The boys were split into two groups and kept apart in separate cabins, unaware that the other existed. Each group hiked, swam, cooked, and built its own routines. Within days, each had picked a name, the Rattlers and the Eagles, stenciled them on shirts and flags, and developed leaders and private jokes. A \"we\" had formed without anyone telling them to.",
+          "keyPoint": "Each group built its own identity within days."
+        },
+        {
+          "heading": "3. The Tournament",
+          "art": "hist_republic",
+          "body": "In the second phase, the staff let the groups discover each other, and announced a tournament: baseball, tug-of-war, tent-pitching, and a cabin inspection, with points toward a trophy and prizes for the winners only. The boys wanted to win. Only one group could. The researchers had built a contest in which one group's gain was the other's loss.",
+          "keyPoint": "A contest with one prize turned two groups into rivals."
+        },
+        {
+          "heading": "4. Name-Calling",
+          "art": "hist_republic",
+          "body": "It escalated fast. Before the first game was over, the boys were calling the other group \"sneaks\" and \"stinkers\" and refusing to eat in the same room. Within a day or two, the Eagles burned the Rattlers' flag. The next day the Rattlers raided the Eagles' cabin, tore up beds, and took personal items. The researchers had expected tension, not a fight that needed the staff to break up.",
+          "keyPoint": "The groups went from insults to a burned flag and a raided cabin within days."
+        },
+        {
+          "heading": "5. Seeing the Enemy Badly",
+          "art": "hist_republic",
+          "body": "Sherif's team also asked each boy to rate his own group and the other. Boys rated their own side highly and the other group harshly, even boys who had been friends before the groups were split. They also overestimated how many beans, tossed in a bean-collecting game, the rival group had collected, and underestimated their own. Competition had shaped how they saw the world.",
+          "keyPoint": "Boys judged their own side generously and the rival harshly, even in estimates."
+        },
+        {
+          "heading": "6. Meeting Wasn't Enough",
+          "art": "hist_republic",
+          "body": "The researchers then tried the obvious fix: bring the groups together for pleasant activities, such as meals and movies. It failed. The boys threw food and kept up the insults. Contact alone did not help while they still saw each other as opponents. The conflict had to be undone with something stronger than sitting in the same room.",
+          "keyPoint": "Pleasant contact between the rivals did not reduce hostility."
+        },
+        {
+          "heading": "7. A Broken Water Supply",
+          "art": "hist_republic",
+          "body": "So the staff set up problems that neither group could solve alone. They arranged for the camp's water supply to fail, as if from vandalism, and both groups had to walk the pipeline to find the blocked valve. Later the boys pooled their own money to rent a movie. And when the camp truck \"got stuck\" on the way to a trip, both groups pulled on the same rope to get it moving.",
+          "keyPoint": "Shared problems that needed both groups made them work together."
+        },
+        {
+          "heading": "8. How It Ended",
+          "art": "hist_republic",
+          "body": "Over the final days, the hostility faded. Boys from the two groups began to sit together and make friends. On the bus home, they used leftover prize money to buy milkshakes for everyone, and some rode together. Sherif called these shared goals \"superordinate goals\". They did not erase the groups but changed the question from \"us against them\" to \"all of us against the problem\".",
+          "keyPoint": "Shared goals turned rivals into friends without erasing the groups."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "Hostility between groups can grow quickly when they compete for the same scarce prize, and a pleasant meeting is not enough to end it. Shared goals do better. The study has been criticized: Sherif had tried a similar experiment the year before, where the boys turned on the staff instead, and the 1954 setup was steered carefully. Still, the lesson holds in workplaces and schools: give people one project they must finish together.",
+          "keyPoint": "To cut conflict between groups, give them a goal neither can reach alone."
+        }
+      ],
+      "fin-31": [
+        {
+          "heading": "1. Borrowing to Buy the Boom",
+          "art": "fin_compounding",
+          "body": "By the summer of 1929, ordinary Americans were buying stocks with borrowed money. A broker would lend most of the price, often 70 to 90 percent, and hold the shares as collateral. This was margin buying. Loans to brokers reached roughly eight billion dollars that year, a staggering sum. As long as prices rose, the buyer kept all the profit on money that was mostly not his.",
+          "keyPoint": "Margin buying let people own stock while putting down only a fraction of the price."
+        },
+        {
+          "heading": "2. The Peak",
+          "art": "fin_compounding",
+          "body": "The Dow Jones Industrial Average hit its high of 381 on September 3, 1929. Then it slid. In October, the slide turned into a cascade. On Thursday, October 24, a record volume of nearly thirteen million shares traded, and a group of bankers met to prop up prices. It worked for a few days. The calm was borrowed, too.",
+          "keyPoint": "The Dow peaked at 381 on September 3, and by late October it was falling hard."
+        },
+        {
+          "heading": "3. The Call",
+          "art": "fin_compounding",
+          "body": "Here is the trap in margin. When prices fall, the broker's collateral is worth less than the loan. He sends a margin call, demanding cash at once. If the buyer can't pay, the broker sells his shares, whatever the price. That selling pushes prices down further, which triggers more calls. No one needs to panic. The mechanism does it for them.",
+          "keyPoint": "A falling price triggers margin calls, which force sales, which push prices down more."
+        },
+        {
+          "heading": "4. Black Monday and Tuesday",
+          "art": "fin_compounding",
+          "body": "On Monday, October 28, the Dow fell nearly 13 percent in one session. On Tuesday, October 29, it fell nearly 12 percent more, and a record of over sixteen million shares changed hands, so many that the ticker tape ran hours behind. Investors could not even see what they had lost until the evening. Stocks bought with borrowed money were gone, and the debts were not.",
+          "keyPoint": "In two days, the Dow fell about a quarter, and the ticker ran hours behind."
+        },
+        {
+          "heading": "5. The Long Slide",
+          "art": "fin_compounding",
+          "body": "The crash was only the start. Prices rebounded briefly in early 1930, and then kept falling for almost three years. The Dow finally bottomed on July 8, 1932, at about 41, nearly 90 percent below the peak. Banks that had lent against stocks and farm land failed by the thousands, and credit dried up. The collapse of leverage became a collapse of the economy.",
+          "keyPoint": "By July 1932, the Dow was about 90 percent below its 1929 high."
+        },
+        {
+          "heading": "6. Twenty-Five Years to Break Even",
+          "art": "fin_compounding",
+          "body": "An investor who bought at the 1929 peak had to wait until November 1954 to see the Dow close above that level again. That is more than 25 years, ignoring dividends. Someone who bought with margin and was called out in 1929 never got that recovery at all. The rebound arrived for those who still held shares. Those who were forced to sell got nothing.",
+          "keyPoint": "The Dow did not regain its 1929 peak until November 1954."
+        },
+        {
+          "heading": "7. The Rules Changed",
+          "art": "fin_compounding",
+          "body": "After the crash, Congress passed the Securities Act of 1933 and the Securities Exchange Act of 1934, creating the SEC. The Federal Reserve gained authority to set margin requirements, and since 1934 the initial margin for stocks has stayed at 50 percent under Regulation T. A buyer can still borrow, but half the price must be his own.",
+          "keyPoint": "Since 1934, Regulation T has required buyers to put up half the price of stock."
+        },
+        {
+          "heading": "8. Leverage Today",
+          "art": "fin_compounding",
+          "body": "Margin did not disappear. Brokerages still lend, and accounts still get called when prices fall quickly. The same loop has shown up in many later episodes, including the 2021 forced selling of Archegos. The danger is not borrowing itself. It is borrowing that can be called while prices are falling, when selling is the worst move.",
+          "keyPoint": "The danger is debt that can be recalled when prices are falling."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "fin_compounding",
+          "body": "Before you borrow to invest, ask one question: what happens if the price falls 40 percent next month and the lender asks for cash? If you can't answer without selling, the position is too big. Own what you can afford to hold through a collapse. The ones who recovered after 1929 were the ones who were not forced to sell.",
+          "keyPoint": "Only borrow against an asset if you could hold it through a 40 percent drop."
+        }
+      ],
+      "phys-31": [
+        {
+          "heading": "1. The Glowing Furnace",
+          "art": "hist_republic",
+          "body": "By 1900, Berlin's physicists had a practical problem: how much light does a hot object give off at each color? Companies making light bulbs and steel wanted to know. Experimenters at the Physikalisch-Technische Reichsanstalt measured the glow of a heated cavity, a hollow box with a tiny hole, carefully, from the infrared to the visible. The data was good. The theory did not match it.",
+          "keyPoint": "Careful measurements of glowing cavities did not match the theories of 1900."
+        },
+        {
+          "heading": "2. Two Laws, Half Right",
+          "art": "hist_republic",
+          "body": "Two formulas existed. Wilhelm Wien's law fit the short-wavelength, blue end well but failed in the infrared. The Rayleigh–Jeans law, derived from classical physics, fit the long-wavelength end. At the blue and ultraviolet end, however, it predicted an infinite amount of energy. A hot stove would blast out unlimited ultraviolet. Paul Ehrenfest later named it the ultraviolet catastrophe.",
+          "keyPoint": "Classical physics predicted infinite ultraviolet light from any warm object."
+        },
+        {
+          "heading": "3. A Fix on October 19",
+          "art": "hist_republic",
+          "body": "Max Planck, a professor in Berlin, heard the latest infrared results from experimenters Heinrich Rubens and Ferdinand Kurlbaum. That evening he found a formula that matched all the data, and he presented it to the German Physical Society on October 19, 1900. It worked. But it was a lucky guess, a curve that fit. Planck wanted to know why it was true.",
+          "keyPoint": "Planck found a formula that fit all the data, then set out to explain it."
+        },
+        {
+          "heading": "4. The Act of Desperation",
+          "art": "hist_republic",
+          "body": "To derive it, Planck had to make a strange assumption: the tiny oscillators in the walls could only gain or lose energy in discrete chunks, each proportional to frequency: E equals h times the frequency. The constant h, found from the data, was about 6.55 times ten to the minus thirty-four joule-seconds, near the modern value. He later called the step an act of desperation. He presented it on December 14, 1900.",
+          "keyPoint": "Planck assumed energy came in chunks proportional to frequency, out of desperation."
+        },
+        {
+          "heading": "5. Why the Catastrophe Vanishes",
+          "art": "hist_republic",
+          "body": "The chunk rule solves the problem. High-frequency light needs a big chunk of energy, and the oscillators in a warm object rarely have enough to make one. So the ultraviolet end gets starved, and the curve turns down instead of rising forever. At low frequencies, where chunks are small, the old classical law still works. One rule fixed both ends.",
+          "keyPoint": "Large energy chunks are rarely available, so high-frequency light is suppressed."
+        },
+        {
+          "heading": "6. Planck Didn't Believe It",
+          "art": "hist_republic",
+          "body": "Planck at first regarded the chunks as a mathematical trick, not as a feature of reality. He spent years trying to explain the constant in classical terms. It was Einstein, in 1905, who argued that light itself comes in packets and used it to explain the photoelectric effect. The idea that Planck took reluctantly grew into quantum mechanics.",
+          "keyPoint": "Planck treated his chunks as a trick; Einstein took them as real in 1905."
+        },
+        {
+          "heading": "7. A Number Called h",
+          "art": "hist_republic",
+          "body": "The constant h turned out to be a basic number in nature. Planck's constant sets the scale at which quantum effects appear. It is so small that everyday objects look smooth and continuous. Since 2019, it has been fixed by definition in the SI system and is used to define the kilogram.",
+          "keyPoint": "Planck's constant sets the scale of quantum effects and now defines the kilogram."
+        },
+        {
+          "heading": "8. The Sky's Own Furnace",
+          "art": "hist_republic",
+          "body": "The theory works on real things. A glowing metal shifts from red to white as it heats. Stars follow the same curve, so astronomers can estimate a star's surface temperature from its color. The cosmic microwave background, the leftover light from the early universe, fits a Planck curve at about 2.7 kelvin, more closely than any other natural spectrum measured.",
+          "keyPoint": "The cosmic microwave background follows a Planck curve at about 2.7 kelvin."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "When a good theory gives an absurd answer at one edge, the theory is incomplete. Planck's quantum was not welcomed by its inventor, but it fixed the catastrophe and opened a new physics. Take the glitch seriously, and be ready to follow it to a stranger idea.",
+          "keyPoint": "A theory that gives infinity somewhere is telling you it is missing something."
+        }
+      ],
+      "phys-32": [
+        {
+          "heading": "1. The Wind That Wasn't There",
+          "art": "hist_republic",
+          "body": "In the 1880s, physicists believed light was a wave, and waves need something to wave in. They called that medium the luminiferous ether, a stuff that filled space. If it existed, then the Earth, speeding around the Sun at about thirty kilometers per second, should be moving through it, creating an ether wind. Light should travel faster with the wind than across it.",
+          "keyPoint": "Light waves were thought to need an ether, and Earth's motion should create a wind through it."
+        },
+        {
+          "heading": "2. A Navy Officer's Obsession",
+          "art": "hist_republic",
+          "body": "Albert Michelson had been a U.S. Navy officer and an instructor at the Naval Academy, obsessed with measuring the speed of light. In 1881, working in Potsdam, he built a first version of an instrument, an interferometer, funded in part by Alexander Graham Bell. The result was inconclusive. Michelson decided to build a better one.",
+          "keyPoint": "Michelson, a former Navy officer, first tried to detect the ether in 1881."
+        },
+        {
+          "heading": "3. Cleveland, 1887",
+          "art": "hist_republic",
+          "body": "At the Case School of Applied Science in Cleveland, Michelson teamed with chemist Edward Morley. They bolted the apparatus to a one-and-a-half-meter stone slab, floated it on a pool of mercury so that it could rotate smoothly, and used mirrors to bounce the light back and forth to lengthen its path to about eleven meters. They worked at noon and at six in the evening, to catch the Earth's motion in different directions.",
+          "keyPoint": "They floated a stone slab on mercury and bounced light between mirrors to make the path long."
+        },
+        {
+          "heading": "4. How It Worked",
+          "art": "hist_republic",
+          "body": "A beam of light was split in two. One half went along one arm, the other along a perpendicular arm. After reflecting from mirrors, they were recombined, forming interference fringes. If light traveled at different speeds along the arms because of the ether wind, rotating the apparatus would shift the fringes. Their calculation said the shift should be about four-tenths of a fringe.",
+          "keyPoint": "Rotating the device should have shifted the interference fringes by about 0.4 of a fringe."
+        },
+        {
+          "heading": "5. Nothing",
+          "art": "hist_republic",
+          "body": "They saw nothing like it. The shift was less than a hundredth of a fringe, within the noise. Michelson and Morley repeated the measurements for days. There was no sign of an ether wind. It was, as the historian of science Gerald Holton and others noted, among the most famous null results in the history of science.",
+          "keyPoint": "The fringes shifted by less than a hundredth of a fringe, far less than predicted."
+        },
+        {
+          "heading": "6. Excuses",
+          "art": "hist_republic",
+          "body": "Physicists tried to save the ether. George FitzGerald and Hendrik Lorentz proposed that objects shrink slightly along their direction of motion, exactly enough to hide the wind. It was a patch that explained the result but could not be tested. Others suggested that the Earth drags the ether along with it. None of the fixes was convincing for long.",
+          "keyPoint": "FitzGerald and Lorentz proposed contraction in motion to rescue the ether."
+        },
+        {
+          "heading": "7. Einstein's Way Out",
+          "art": "hist_republic",
+          "body": "In 1905, Einstein started from a different place. He proposed that the speed of light is the same for every observer, and that the laws of physics are the same in all uniform motion. The ether was not needed. Time and length had to be relative. Historians debate how much he knew of Michelson and Morley's result, and he said it had played little role, but it fit his theory perfectly.",
+          "keyPoint": "Einstein's relativity made the ether unnecessary, and the null result fit."
+        },
+        {
+          "heading": "8. Repeating It Better",
+          "art": "hist_republic",
+          "body": "The experiment has been repeated many times, with improving precision. Modern versions use lasers and optical cavities and have found no sign of direction-dependent light speed at levels many orders of magnitude finer than in 1887. Michelson received the Nobel Prize in Physics in 1907, the first American to win a science Nobel.",
+          "keyPoint": "Later versions confirm the result with vastly greater precision."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "A well-made experiment that finds nothing can be as important as one that finds something. Michelson and Morley set out to detect the ether and succeeded in showing it was not there. Do not treat a null result as a failure, if it is clean. It may be telling you that your picture of the world is wrong.",
+          "keyPoint": "A clean null result can overturn a whole picture of the world."
+        }
+      ],
+      "phys-33": [
+        {
+          "heading": "1. The Coldest Place on Earth",
+          "art": "hist_republic",
+          "body": "In 1908, in Leiden in the Netherlands, Heike Kamerlingh Onnes became the first person to turn helium into a liquid, at about 4 kelvin, four degrees above absolute zero. It was the coldest place on Earth. He now had a refrigerator to explore how materials behave near absolute zero. A big question was what happens to electrical resistance when a metal gets very cold.",
+          "keyPoint": "In 1908, Onnes liquefied helium, reaching temperatures near absolute zero."
+        },
+        {
+          "heading": "2. Three Predictions",
+          "art": "hist_republic",
+          "body": "Physicists had three guesses. Resistance might keep falling smoothly to zero. It might reach a minimum and then rise, as electrons froze in place. Or it might shoot up. Lord Kelvin favored the idea that electrons would freeze and resistance would rise. Nobody knew. Onnes wanted to see for himself. He chose mercury, a metal that could be purified well by distillation.",
+          "keyPoint": "Physicists disagreed about whether resistance would fall, rise, or level off near absolute zero."
+        },
+        {
+          "heading": "3. April 1911",
+          "art": "hist_republic",
+          "body": "Onnes and his assistants cooled a thread of mercury in a bath of liquid helium and measured its resistance. As the temperature fell to about 4.2 kelvin, the resistance suddenly dropped. It did not fade gradually. It collapsed to a value too small to measure. Notes from the lab date the discovery to April 8, 1911. He called the state superconductivity.",
+          "keyPoint": "In April 1911, mercury's electrical resistance vanished abruptly near 4.2 kelvin."
+        },
+        {
+          "heading": "4. A Current That Doesn't Stop",
+          "art": "hist_republic",
+          "body": "In a normal wire, a current dies away in a tiny fraction of a second without a battery. In a superconducting loop, it can circulate for as long as the loop stays cold. Experiments in the 1950s kept a current going in a loop for more than two years with no measurable decay. Zero resistance meant no energy loss at all.",
+          "keyPoint": "A current in a superconducting loop was kept going for years without measurable decay."
+        },
+        {
+          "heading": "5. More Than Zero",
+          "art": "hist_republic",
+          "body": "In 1933, Walther Meissner and Robert Ochsenfeld found that superconductors do something else: they push magnetic fields out. A magnet placed above a superconductor floats because the field cannot enter the material. This is the Meissner effect. It showed that a superconductor is not just a perfect conductor but a new state of matter.",
+          "keyPoint": "Superconductors expel magnetic fields, so a magnet can float above one."
+        },
+        {
+          "heading": "6. Why It Happens",
+          "art": "hist_republic",
+          "body": "It took until 1957 to explain it. John Bardeen, Leon Cooper, and Robert Schrieffer showed that at low temperatures, electrons pair up through tiny distortions of the metal's lattice, forming Cooper pairs, which flow without scattering. Their BCS theory earned the 1972 Nobel Prize. It explained why the effect appeared only at very low temperatures.",
+          "keyPoint": "Electrons pair up through lattice vibrations and flow without scattering."
+        },
+        {
+          "heading": "7. Warmer Materials",
+          "art": "hist_republic",
+          "body": "In 1986, Georg Bednorz and Alex Müller at IBM Zurich found superconductivity in a ceramic copper oxide at around 35 kelvin, far higher than before. In 1987, a compound called YBCO crossed 90 kelvin, above the boiling point of liquid nitrogen, which is far cheaper than helium. Their discovery won the 1987 Nobel Prize. The theory of why these materials work is still debated.",
+          "keyPoint": "In 1987, a ceramic superconductor worked above the boiling point of liquid nitrogen."
+        },
+        {
+          "heading": "8. Where You Meet It",
+          "art": "hist_republic",
+          "body": "Superconducting magnets power hospital MRI machines, which need steady, strong fields. They also steer particle beams at the Large Hadron Collider. Japan's superconducting maglev train set a record of 603 kilometers per hour in April 2015. The catch is cooling. Until a material works at everyday temperatures, each use needs a cold system.",
+          "keyPoint": "MRI machines, particle colliders, and maglev trains use superconducting magnets."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "Onnes did not set out to find a new phase of matter. He wanted to see what happens at the lowest temperature he could reach. Pushing an experiment into new territory often reveals what no theory predicts. The long hunt for a room-temperature superconductor is the same bet, that the next surprise lies just past the limit of what we can reach.",
+          "keyPoint": "Pushing a measurement to a new extreme can reveal what no theory predicted."
+        }
+      ],
+      "phys-34": [
+        {
+          "heading": "1. Two Plates in Empty Space",
+          "art": "hist_republic",
+          "body": "Take two flat metal plates, uncharged, and hold them a hair's width apart in a vacuum. Between them there is nothing: no air, no light, no heat. Classical physics says there should be no force. In 1948, the Dutch physicist Hendrik Casimir calculated that quantum theory says otherwise. The plates should be pushed together by empty space itself.",
+          "keyPoint": "Quantum theory predicts that two uncharged plates in a vacuum attract each other."
+        },
+        {
+          "heading": "2. A Chemist's Question",
+          "art": "hist_republic",
+          "body": "Casimir worked at the Philips Research Laboratories in Eindhoven. A colleague, Theo Overbeek, was studying how particles in colloids, such as paint, stick together, and found that measurements disagreed with the standard theory of attraction between molecules. Casimir and his collaborator Dirk Polder reworked the theory including the finite speed of light, and found a surprising correction.",
+          "keyPoint": "Casimir and Polder corrected the theory of molecular attraction for the speed of light."
+        },
+        {
+          "heading": "3. Bohr's Hint",
+          "art": "hist_republic",
+          "body": "Casimir later recalled that he mentioned the result to Niels Bohr during a walk, and Bohr said that it looked like a new thing, and suggested the connection to zero-point energy. Quantum fields never rest fully. Even in a vacuum, each possible wave has a minimum energy, and the vacuum fluctuates. Casimir saw that plates change which waves can fit between them.",
+          "keyPoint": "Bohr suggested the force might come from the quantum vacuum's zero-point energy."
+        },
+        {
+          "heading": "4. Counting Waves",
+          "art": "hist_republic",
+          "body": "Between two plates, only waves that fit exactly in the gap can exist. Outside the plates, all wavelengths are allowed. So there are fewer fluctuations between the plates than outside, and the outside pushes inward. The result is simple: the pressure grows as the inverse fourth power of the distance, and depends only on the speed of light, Planck's constant, and the gap.",
+          "keyPoint": "Fewer wave types fit between the plates, so the outside pushes them together."
+        },
+        {
+          "heading": "5. How Strong?",
+          "art": "hist_republic",
+          "body": "At a separation of one micrometer, the force is about a thousandth of a pascal, too tiny to feel. But because it grows as the fourth power of the distance, at ten nanometers, about a thousand times smaller than a hair's width, it equals roughly one atmosphere of pressure. In the world of the very small, the force of nothing becomes large.",
+          "keyPoint": "At ten nanometers, the Casimir pressure is about one atmosphere."
+        },
+        {
+          "heading": "6. Measuring It",
+          "art": "hist_republic",
+          "body": "The prediction was hard to test, because plates must be kept parallel at tiny gaps. A 1958 attempt by Marcus Sparnaay in Eindhoven was inconclusive. In 1997, Steve Lamoreaux at the University of Washington measured it with a torsion pendulum and found agreement to about five percent. In 1998, Umar Mohideen and Anushree Roy used an atomic force microscope and matched theory within about one percent.",
+          "keyPoint": "Lamoreaux measured the force in 1997, and Mohideen and Roy confirmed it more precisely in 1998."
+        },
+        {
+          "heading": "7. Not Everything Is Settled",
+          "art": "hist_republic",
+          "body": "Physicists agree the force is real. They debate its interpretation. Some say it arises from vacuum fluctuations. Others, including Robert Jaffe, note that it can be derived from the interactions between the charges in the plates without invoking the vacuum at all. The math gives the same answer either way, so the picture you choose is partly a matter of taste.",
+          "keyPoint": "The force is real, but physicists debate whether to credit vacuum fluctuations."
+        },
+        {
+          "heading": "8. A Nuisance in Machines",
+          "art": "hist_republic",
+          "body": "In micro-machines, the Casimir force can pull tiny parts together so they stick, a failure called stiction. Engineers designing MEMS chips have to account for it. Researchers have also looked at repulsive versions, using special materials and liquids to make parts levitate, though so far only in laboratory experiments.",
+          "keyPoint": "In microscopic machines the force can make parts stick, so engineers must design around it."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "Empty space is not nothing. It has structure, and it can push. The Casimir effect shows that a theory's most abstract ideas, like zero-point energy, can have a measurable effect on real objects. Look for the force hiding in what you thought was empty.",
+          "keyPoint": "What looks like empty space still has physics, and sometimes it pushes."
+        }
+      ],
+      "phys-35": [
+        {
+          "heading": "1. Spooky Action",
+          "art": "hist_republic",
+          "body": "In 1935, Albert Einstein, Boris Podolsky, and Nathan Rosen published a paper arguing that quantum mechanics must be incomplete. Their example was two particles prepared together, then separated. Measuring one seemed to instantly fix what you'd find for the other. Einstein called it spooky action at a distance. He thought hidden properties had been fixed in advance, and quantum theory just couldn't see them.",
+          "keyPoint": "Einstein argued that quantum correlations imply hidden properties set in advance."
+        },
+        {
+          "heading": "2. An Argument That Seemed Untestable",
+          "art": "hist_republic",
+          "body": "For almost thirty years, the dispute was thought to be philosophy. If hidden variables gave the same predictions as quantum mechanics, no experiment could tell them apart. Bohr and Einstein never settled it. Most physicists used quantum mechanics and did not ask which side was right. It looked like a matter of taste.",
+          "keyPoint": "For decades, physicists thought the question could not be tested."
+        },
+        {
+          "heading": "3. John Bell at CERN",
+          "art": "hist_republic",
+          "body": "John Stewart Bell, a physicist from Belfast working at CERN, thought the question deserved an answer. In 1964, he published a short paper showing that any theory in which particles carry predetermined properties and nothing travels faster than light must obey a mathematical limit on how strongly distant measurements can correlate. Quantum mechanics predicted that the limit would be broken. A debate over philosophy had become a testable claim.",
+          "keyPoint": "Bell showed that local hidden variables must obey a limit that quantum mechanics predicts breaking."
+        },
+        {
+          "heading": "4. The Test in Plain Terms",
+          "art": "hist_republic",
+          "body": "In the version by Clauser, Horne, Shimony, and Holt in 1969, two experimenters each choose among two settings to measure one of a pair of entangled particles. They combine the results into a single number, S. If hidden variables hold, S cannot exceed 2. Quantum mechanics predicts that S can reach 2.83, about two times the square root of two.",
+          "keyPoint": "Hidden variables limit the number to 2, while quantum theory predicts up to about 2.83."
+        },
+        {
+          "heading": "5. First Results",
+          "art": "hist_republic",
+          "body": "In 1972, John Clauser and Stuart Freedman at Berkeley ran the first test with photons from calcium atoms, and found the limit broken. In 1982, Alain Aspect in Orsay, France, switched the measurement settings while the photons were in flight, so no signal slower than light could coordinate them. His result, around 2.7, violated the limit decisively.",
+          "keyPoint": "Clauser's 1972 test and Aspect's 1982 test found the limit was broken."
+        },
+        {
+          "heading": "6. The Loopholes",
+          "art": "hist_republic",
+          "body": "Critics pointed to gaps. Detectors missed most photons, so perhaps the ones counted were not typical. And the labs were close enough that signals might still pass between them. For decades, no single test closed all loopholes. Closing them required very good detectors and far-apart stations, and that took until 2015.",
+          "keyPoint": "Missed detections and nearby labs left loopholes open for decades."
+        },
+        {
+          "heading": "7. 2015",
+          "art": "hist_republic",
+          "body": "In 2015, three teams closed the main loopholes at once. Ronald Hanson's group in Delft used electrons in diamonds 1.3 kilometers apart. Teams in Vienna and at NIST in Boulder used photons and highly efficient detectors. All found that the limit was violated. Local hidden variables of the kind Einstein imagined do not exist.",
+          "keyPoint": "In 2015, three teams ran loophole-free tests and found the limit violated."
+        },
+        {
+          "heading": "8. Credit and a Nobel",
+          "art": "hist_republic",
+          "body": "Bell died in 1990 and never received a Nobel Prize. In 2022, the prize in physics went to Clauser, Aspect, and Anton Zeilinger, who extended the tests and used entanglement in quantum teleportation. The same entanglement is a resource for quantum cryptography, where a violated Bell inequality can certify that a secret key is safe.",
+          "keyPoint": "The 2022 Nobel in physics honored Clauser, Aspect, and Zeilinger for these tests."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "Bell turned a vague argument into an experiment. Nature does not obey both locality and predetermined properties. Something has to give, and physicists still disagree on what. When a debate seems endless, ask what observable difference would settle it.",
+          "keyPoint": "When a dispute seems endless, find the experiment that could settle it."
+        }
+      ],
+      "phil-31": [
+        {
+          "heading": "1. A Man in a Locked Room",
+          "art": "phil_reason",
+          "body": "Imagine you are in a closed room, and you don't read Chinese. Through a slot, someone passes in cards covered with Chinese characters. You have a thick rulebook in English that tells you which symbols to hand back, depending on the ones you received. You follow the rules exactly. Outside, a Chinese speaker reads your replies and decides that whoever is inside understands Chinese.",
+          "keyPoint": "A man follows rules to answer Chinese questions without understanding a word."
+        },
+        {
+          "heading": "2. Berkeley, 1980",
+          "art": "phil_reason",
+          "body": "The philosopher John Searle, at the University of California, Berkeley, published this thought experiment in 1980 in the journal Behavioral and Brain Sciences, in a paper called \"Minds, Brains, and Programs\". It was aimed at a claim then gaining popularity: that a computer running the right program would have a mind. Searle said that was like believing the man in the room understood Chinese.",
+          "keyPoint": "Searle published the Chinese Room in 1980 to challenge the idea that programs alone give understanding."
+        },
+        {
+          "heading": "3. Syntax Isn't Semantics",
+          "art": "phil_reason",
+          "body": "Searle's argument was simple. A program manipulates symbols according to their shapes, which is syntax. Understanding involves meaning, which is semantics. The man shuffles symbols perfectly and still has no idea what they mean. Therefore, running a program is not enough for understanding, however clever the outputs seem. A simulation of a storm does not make you wet.",
+          "keyPoint": "Following rules for symbols is not the same as knowing what they mean."
+        },
+        {
+          "heading": "4. The Turing Test in the Background",
+          "art": "phil_reason",
+          "body": "Alan Turing had proposed in 1950 that if a machine could converse so well that a judge could not tell it from a human, we should say it thinks. The Chinese Room targets that. The machine in the room passes the test, yet Searle says nothing in it understands. Behaving as though you understand, he argued, is not the same as understanding.",
+          "keyPoint": "The room passes Turing's test, yet Searle says nothing there understands."
+        },
+        {
+          "heading": "5. The Systems Reply",
+          "art": "phil_reason",
+          "body": "The most common reply says: the man alone doesn't understand, but the whole system does, the man plus the rulebook plus the cards. Searle answered by asking the man to memorize the rulebook and do everything in his head. Now the whole system is inside him, and he still doesn't understand Chinese. Many philosophers were not convinced by that answer, and the debate went on.",
+          "keyPoint": "Critics say the whole system understands; Searle says memorizing the rules changes nothing."
+        },
+        {
+          "heading": "6. The Robot Reply",
+          "art": "phil_reason",
+          "body": "Another reply says the room is too cut off from the world. Put the program inside a robot with cameras and arms, so symbols are linked to things, and meaning could arise. Searle replied that the inputs would still be just more symbols for the man. Others think that real contact with the world matters, and that this is the answer.",
+          "keyPoint": "Some argue that linking symbols to the world with sensors would supply meaning."
+        },
+        {
+          "heading": "7. What Is Understanding Anyway?",
+          "art": "phil_reason",
+          "body": "Searle held that understanding comes from the causal powers of a brain, as digestion comes from a stomach. Critics ask how he knows. We attribute understanding to other people from their behavior, too. If you refuse to credit a machine that acts just like us, what test remains? The argument leaves open what is special about brains.",
+          "keyPoint": "The argument leaves open what, besides behavior, shows that something understands."
+        },
+        {
+          "heading": "8. The Chatbot Era",
+          "art": "phil_reason",
+          "body": "Today, language models write fluent paragraphs by predicting words. People ask whether they understand or only shuffle symbols. The Chinese Room is the standard way to state the worry. It does not settle it. Some argue that today's systems are not a rulebook at all but a learned structure that may capture meaning in ways Searle did not consider. Others think that his point still holds.",
+          "keyPoint": "The Chinese Room is now a standard way to frame the question about language models."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "phil_reason",
+          "body": "Fluent answers are not proof of understanding. Ask what would count as evidence, not just that the output sounds right. Searle may be wrong about machines, but his question stands: what is the difference between producing the right words and knowing what they mean?",
+          "keyPoint": "Do not confuse fluent output with proof of understanding."
+        }
+      ],
+      "phil-32": [
+        {
+          "heading": "1. A Broken Engagement",
+          "art": "phil_reason",
+          "body": "In September 1840, a 27-year-old Copenhagen student named Søren Kierkegaard became engaged to Regine Olsen, a young woman he deeply loved. A year later, he gave back the ring and broke it off. He never fully explained why. He believed that something in his nature, his melancholy and his religious calling, made the marriage impossible. He spent years returning to the question in his writing.",
+          "keyPoint": "Kierkegaard broke his engagement in 1841 and wrote about it for years."
+        },
+        {
+          "heading": "2. A Story from Genesis",
+          "art": "phil_reason",
+          "body": "In 1843, he published Fear and Trembling under a pseudonym, Johannes de silentio, John of Silence. It circles one story: God orders Abraham to take his beloved son Isaac to a mountain and sacrifice him. Abraham sets out early in the morning. He doesn't tell his wife. At the last moment, an angel stops him and a ram is found instead.",
+          "keyPoint": "Kierkegaard's book retells the story of Abraham's order to sacrifice Isaac."
+        },
+        {
+          "heading": "3. Three Days on the Road",
+          "art": "phil_reason",
+          "body": "The narrator keeps imagining the three-day walk. He admits he can admire Abraham but cannot understand him. If Abraham had murdered his son for a cause, such as to save the nation, he would be a tragic hero, like Agamemnon sacrificing his daughter. Everyone could understand a duty to the public good. Abraham had no such reason.",
+          "keyPoint": "Abraham, unlike a tragic hero, has no public justification anyone could accept."
+        },
+        {
+          "heading": "4. The Teleological Suspension",
+          "art": "phil_reason",
+          "body": "Kierkegaard asked whether there is a duty to God that can override the ethical, the rules everyone shares. If not, Abraham is only a would-be murderer. If so, then faith is a different kind of thing from ethics. Abraham acts with no way to explain himself. This is the paradox of faith: it can't be justified in the shared language of reasons.",
+          "keyPoint": "The question is whether a duty to God can override ordinary ethics."
+        },
+        {
+          "heading": "5. Believing the Absurd",
+          "art": "phil_reason",
+          "body": "Abraham, Kierkegaard writes, believed two things at once: that he must give up Isaac, and that he would get him back. He believed by virtue of the absurd. He did not resign himself calmly. He was ready to lose what he loved most and also trusted it would be returned. That double movement is what he calls the knight of faith.",
+          "keyPoint": "Abraham both prepared to give up Isaac and trusted he would get him back."
+        },
+        {
+          "heading": "6. About the Famous Phrase",
+          "art": "phil_reason",
+          "body": "The phrase \"leap of faith\" is closely tied to Kierkegaard, but he did not use it in those exact words. He wrote about a leap in other works, especially Concluding Unscientific Postscript, as the move from uncertainty to commitment that reason alone cannot make. The central idea: when evidence cannot decide, you must commit anyway, with risk.",
+          "keyPoint": "Kierkegaard wrote of a leap into commitment, though he did not use the exact modern phrase."
+        },
+        {
+          "heading": "7. The Everyday Knight",
+          "art": "phil_reason",
+          "body": "The knight of faith, Kierkegaard says, looks like an ordinary tax collector. He goes to work, whistles, enjoys his dinner. There is nothing visible to mark him. His inner life is an infinite commitment, and he lives in the finite world with full joy. Faith is not a flight from life but a way of living in it without anxiety.",
+          "keyPoint": "The knight of faith looks ordinary, living fully in daily life."
+        },
+        {
+          "heading": "8. Criticism",
+          "art": "phil_reason",
+          "body": "Critics have been uneasy. If a person can claim a private command from God that overrides ethics, how do we protect others from them? Kierkegaard's reply is that Abraham's silence is part of the horror, and that the story is a warning as well as an example. Even admirers disagree about whether he defends or tests the idea of faith.",
+          "keyPoint": "Critics worry that putting faith above ethics could excuse anything."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "phil_reason",
+          "body": "Some choices cannot be settled by evidence. Marrying someone, trusting a friend, starting a career: you decide without proof. Kierkegaard asks you to notice that you are making a leap, and to own it, instead of pretending that reason forced your hand. Be honest about what is calculation and what is commitment.",
+          "keyPoint": "Notice which of your big choices rest on commitment, not proof, and own them."
+        }
+      ],
+      "phil-33": [
+        {
+          "heading": "1. Knowledge, Defined",
+          "art": "phil_reason",
+          "body": "For over two thousand years, philosophers worked with a neat definition of knowledge. In Plato's Theaetetus, knowledge is true belief with an account. Modern textbooks turned it into three parts: you know a claim if it is true, you believe it, and you are justified in believing it. Justified true belief. It looked settled.",
+          "keyPoint": "Knowledge was long defined as justified true belief."
+        },
+        {
+          "heading": "2. A Professor Who Needed a Paper",
+          "art": "phil_reason",
+          "body": "In 1963, Edmund Gettier, a young philosopher at Wayne State University in Detroit, needed publications to get tenure. He wrote a paper of only three pages, \"Is Justified True Belief Knowledge?\", for the journal Analysis. It gave two short examples that broke the definition. It became one of the most discussed papers in philosophy, and as the story goes, he never published much else.",
+          "keyPoint": "A three-page paper by Edmund Gettier in 1963 challenged the standard definition of knowledge."
+        },
+        {
+          "heading": "3. Smith and the Job",
+          "art": "phil_reason",
+          "body": "In Gettier's first case, Smith and Jones have applied for a job. The company president tells Smith that Jones will get it, and Smith has counted ten coins in Jones's pocket. Smith concludes: the man who will get the job has ten coins. In fact, Smith gets the job, and unknown to him, he too has ten coins in his pocket.",
+          "keyPoint": "Smith has good reason to believe the job-winner has ten coins, but is right by accident."
+        },
+        {
+          "heading": "4. Right for the Wrong Reasons",
+          "art": "phil_reason",
+          "body": "Smith's belief is true. It is justified. But the justification pointed at Jones, and the truth came from a coincidence about Smith himself. Most people feel that Smith does not know. He was lucky. So justified true belief can occur without knowledge. The old definition was missing something.",
+          "keyPoint": "A belief can be justified and true without being knowledge when its truth is a lucky accident."
+        },
+        {
+          "heading": "5. The Stopped Clock",
+          "art": "phil_reason",
+          "body": "There are simpler versions. You glance at a clock that reads 3:00, and it is 3:00. But the clock stopped twelve hours ago. Your belief is true, and you had a good reason, since clocks are normally reliable. Yet no one would say you know the time. Bertrand Russell gave a similar case decades earlier, but Gettier made the problem unavoidable.",
+          "keyPoint": "A stopped clock that happens to show the right time gives true belief without knowledge."
+        },
+        {
+          "heading": "6. Barn County",
+          "art": "phil_reason",
+          "body": "In 1976, Alvin Goldman described a man driving through a countryside full of cleverly painted barn façades. He looks at the one real barn and says \"that's a barn,\" and he's right. But since he could so easily have looked at a fake, many say he doesn't know. His belief came from a method that, here, is only luckily accurate.",
+          "keyPoint": "A driver who spots the one real barn among fakes is right but arguably does not know."
+        },
+        {
+          "heading": "7. Patching the Definition",
+          "art": "phil_reason",
+          "body": "Philosophers tried to fix it. Add a fourth condition: no false assumptions in the reasoning. Or require that the belief be caused by the fact itself. Or require that it track the truth, so you'd not have believed it were it false. Each repair solved some cases and met new counterexamples. After more than half a century, there's no agreed fix.",
+          "keyPoint": "Proposed repairs each handle some cases but fall to new counterexamples."
+        },
+        {
+          "heading": "8. A Different Move",
+          "art": "phil_reason",
+          "body": "Some philosophers, like Timothy Williamson, take the opposite road. They say knowledge is basic and cannot be broken into parts. Instead of building knowledge from belief plus extras, treat it as its own state. Others use the problem to study when luck undermines knowledge, which matters in science, law, and everyday trust.",
+          "keyPoint": "Some philosophers treat knowledge as a basic state rather than a sum of parts."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "phil_reason",
+          "body": "Being right and having good reasons is not always enough. When you act on a belief, ask how it would hold up if the facts were slightly different. If a small change makes it false while your reasoning stays the same, you may be lucky, not knowledgeable. That is a reason to check the sources behind a belief.",
+          "keyPoint": "Ask whether a small change would make your belief false while your reasons stayed the same."
+        }
+      ],
+      "phil-34": [
+        {
+          "heading": "1. A Machine That Gives You Anything",
+          "art": "phil_reason",
+          "body": "Suppose a neuroscientist offers you a machine. You'll float in a tank with electrodes attached to your brain, and the machine will give you any experience you choose: writing a great novel, falling in love, winning a Nobel. It will feel entirely real. You could program your life for the next two years at a time. Would you plug in for life?",
+          "keyPoint": "A machine can give you any experience you like for life; would you plug in?"
+        },
+        {
+          "heading": "2. Harvard, 1974",
+          "art": "phil_reason",
+          "body": "The question comes from Robert Nozick, a Harvard philosopher, in his 1974 book Anarchy, State, and Utopia. He used it to argue against hedonism, the view that the only thing that matters is how things feel. If pleasant experience were all, then we should happily plug in. Nozick suspected that most of us would refuse, and that the refusal reveals something.",
+          "keyPoint": "Nozick used the machine to challenge the view that only feelings matter."
+        },
+        {
+          "heading": "3. Three Reasons to Refuse",
+          "art": "phil_reason",
+          "body": "Nozick offered several reasons for turning it down. First, we want to do certain things, not just have the experience of doing them. Second, we want to be a certain kind of person, and a floating blob isn't brave or kind. Third, we want contact with a reality deeper than anything we can manufacture ourselves. Experience alone does not seem to be all that we want.",
+          "keyPoint": "People want to actually do things, to be a certain kind of person, and to touch reality."
+        },
+        {
+          "heading": "4. A Cousin in Fiction",
+          "art": "phil_reason",
+          "body": "The idea echoes in films and novels. In The Matrix, characters decide whether to stay in a pleasant simulation. In an episode of a streaming series, people live inside a virtual afterlife. Each time, viewers feel something is lost if the pleasures are not real. Nozick's thought experiment set the pattern for these stories.",
+          "keyPoint": "Many films and stories echo Nozick's question about a pleasant simulation."
+        },
+        {
+          "heading": "5. Do People Really Say No?",
+          "art": "phil_reason",
+          "body": "Surveys suggest many people do refuse, but not all. A 2010 study by Felipe De Brigard turned the question around. Participants were told that they were already in a machine and offered a chance to leave. Many said they would stay, particularly when the real life on offer sounded unpleasant. The results suggested that status quo bias might be at work in the original answers.",
+          "keyPoint": "When told they were already in the machine, many people chose to stay."
+        },
+        {
+          "heading": "6. The Reply",
+          "art": "phil_reason",
+          "body": "Defenders of Nozick answer that the status quo effect cannot explain everything. The people choosing to stay in the machine often cite reasons like loved ones in the real world, or the wish to stay true to commitments. Others point out that the original scenario asks you to give up your friends, and not to be present for anyone who depends on you.",
+          "keyPoint": "Defenders note that leaving others behind weighs on many choices to stay out."
+        },
+        {
+          "heading": "7. What About Welfare?",
+          "art": "phil_reason",
+          "body": "Philosophers who care about well-being use the experience machine as a test. If being plugged in would leave you worse off, even though you feel great, then welfare includes more than feelings. Different theories add what matters: achievements, relationships, knowledge, autonomy. The machine offers a quick way to see which of those you care about.",
+          "keyPoint": "The machine tests whether well-being includes more than pleasant feelings."
+        },
+        {
+          "heading": "8. Not Just Philosophy",
+          "art": "phil_reason",
+          "body": "The question is practical. Social media, games, and a growing set of virtual worlds can deliver satisfying experiences with little effort. If you find yourself choosing the pleasant feeling over the real achievement, you've decided partly for the machine. The test is a way of asking what you want your hours to be for.",
+          "keyPoint": "The thought experiment applies to everyday choices of pleasant feeling over real achievement."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "phil_reason",
+          "body": "When you choose how to spend your time, ask: if I could get the same feeling without the real thing, would I be satisfied? If not, something besides the feeling is what you are after. Name it, and protect it.",
+          "keyPoint": "Ask what you want besides the feeling, and protect it."
+        }
+      ],
+      "phil-35": [
+        {
+          "heading": "1. A Tutor's Narrow Escape",
+          "art": "phil_reason",
+          "body": "Lucius Annaeus Seneca, a Roman senator and writer, knew what anger could do to a person with power. In 39 CE, he was reportedly spared by the emperor Caligula, a ruler of wild rages, only because someone told Caligula that Seneca was in poor health and would die soon anyway. He wrote his essay On Anger in the years after, addressed to his brother Novatus.",
+          "keyPoint": "Seneca wrote On Anger after surviving a ruler known for his rages."
+        },
+        {
+          "heading": "2. A Brief Madness",
+          "art": "phil_reason",
+          "body": "Seneca opens by quoting the saying that anger is a brief madness. He describes the look of an angry person: blazing eyes, flushed face, trembling lips, clenched fists, a halting, strangled voice. It is, he says, the most hideous and frenzied of the passions. And he insists that anger is not a useful tool but a destructive one.",
+          "keyPoint": "Seneca called anger a brief madness and described its physical signs in detail."
+        },
+        {
+          "heading": "3. Doesn't a Soldier Need Rage?",
+          "art": "phil_reason",
+          "body": "A common objection: anger drives courage. Seneca disagrees. A soldier or a judge should act from reason and duty, not from fury. Anger makes a man reckless, careless of his own safety, and blind to what is in front of him. A fighter who is calm sees clearly, and a judge who is angry cannot judge.",
+          "keyPoint": "Seneca argued that courage and justice work better without anger."
+        },
+        {
+          "heading": "4. Between the Blow and the Reaction",
+          "art": "phil_reason",
+          "body": "He gave a model for how anger arises. First comes an involuntary jolt, such as a flinch at an insult. Then the mind assents, deciding that wrong was done and revenge is due. Only the second step makes it anger, and that step is a choice. So you can interrupt it. The first shock is not in your control, but what you do next is.",
+          "keyPoint": "The first jolt is automatic, but accepting it as a reason for revenge is a choice."
+        },
+        {
+          "heading": "5. Delay",
+          "art": "phil_reason",
+          "body": "His best advice is to delay. Postpone your response. He tells a story that he attributes to Plato: when Plato found himself about to strike a slave, he held up his raised hand, and when asked, said that he was punishing an angry man. Time, Seneca says, is the most effective cure. Anger loses force with waiting, and by tomorrow, you may not want to act.",
+          "keyPoint": "Seneca's main remedy is to delay your response until the heat fades."
+        },
+        {
+          "heading": "6. Assume Less",
+          "art": "phil_reason",
+          "body": "Much of our anger comes from false assumptions: that people meant to harm us, that we deserve better, that the world should work our way. Seneca recommends expecting that people will be careless, rude, and unfair, so that the surprise is smaller. He also tells us to find a charitable reading: perhaps he was tired, or didn't know.",
+          "keyPoint": "Expecting ordinary human failings and reading others charitably defuses anger."
+        },
+        {
+          "heading": "7. The Evening Review",
+          "art": "phil_reason",
+          "body": "At night, Seneca writes, the philosopher Sextius used to ask himself: which of your faults have you cured today? Which have you resisted? In what respect are you better? Seneca adopted the habit. When the lamp was out and his wife was quiet, he reviewed the whole day and let himself see his mistakes without punishing himself. He did not conceal anything from himself.",
+          "keyPoint": "Seneca reviewed each evening what he had done wrong, without harshness."
+        },
+        {
+          "heading": "8. An Irony",
+          "art": "phil_reason",
+          "body": "Seneca's own life is full of tension. He tutored the young Nero, then served as his adviser, and grew rich. In 65 CE, after a conspiracy against Nero, he was ordered to take his own life. He did, reportedly with composure. Critics ask whether a man so close to power practiced what he taught. The advice stands apart from the author.",
+          "keyPoint": "Seneca served Nero and was ordered to die in 65 CE, which raises questions about his consistency."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "phil_reason",
+          "body": "You cannot stop the first spark of anger, but you can refuse to feed it. Wait before you speak. Ask whether the person meant harm, or only fell short. And at the end of the day, look at what set you off, without scolding yourself. Small delays often prevent large regrets.",
+          "keyPoint": "You can't stop the first flash of anger, but you can delay what you do about it."
+        }
+      ],
+      "econ-31": [
+        {
+          "heading": "1. A Queue in the Rain",
+          "art": "econ_markets",
+          "body": "On September 14, 2007, customers lined up outside branches of Northern Rock, a mortgage lender in northern England. It was the first run on a British bank in over a century. People in raincoats waited for hours to take out savings. Nothing had happened to their money yet. The bank had already asked the Bank of England for emergency support, and the news had been broadcast the night before.",
+          "keyPoint": "In September 2007, customers queued to withdraw savings from Northern Rock."
+        },
+        {
+          "heading": "2. The Problem Built Into Banking",
+          "art": "econ_markets",
+          "body": "A bank takes deposits, which can be withdrawn at any time, and lends most of them out for years, to people buying houses or businesses. This is useful, because it turns savings into investment. But it means the bank cannot pay everyone at once. In normal times, only a few withdraw on a given day. The system works as long as nobody expects a rush.",
+          "keyPoint": "Banks lend out most deposits, so they cannot pay everyone back at once."
+        },
+        {
+          "heading": "3. A Model of the Run",
+          "art": "econ_markets",
+          "body": "In 1983, economists Douglas Diamond and Philip Dybvig wrote a paper showing why this is fragile. Suppose you believe others will withdraw. Then you should withdraw first, whether or not you had doubts about the bank. Everyone reasons the same way. The fear becomes true. A sound bank can fail because people think it will. They shared the 2022 Nobel with Ben Bernanke.",
+          "keyPoint": "Diamond and Dybvig showed that if you expect others to withdraw, you should too."
+        },
+        {
+          "heading": "4. The Great Depression",
+          "art": "econ_markets",
+          "body": "In the early 1930s, waves of bank runs swept the United States. Thousands of banks suspended operations, taking depositors' money with them, around nine thousand in the years 1930 to 1933. Savings disappeared. The money supply shrank, as lending stopped. By March 1933, newly inaugurated President Roosevelt declared a bank holiday to stop the panic.",
+          "keyPoint": "Thousands of U.S. banks failed in the early 1930s as runs spread."
+        },
+        {
+          "heading": "5. The Fix",
+          "art": "econ_markets",
+          "body": "Congress created the Federal Deposit Insurance Corporation in 1933. It promised depositors that if their bank failed, they would be repaid up to a limit, initially $2,500. If your money is safe either way, you have no reason to run. The guarantee is the cure. The limit is now $250,000 per depositor, per bank, per ownership category, in the United States.",
+          "keyPoint": "Deposit insurance removed the reason to run by guaranteeing small depositors their money."
+        },
+        {
+          "heading": "6. Did It Work?",
+          "art": "econ_markets",
+          "body": "Bank failures fell sharply after 1933, and large retail runs became rare in the United States for decades. A guarantee that is believed rarely needs to be used. That is the paradox: insurance works best when nobody asks for payment. The cost is moral hazard, since insured depositors don't watch their banks' risks, so regulators must do it for them.",
+          "keyPoint": "Insurance stopped most runs, but made depositors less careful about risky banks."
+        },
+        {
+          "heading": "7. The Return of the Run",
+          "art": "econ_markets",
+          "body": "In March 2023, Silicon Valley Bank lost about $42 billion of deposits in a single day, and was seized by regulators. Most of its deposits were above the insurance limit, from companies. Messages spread by group chats and social media. The run took hours, not weeks. The authorities decided to protect all depositors. The old logic held, but at faster speed.",
+          "keyPoint": "At Silicon Valley Bank in 2023, uninsured depositors withdrew billions in a day."
+        },
+        {
+          "heading": "8. What You Can Do",
+          "art": "econ_markets",
+          "body": "If your balances are within the insurance limit at an insured bank, your money is protected by law. Spread large sums across banks if you hold more. Beware of promises of high returns on something that is not insured. In a run, being first matters, and insurance is the main tool that means you don't have to be.",
+          "keyPoint": "Keep deposits within insurance limits, and be careful with anything uninsured."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "econ_markets",
+          "body": "A bank run is a self-fulfilling prophecy. Belief creates the failure. The cure is not better advice to depositors but a promise that makes running pointless. Trust in a system can be built with a credible guarantee, and lost in an afternoon.",
+          "keyPoint": "A credible guarantee makes running unnecessary, so the run never starts."
+        }
+      ],
+      "econ-32": [
+        {
+          "heading": "1. Paid Twice a Day",
+          "art": "econ_markets",
+          "body": "In the autumn of 1923 in Germany, workers were reportedly paid twice a day, and wives waited at factory gates to rush the money to shops before it lost value. A loaf of bread that cost a few hundred marks at the beginning of the year cost hundreds of billions by November. People carried money in wheelbarrows and laundry baskets. This was Weimar Germany's hyperinflation.",
+          "keyPoint": "By late 1923, German workers rushed to spend wages before they lost value."
+        },
+        {
+          "heading": "2. How It Started",
+          "art": "econ_markets",
+          "body": "Germany lost World War I and in 1919 the Treaty of Versailles required it to pay heavy reparations to the Allies. During the war, the government had already financed spending by borrowing and printing money. The mark, worth about four per dollar in 1914, had fallen to a few hundred per dollar by 1921. The economy was already weak when the crisis hit.",
+          "keyPoint": "War debts, reparations, and money printing had already weakened the mark by 1921."
+        },
+        {
+          "heading": "3. The Ruhr",
+          "art": "econ_markets",
+          "body": "In January 1923, Germany fell behind on deliveries of coal and timber, and France and Belgium sent troops to occupy the Ruhr, the heart of German industry. The German government told workers to stop work in passive resistance, and paid them to stay home. It covered the bill by printing money. Output fell, and the supply of paper marks soared.",
+          "keyPoint": "The Ruhr occupation led Berlin to pay striking workers by printing money."
+        },
+        {
+          "heading": "4. Prices Out of Control",
+          "art": "econ_markets",
+          "body": "The mark went from around 18,000 per dollar in January 1923 to over four trillion by mid-November. Prices doubled in days, then in hours. Shops changed their price tags many times a day. Paper money was printed on one side only to save time, and the government ran hundreds of printing presses. Cash became a hot potato. People spent it as fast as possible.",
+          "keyPoint": "The mark fell from about 18,000 per dollar in January to trillions by November 1923."
+        },
+        {
+          "heading": "5. Winners and Losers",
+          "art": "econ_markets",
+          "body": "Those with debts gained, since they could repay with worthless money. Owners of land, factories, and goods were protected. Those with savings, pensions, or fixed incomes were wiped out. A middle-class family who had saved for a lifetime could find it would not buy a loaf. The experience left deep bitterness toward the government and the middle class's trust in the republic was shaken.",
+          "keyPoint": "Debtors and owners of goods did well; savers and pensioners lost nearly everything."
+        },
+        {
+          "heading": "6. The Stop",
+          "art": "econ_markets",
+          "body": "In November 1923, the government introduced a new currency, the Rentenmark, backed by claims on land and industry, with strict limits on how much could be issued. One Rentenmark was worth one trillion old marks. Hjalmar Schacht, appointed currency commissioner, helped enforce the limit. The central message was credibility: the printing presses would stop.",
+          "keyPoint": "A new currency with a strict limit on issuance, launched in November 1923, ended the spiral."
+        },
+        {
+          "heading": "7. Why It Worked",
+          "art": "econ_markets",
+          "body": "The Rentenmark worked because people believed it would be scarce. The government also reduced its deficit by cutting expenses, and the Dawes Plan in 1924 restructured reparations and brought in foreign loans. Inflation is a matter of expectations. When people believed the money would hold value, they stopped dumping it.",
+          "keyPoint": "Inflation ended once people believed the new money would stay scarce."
+        },
+        {
+          "heading": "8. A Long Shadow",
+          "art": "econ_markets",
+          "body": "Historians debate how much the inflation helped the rise of the Nazis, who gained power a decade later, mostly after the 1929 crash. But the memory of the 1923 inflation shaped German attitudes toward money. The Bundesbank became known for its strong stand against inflation, and that tradition influenced the design of the European Central Bank.",
+          "keyPoint": "The memory of 1923 shaped Germany's later firm stance against inflation."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "econ_markets",
+          "body": "Hyperinflation is rarely about greed or a mysterious force. It comes when a government cannot pay its bills and prints money to cover them. The cure is not a clever trick but a credible promise to stop. Money is a form of trust, and it can vanish faster than any other asset.",
+          "keyPoint": "Money works on trust, and a government that prints to pay its bills can destroy it."
+        }
+      ],
+      "econ-33": [
+        {
+          "heading": "1. A Meadow Above the Village",
+          "art": "econ_markets",
+          "body": "High in the Swiss Alps, the village of Törbel has shared its mountain pastures for centuries. Records go back to at least 1224. Every household has a right to use the common meadow, but with a rule: you may send to summer pasture only as many cows as you can feed through the winter. The pasture has not been destroyed. It has been used by the same families for hundreds of years.",
+          "keyPoint": "Swiss villagers have shared a mountain pasture for centuries with a simple rule."
+        },
+        {
+          "heading": "2. The Famous Warning",
+          "art": "econ_markets",
+          "body": "In 1968, the ecologist Garrett Hardin wrote an essay, \"The Tragedy of the Commons\". Imagine a pasture open to all herders. Each gains fully from adding one more animal, but shares the cost of overgrazing with everyone. So each adds animals, and the pasture is ruined. Hardin concluded that shared resources need either private ownership or state control.",
+          "keyPoint": "Hardin argued that open-access pastures inevitably get overused."
+        },
+        {
+          "heading": "3. The Political Scientist from Los Angeles",
+          "art": "econ_markets",
+          "body": "Elinor Ostrom, who grew up in Los Angeles, earned her PhD at UCLA in 1965 and taught at Indiana University. She doubted that there were only two options. She looked at real communities, such as the Swiss villagers, Japanese mountain villages, Spanish irrigation systems, and fisheries, and asked what they did. Many had run shared resources for generations, with no state and no private owners.",
+          "keyPoint": "Ostrom studied real commons and found many were managed by the communities themselves."
+        },
+        {
+          "heading": "4. Rules That Fit",
+          "art": "econ_markets",
+          "body": "In her 1990 book Governing the Commons, she showed the cases had features in common. The group had clear boundaries about who could use the resource. Rules matched local conditions. Those affected could help change the rules. And there were monitors, often the users themselves, who watched for cheating. Those who broke rules faced small penalties first, rising if they repeated.",
+          "keyPoint": "Successful commons had clear membership, local rules, and monitoring with graduated penalties."
+        },
+        {
+          "heading": "5. Gossip as a Tool",
+          "art": "econ_markets",
+          "body": "Because villagers knew each other, and the herds were in plain sight, cheaters were caught quickly. Fines at first were light, and then increased, so that a mistake didn't end in banishment. Conflicts were resolved at low cost, in local meetings. The system worked because the rules were cheap to enforce and seen as fair.",
+          "keyPoint": "Visible behavior and cheap, fair enforcement kept cheating in check."
+        },
+        {
+          "heading": "6. When It Fails",
+          "art": "econ_markets",
+          "body": "Ostrom did not say that every commons is safe. Communities collapse when outsiders can enter, when the group is too large and anonymous, when rules are imposed from outside without regard to local conditions, or when members can't communicate. Governments sometimes destroyed working systems by replacing them with distant rules and weak enforcement.",
+          "keyPoint": "Commons fail when membership is open, rules are imposed from outside, or people can't communicate."
+        },
+        {
+          "heading": "7. A Nobel for Not Choosing",
+          "art": "econ_markets",
+          "body": "In 2009, Ostrom was awarded the Nobel Memorial Prize in Economic Sciences, the first woman to receive it, shared with Oliver Williamson. Her message was that the choice between markets and states was too narrow. Between them lies a wide space of local, self-made institutions that can be effective when designed with care.",
+          "keyPoint": "In 2009, Ostrom became the first woman to win the Nobel in economics."
+        },
+        {
+          "heading": "8. Modern Commons",
+          "art": "econ_markets",
+          "body": "Her ideas are applied to fisheries, forests, groundwater basins, and even online communities. Wikipedia depends on shared rules, monitoring, and graduated sanctions against vandals. Open-source software communities follow similar patterns. The questions are the same: who can use it, who watches, and what happens when someone cheats.",
+          "keyPoint": "Her design ideas apply to forests, fisheries, groundwater, and online communities."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "econ_markets",
+          "body": "The tragedy of the commons is a risk, not a law. When people can talk, watch each other, and make their own rules, they often protect what they share. If you are trying to manage a shared resource, start with membership, monitoring, and fair, graduated penalties, and let those affected help write the rules.",
+          "keyPoint": "A shared resource survives when users set the rules, watch each other, and enforce fairly."
+        }
+      ],
+      "econ-34": [
+        {
+          "heading": "1. A Keyboard Nobody Chose",
+          "art": "econ_markets",
+          "body": "Open any laptop and the top row of letters spells Q, W, E, R, T, Y. The layout was patented by Christopher Latham Sholes in the 1870s for the early typewriter. A common story says it was designed to slow typists and prevent jams. Whether that is wholly true or not, nobody picks it today for its speed. We use it because everybody else does.",
+          "keyPoint": "The QWERTY layout survives because everyone already uses it."
+        },
+        {
+          "heading": "2. A Paper About the Past",
+          "art": "econ_markets",
+          "body": "In 1985, economist Paul David published \"Clio and the Economics of QWERTY\", arguing that history can lock in a standard even if a better one exists. Once typists learned QWERTY, and schools taught it, and typewriters were built for it, switching was costly. Critics, notably Stan Liebowitz and Stephen Margolis, argued that rival layouts like Dvorak were not clearly better. The debate continues, but the idea took root.",
+          "keyPoint": "David argued that early adoption can lock in a standard, a view critics have challenged."
+        },
+        {
+          "heading": "3. Value From Others",
+          "art": "econ_markets",
+          "body": "Some goods are worth more when more people use them. A phone is useless if you are the only one with it. A messaging app is worth more with every friend who joins. Economists call this a network effect. The benefit to you depends on how many others are on the network, not only on the quality of the product.",
+          "keyPoint": "Some goods become more valuable as more people use them."
+        },
+        {
+          "heading": "4. The Phone Company",
+          "art": "econ_markets",
+          "body": "Early in the twentieth century, Theodore Vail of the Bell system argued that a single phone network was better for everyone. A person with a Bell phone could not call someone on a rival's line. The more subscribers Bell had, the more valuable it was to join. Rivals struggled, and in many places, one network came to dominate.",
+          "keyPoint": "A phone was more valuable on the larger network, so one network often won."
+        },
+        {
+          "heading": "5. Betamax and VHS",
+          "art": "econ_markets",
+          "body": "Sony launched Betamax in 1975, and JVC's VHS followed in 1976. Betamax was smaller and had arguably better picture quality in early versions, but a standard tape held one hour, while VHS held two, enough for a movie or a game. Video rental shops stocked the more popular format, which drew more buyers, which drew more titles. By the late 1980s, VHS dominated.",
+          "keyPoint": "VHS tapes held longer programs, attracted more rental titles, and won the format war."
+        },
+        {
+          "heading": "6. The Tipping Point",
+          "art": "econ_markets",
+          "body": "In markets with strong network effects, small early advantages can snowball. Once one product is ahead, new users join it, and its lead widens. Economists Michael Katz and Carl Shapiro analyzed this in 1985. A market can tip suddenly, leaving one dominant platform and a few niche players. The best product doesn't always win. The one with more users does.",
+          "keyPoint": "A small early lead can snowball until the market tips to one winner."
+        },
+        {
+          "heading": "7. Two Sides",
+          "art": "econ_markets",
+          "body": "Many platforms connect two groups, such as shoppers and sellers, or riders and drivers. More sellers attract more shoppers, and more shoppers attract more sellers. A newcomer has to attract both at once, a chicken-and-egg problem. Firms often subsidize one side, giving it away free, to build the other.",
+          "keyPoint": "Platforms must attract two groups at once, so they often subsidize one side."
+        },
+        {
+          "heading": "8. Winner Takes Most",
+          "art": "econ_markets",
+          "body": "This is why a handful of firms control search, social media, and online marketplaces. Users benefit from the size, but dominance may reduce competition, and it can be hard for users to leave because their friends or data are there. Regulators debate whether to require interoperability, so that a rival network can connect to the leader's users.",
+          "keyPoint": "Dominance by one platform can lock in users, so regulators debate interoperability."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "econ_markets",
+          "body": "When picking a technology, ask what others use as well as how good it is. And if you are building something, look for the first group that will make it worth joining. In a network, value comes from the crowd, and the early crowd is the hardest to get.",
+          "keyPoint": "In a network market, the crowd you can gather matters as much as the product."
+        }
+      ],
+      "econ-35": [
+        {
+          "heading": "1. Five Countries in Baghdad",
+          "art": "econ_markets",
+          "body": "In September 1960, representatives of Iran, Iraq, Kuwait, Saudi Arabia, and Venezuela met in Baghdad and founded the Organization of the Petroleum Exporting Countries. Their problem was simple: the big Western oil companies had been cutting the price they paid for crude, and the producing countries wanted a say. If they acted together, they could control supply and the price.",
+          "keyPoint": "OPEC was founded in Baghdad in 1960 to give producers a say over oil prices."
+        },
+        {
+          "heading": "2. The Cartel's Logic",
+          "art": "econ_markets",
+          "body": "A cartel works like a monopoly. If all members cut output together, the price rises and each earns more. But there is a catch. Once the price is high, any single member can gain by selling a little extra at the high price. If all do, supply rises and the price collapses. Each member is better off cheating, whatever the others do. This is a prisoner's dilemma.",
+          "keyPoint": "Every member gains by cheating on the quota, but if all cheat, the price falls."
+        },
+        {
+          "heading": "3. 1973",
+          "art": "econ_markets",
+          "body": "In October 1973, during the Arab–Israeli war, Arab members of OPEC imposed an embargo on countries supporting Israel and cut production. The price of oil roughly quadrupled within months, from about three dollars a barrel to about twelve. Lines formed at gas stations in the United States. It was the cartel's greatest success, and it showed what unity could do.",
+          "keyPoint": "The 1973 embargo and output cuts roughly quadrupled the price of oil."
+        },
+        {
+          "heading": "4. High Prices Teach Lessons",
+          "art": "econ_markets",
+          "body": "The high price had side effects. Consumers bought smaller cars and insulated homes. Oil companies explored new fields in the North Sea, Alaska, and Mexico. Non-OPEC supply rose, and demand fell. By the early 1980s, OPEC was losing market share. Its high price had created its own competition.",
+          "keyPoint": "High prices spurred conservation and new supply outside the cartel."
+        },
+        {
+          "heading": "5. The Swing Producer",
+          "art": "econ_markets",
+          "body": "To keep the price up, OPEC set quotas, but members regularly exceeded them. Saudi Arabia, with the largest reserves, took on the job of balancing the market, cutting its own output. Its production fell from about ten million barrels a day in 1981 to around two and a half million by 1985. It was carrying the burden of everybody else's cheating.",
+          "keyPoint": "Saudi Arabia cut its output sharply to prop up the price while others cheated."
+        },
+        {
+          "heading": "6. The Collapse of 1986",
+          "art": "econ_markets",
+          "body": "In 1985, the Saudis decided they had paid enough. They stopped cutting and raised production sharply. Prices crashed, falling from near thirty dollars a barrel to under ten dollars in 1986. Producers who had been cheating faced a much lower price. The cartel's discipline returned, at least for a time, but the lesson was clear: the swing producer could also punish.",
+          "keyPoint": "When Saudi Arabia raised output in 1985, prices fell from near thirty dollars to under ten."
+        },
+        {
+          "heading": "7. Quotas Ever After",
+          "art": "econ_markets",
+          "body": "Since then, OPEC has met repeatedly to set production targets, and members often exceed them. In 2016, it joined with Russia and others in an expanded group known as OPEC+. In March 2020, a disagreement between Saudi Arabia and Russia caused a price war just as demand collapsed with the pandemic. On April 20, 2020, the U.S. benchmark price briefly fell below zero.",
+          "keyPoint": "A 2020 price war and falling demand pushed the U.S. oil price below zero for a day."
+        },
+        {
+          "heading": "8. Not the Only Player",
+          "art": "econ_markets",
+          "body": "Today, U.S. shale producers, who can respond to prices within months, limit OPEC's power. When prices rise, American output rises. The cartel can influence the price but cannot set it at will. Other cartels, from diamonds to potash, face the same temptations. They tend to last when there are few members, clear monitoring, and credible punishment.",
+          "keyPoint": "Shale producers limit OPEC's power, since they respond quickly to high prices."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "econ_markets",
+          "body": "A group that fixes prices has a built-in weakness: each member profits by breaking ranks. Cartels last only when members can watch each other and punish cheating. If you see a price held high by an agreement, look for who has an incentive to defect, and when.",
+          "keyPoint": "A cartel survives only while its members can monitor and punish cheating."
+        }
+      ],
+      "great-stink-bazalgette-sewers": [
+        {
+          "heading": "1. The Summer of 1858",
+          "art": "hist_republic",
+          "body": "In June 1858, London was hot, and the Thames stank. The river was the city's main drain, carrying human waste, slaughterhouse refuse, and factory discharge past the Houses of Parliament. In the heat, the smell became so thick that members of Parliament pressed handkerchiefs to their faces. The newspapers called it the Great Stink.",
+          "keyPoint": "In the hot summer of 1858, the stench of the Thames reached Parliament."
+        },
+        {
+          "heading": "2. Curtains Soaked in Lime",
+          "art": "hist_republic",
+          "body": "Authorities tried hanging curtains soaked in chloride of lime over the riverside windows of Parliament. It barely helped. Committees met in rooms that members fled, and some considered moving Parliament out of London. The man responsible for the city's finances, Benjamin Disraeli, reportedly found the situation horrifying. For the first time, the nuisance hit the people who made the laws.",
+          "keyPoint": "Parliament's own windows were draped in lime-soaked curtains against the smell."
+        },
+        {
+          "heading": "3. The Theory That Misled",
+          "art": "hist_republic",
+          "body": "At the time, many believed disease spread through foul air, a miasma. That belief seemed to confirm that the smell was a deadly threat. It was mistaken about the cause: cholera spreads through contaminated water, as John Snow had shown in 1854. But the miasma fear pushed Parliament to act, and the action, by chance, attacked the true cause, too.",
+          "keyPoint": "A wrong theory about bad air pushed Parliament to fix a real problem: sewage in the water."
+        },
+        {
+          "heading": "4. The Engineer",
+          "art": "hist_republic",
+          "body": "Joseph Bazalgette, chief engineer of the Metropolitan Board of Works, had already drawn up a plan: a network of intercepting sewers running parallel to the Thames to catch the waste before it reached the river, and carry it east, downstream of the city. It had been argued over for years. Now Parliament passed the enabling act in a matter of weeks, in the summer of 1858.",
+          "keyPoint": "Bazalgette's plan for interceptor sewers was approved within weeks of the Great Stink."
+        },
+        {
+          "heading": "5. Brick by Brick",
+          "art": "hist_republic",
+          "body": "Construction began in 1859. The system used some 318 million bricks, according to commonly cited figures, and built about 82 miles of main intercepting sewers, linking about 1,100 miles of street sewers. Gravity carried the flow, aided by great pumping stations at Crossness and Abbey Mills, with ornate engines, to lift the sewage. Thousands of men dug trenches across the city.",
+          "keyPoint": "The project used around 318 million bricks and added about 82 miles of main sewers."
+        },
+        {
+          "heading": "6. Oversize on Purpose",
+          "art": "hist_republic",
+          "body": "Bazalgette made the pipes twice as large as the calculations required. He said that the population would grow and that there would always be something unforeseen. The system was designed to serve about four million people, when London had about two and a half million. That margin let it last well into the twentieth century and beyond.",
+          "keyPoint": "Bazalgette built the sewers far larger than needed to allow for growth and the unforeseen."
+        },
+        {
+          "heading": "7. A Test in 1866",
+          "art": "hist_republic",
+          "body": "In 1866, cholera struck London's East End, killing thousands. Some of the area had not yet been connected to the new sewers and was served by an old water company that drew from a polluted source. The areas already connected had far fewer deaths. It was clear that the system was working, even though the miasma theory was still believed by many.",
+          "keyPoint": "Cholera in 1866 hit the parts of London not yet connected to the new sewers."
+        },
+        {
+          "heading": "8. A City Built on the Banks",
+          "art": "hist_republic",
+          "body": "The sewers also reshaped the city. The embankments built to carry the mains along the Thames, including Victoria Embankment, created new roads and gardens along the river. London's sewer network, with later additions, still carries waste today. A new super-sewer, the Thames Tideway Tunnel, was built in the 2020s to relieve the Victorian system.",
+          "keyPoint": "Bazalgette's sewers still carry waste, and the embankments above them became new roads."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "Big public works often start with a crisis that touches the powerful. Bazalgette had a plan ready when the moment came, and built it with room to spare. Prepare your solution before the crisis, and build it larger than you think you need.",
+          "keyPoint": "Have a plan ready before the crisis, and build it bigger than you think you need."
+        }
+      ],
+      "black-death-labor-scarcity": [
+        {
+          "heading": "1. Ships at Messina",
+          "art": "hist_republic",
+          "body": "In October 1347, twelve Genoese galleys arrived at the port of Messina in Sicily. Chroniclers reported that sailors aboard were dead or dying, covered with black swellings. Authorities ordered the ships out, but too late. The plague, probably from the Black Sea trading port of Caffa, had reached Europe. Within four years, it would spread across the continent.",
+          "keyPoint": "The plague reached Sicily in October 1347 on ships from the Black Sea."
+        },
+        {
+          "heading": "2. How Many Died",
+          "art": "hist_republic",
+          "body": "Estimates vary, but historians generally think that about a third to a half of Europe's people died between 1347 and 1351. Some towns lost more, and some places were barely touched. England was hit in 1348 and 1349. Villages were left empty, and fields went unplowed. It was probably the worst demographic disaster in European history.",
+          "keyPoint": "A third to a half of Europe's population likely died between 1347 and 1351."
+        },
+        {
+          "heading": "3. A Shortage of Hands",
+          "art": "hist_republic",
+          "body": "Before the plague, Europe had too many people for the land. Landlords could hire workers cheaply, and peasants were bound to the manor, owing labor and fees. After the plague, there were suddenly too few hands. Labor became scarce, and what is scarce rises in price. Surviving workers could ask for higher pay and move to better offers.",
+          "keyPoint": "With so many dead, surviving workers were scarce and could demand more pay."
+        },
+        {
+          "heading": "4. The Law Fights the Market",
+          "art": "hist_republic",
+          "body": "In 1349 and 1351, the English crown passed ordinances and the Statute of Labourers, ordering that wages be kept at pre-plague levels and that workers accept any job offered. Anyone who paid more was fined. The law was enforced by local courts, and many were punished. But employers wanted workers more than they wanted to obey, and many quietly paid more.",
+          "keyPoint": "England tried to freeze wages at pre-plague levels, but employers paid more anyway."
+        },
+        {
+          "heading": "5. Leaving the Manor",
+          "art": "hist_republic",
+          "body": "Serfs left their lords for better terms, as landlords competed for tenants. Some lords commuted labor service for cash rent, and some land stood empty. Over the following decades, wages in England rose well above their pre-plague level, and the cost of grain fell relative to labor. The balance of bargaining power had changed.",
+          "keyPoint": "Wages rose and serfs found better terms as landlords competed for tenants."
+        },
+        {
+          "heading": "6. The Anger Builds",
+          "art": "hist_republic",
+          "body": "Not everything improved. Governments still tried to keep wages down and to tax. In 1381, a new poll tax, a flat charge per head, triggered the Peasants' Revolt in England. Rebels from Kent and Essex marched on London under leaders like Wat Tyler. They met the fourteen-year-old King Richard II. The rebellion was put down, but the old order had been shaken.",
+          "keyPoint": "A poll tax in 1381 sparked the Peasants' Revolt in England."
+        },
+        {
+          "heading": "7. Serfdom Fades",
+          "art": "hist_republic",
+          "body": "In England, by the fifteenth century, serfdom had largely disappeared, replaced by wage labor and leases. The change did not happen all at once and had many causes. In eastern Europe, where lords were stronger and towns weaker, landlords tightened control, and serfdom became harsher. The same shock had very different results depending on institutions.",
+          "keyPoint": "Serfdom faded in England but hardened in eastern Europe after the plague."
+        },
+        {
+          "heading": "8. Other Effects",
+          "art": "hist_republic",
+          "body": "Historians link the plague to wider changes: more mixing of classes, investment in labor-saving devices, and, some argue, a more questioning attitude toward the Church, whose priests could not stop the dying. Some economists also argue that higher wages and more land per survivor helped create the conditions for the economic growth of later centuries, though this is debated.",
+          "keyPoint": "Some historians link the plague to labor-saving tools and new attitudes, though these claims are debated."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "When the supply of something drops suddenly, its price rises, and laws that try to fix the price usually fail. The Black Death was a horror, and its economic effects did not make up for the loss. But it shows how powerfully scarcity changes who holds bargaining power.",
+          "keyPoint": "A sudden labor shortage shifts bargaining power, and laws against it rarely hold."
+        }
+      ],
+      "transatlantic-cable-1866": [
+        {
+          "heading": "1. Ten Days Behind",
+          "art": "hist_republic",
+          "body": "In the 1850s, news between London and New York moved at the speed of a ship, about ten days. A message about a war, a price, or a death arrived long after the event. An American businessman named Cyrus Field became convinced that a telegraph cable on the floor of the Atlantic could change that. He had no background in telegraphy, but he had money and a stubborn will.",
+          "keyPoint": "News crossed the Atlantic at the speed of a ship, about ten days."
+        },
+        {
+          "heading": "2. The First Message",
+          "art": "hist_republic",
+          "body": "In August 1858, after failed attempts, a cable was laid between Ireland and Newfoundland. On August 16, Queen Victoria sent a message of congratulation to President James Buchanan. It was 98 words long and took about sixteen hours to transmit, as the signal was so weak. Celebrations broke out in New York, with fireworks that set fire to part of City Hall's cupola.",
+          "keyPoint": "A 98-word message from Queen Victoria to the President took about sixteen hours in 1858."
+        },
+        {
+          "heading": "3. Failure",
+          "art": "hist_republic",
+          "body": "The cable was fading almost at once. Wildman Whitehouse, the company's electrician, applied very high voltage in an attempt to push the signal through. Instead, he burned out the insulation. By early September 1858, about three weeks after the celebration, the cable was dead. Investors lost heavily. The Atlantic was still silent.",
+          "keyPoint": "High voltage ruined the 1858 cable within weeks."
+        },
+        {
+          "heading": "4. The Physicist",
+          "art": "hist_republic",
+          "body": "The failure led to scientific analysis. William Thomson, later Lord Kelvin, had warned that the cable needed careful design: thicker copper, better insulation, and weak signals sensed by a delicate instrument. He invented the mirror galvanometer, which reflected a beam of light to show tiny currents. The cable's success would depend on small signals read carefully, not a large jolt.",
+          "keyPoint": "Thomson's mirror galvanometer could read very weak signals, avoiding the need for high voltage."
+        },
+        {
+          "heading": "5. A Ship Big Enough",
+          "art": "hist_republic",
+          "body": "The next cable was much heavier, and needed a ship large enough to carry it all. The only one that could was the Great Eastern, a giant steamship designed by Isambard Kingdom Brunel, far larger than any other vessel. In 1865, it set out to lay the cable. About 1,200 miles out, the cable snapped and sank to the seabed two miles down. The attempt had to be abandoned.",
+          "keyPoint": "The 1865 attempt failed when the cable broke and sank in deep water."
+        },
+        {
+          "heading": "6. Try Again",
+          "art": "hist_republic",
+          "body": "Field raised more money, and in July 1866 the Great Eastern set off again with a new cable. Between July 13 and 27, it laid the line from Valentia Island in Ireland to Heart's Content in Newfoundland. This time, it worked. The signal came through clearly. Then, in an extraordinary second feat, the crew went back, grappled the lost 1865 cable from the depths, spliced it, and finished it, giving two working lines.",
+          "keyPoint": "In July 1866, the Great Eastern laid a working cable, and the lost 1865 cable was recovered too."
+        },
+        {
+          "heading": "7. A Costly Word",
+          "art": "hist_republic",
+          "body": "Early messages were expensive, with rates that put a short message beyond most people's means, at around a pound or several dollars a word. Governments, newspapers, and traders paid. Even so, the cable changed practice. Prices in London and New York could be compared at once, and merchants no longer waited weeks to react.",
+          "keyPoint": "Early rates were steep, but traders and newspapers used the cable heavily."
+        },
+        {
+          "heading": "8. The World Shrinks",
+          "art": "hist_republic",
+          "body": "Soon cables ran under many seas, connecting continents. Messages that had taken weeks arrived in minutes. News was no longer local, and prices of cotton and wheat moved together across oceans. Historians see the telegraph networks as an early version of the connected world we have now, in which information moves faster than goods.",
+          "keyPoint": "Undersea cables linked continents and made information travel far faster than goods."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "The transatlantic cable took four attempts, large losses, and a physicist's understanding of faint signals. The lesson is that breakthrough projects fail often at first, and that careful measurement turns a failure into a working system. Persistence helps, but only if each failure is studied.",
+          "keyPoint": "Each failed attempt must be studied, because persistence alone does not fix a design flaw."
+        }
+      ],
+      "antikythera-mechanism": [
+        {
+          "heading": "1. Divers and a Storm",
+          "art": "hist_republic",
+          "body": "In 1900, a group of Greek sponge divers was returning from the coast of North Africa when a storm drove their boat to shelter near the small island of Antikythera, between Crete and the Greek mainland. One of them, Elias Stadiatis, dove and surfaced terrified, reporting dead bodies. In fact, he had found a pile of bronze and marble statues. It was an ancient shipwreck, from around the first century BCE.",
+          "keyPoint": "Sponge divers in 1900 found an ancient shipwreck off the island of Antikythera."
+        },
+        {
+          "heading": "2. A Lump of Corroded Bronze",
+          "art": "hist_republic",
+          "body": "Salvage operations over the next year lifted statues, pottery, and jewelry. Among the finds was a lump of corroded bronze and wood, which sat in the National Archaeological Museum in Athens. In May 1902, the archaeologist Valerios Stais noticed that a piece had split open, revealing a gear wheel. He suggested that it was an ancient astronomical clock. Most scholars did not believe him.",
+          "keyPoint": "In 1902, an archaeologist noticed a gear in a corroded lump pulled from the wreck."
+        },
+        {
+          "heading": "3. Derek Price's Detective Work",
+          "art": "hist_republic",
+          "body": "It took until the 1950s for Derek de Solla Price, a historian of science at Yale, to study the fragments seriously. With the Greek physicist Charalampos Karakalos, he X-rayed the fragments in the early 1970s and counted the gear teeth. In 1974, he published his conclusion: it was a calendar computer, with at least thirty gears, far more complex than anything known from that era.",
+          "keyPoint": "Price used X-rays in the 1970s to show it was a gear-driven calendar computer."
+        },
+        {
+          "heading": "4. A Better Look",
+          "art": "hist_republic",
+          "body": "In 2005, a research team using modern three-dimensional X-ray imaging, led by Mike Edmunds and Tony Freeth, scanned the fragments. They found hidden inscriptions, parts of a user manual, as it were, and clarified how the gears worked. Further work in 2006 and later revealed more parts of the device and its dials.",
+          "keyPoint": "Modern X-ray scans in 2005 revealed hidden inscriptions and details of the gears."
+        },
+        {
+          "heading": "5. What It Did",
+          "art": "hist_republic",
+          "body": "On the front was a dial showing the sun and moon against the zodiac, and a calendar. On the back were spiral dials. One followed the 19-year Metonic cycle, matching lunar months to solar years. Another tracked the 223-month Saros cycle for predicting eclipses. A smaller dial may have tracked the four-year cycle of games, including the Olympic Games. A hand crank turned the gears.",
+          "keyPoint": "The back dials tracked the Metonic cycle, the Saros eclipse cycle, and the Games."
+        },
+        {
+          "heading": "6. Modeling the Moon",
+          "art": "hist_republic",
+          "body": "The moon does not move at a steady speed across the sky; it speeds up and slows down. Greek astronomers like Hipparchus knew this. The device models it with a pair of gears, one mounted slightly off center on another, with a pin in a slot. As the gear turns, the moon pointer speeds up and slows down as the real moon does. It is an elegant mechanical solution.",
+          "keyPoint": "A pin-and-slot gear pair made the moon pointer speed up and slow down like the real moon."
+        },
+        {
+          "heading": "7. Who Made It?",
+          "art": "hist_republic",
+          "body": "The date is uncertain, probably between the second and first centuries BCE. Some scholars link its origins to Archimedes' tradition of mechanical devices, or to Hipparchus, or a workshop on Rhodes. The inscriptions are in Greek. Nobody has found a workshop or another example. The wreck suggests it was being shipped to Rome, perhaps as part of loot or a trade.",
+          "keyPoint": "Its maker is unknown, though scholars point to Greek traditions from Rhodes and Archimedes."
+        },
+        {
+          "heading": "8. A Lost Technology",
+          "art": "hist_republic",
+          "body": "No device of this complexity is known for over a thousand years afterward. Geared astronomical clocks reappeared in medieval Europe in the fourteenth century. The Antikythera mechanism shows that ancient Greek craftsmen could make precise, small gearing. Perhaps many more such devices existed and were melted down, as bronze was valuable.",
+          "keyPoint": "Nothing as complex appears for over a thousand years, until medieval astronomical clocks."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "A single corroded lump rewrote what historians thought ancient people could build. It is a reminder that absence of evidence is not evidence of absence. When something is missing from the record, it may only mean that it did not survive.",
+          "keyPoint": "A missing record does not prove a missing capability; it may not have survived."
+        }
+      ],
+      "haitian-revolution-1791": [
+        {
+          "heading": "1. The Richest Colony",
+          "art": "hist_republic",
+          "body": "In the 1780s, Saint-Domingue, the French colony on the western part of the island of Hispaniola, was the most profitable colony in the world. Its plantations produced sugar and coffee for Europe, and a large share of France's overseas trade depended on it. This wealth came from the labor of some half a million enslaved people, who far outnumbered the free population.",
+          "keyPoint": "Saint-Domingue was among the richest colonies, built on the labor of roughly half a million enslaved people."
+        },
+        {
+          "heading": "2. A Night in the Woods",
+          "art": "hist_republic",
+          "body": "On the night of August 14, 1791, enslaved leaders gathered at a place called Bois Caïman, in the northern part of the colony. A ceremony, led by Dutty Boukman, a religious leader, is said to have sealed an oath of rebellion. A week later, on the night of August 22, plantations in the north began to burn. Within weeks, thousands had joined the uprising.",
+          "keyPoint": "A secret gathering in August 1791 was followed by an uprising across the northern plains."
+        },
+        {
+          "heading": "3. Toussaint Rises",
+          "art": "hist_republic",
+          "body": "Toussaint Louverture, a formerly enslaved man who had been freed and was in his late forties, joined the rebellion and soon showed unusual skill as an organizer and commander. He trained disciplined troops and made alliances. The colony was in chaos: free people of color, white planters, and Spanish and British forces all competed for control.",
+          "keyPoint": "Toussaint Louverture emerged as a disciplined commander amid a chaotic, multi-sided conflict."
+        },
+        {
+          "heading": "4. Freedom Declared",
+          "art": "hist_republic",
+          "body": "In 1793, with the colony in turmoil and under attack, the French commissioner Léger-Félicité Sonthonax proclaimed freedom for the enslaved in the north. In February 1794, the revolutionary government in Paris abolished slavery in all French colonies. Toussaint, who had been fighting on the Spanish side, then switched to the French in 1794, and his forces helped drive out the British and Spanish.",
+          "keyPoint": "France abolished slavery in 1794, and Toussaint switched to the French side."
+        },
+        {
+          "heading": "5. A Black-Led Colony",
+          "art": "hist_republic",
+          "body": "By 1801, Toussaint controlled the entire island and issued a constitution that made him governor for life. It declared that slavery was forever abolished, while keeping the colony within the French empire. He required former slaves to keep working on plantations, as paid labor, to keep the economy going, a policy that many workers resented.",
+          "keyPoint": "Toussaint's 1801 constitution banned slavery but kept workers on the plantations."
+        },
+        {
+          "heading": "6. Napoleon's Army",
+          "art": "hist_republic",
+          "body": "Napoleon Bonaparte, now in power in France, wanted to restore the colony's wealth, and slavery. In 1802, he sent an expedition of over 20,000 men under his brother-in-law, Charles Leclerc. Toussaint was arrested by trickery in June 1802 and sent to France, where he died in April 1803 in the cold Fort de Joux in the Jura mountains.",
+          "keyPoint": "Napoleon sent an army in 1802, and Toussaint died as a prisoner in France in 1803."
+        },
+        {
+          "heading": "7. Yellow Fever and Dessalines",
+          "art": "hist_republic",
+          "body": "When rumors spread that slavery would be restored, the people rose again, under Jean-Jacques Dessalines and others. Yellow fever killed thousands of French soldiers, including Leclerc himself. The French lost tens of thousands of troops. On November 18, 1803, the rebels won the Battle of Vertières. The French left, and on January 1, 1804, the independence of Haiti was declared.",
+          "keyPoint": "Disease and rebel victories forced the French out, and Haiti declared independence on January 1, 1804."
+        },
+        {
+          "heading": "8. A Heavy Price",
+          "art": "hist_republic",
+          "body": "Haiti was the first country founded by a successful revolt of enslaved people, and the second independent republic in the Americas. But it was isolated by the slaveholding powers. In 1825, France demanded 150 million francs as compensation for lost property, later reduced to 90 million, in return for recognition. Haiti paid for over a century, a burden many historians link to its long poverty.",
+          "keyPoint": "In 1825, France demanded payment from Haiti for recognition, a debt that lasted over a century."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "hist_republic",
+          "body": "The Haitian Revolution showed that the ideals of liberty proclaimed in the age of revolutions could be claimed by those excluded from them. It also helped push Napoleon to sell Louisiana to the United States in 1803, as his plans for an American empire collapsed. Freedom won against great odds can be followed by punishing costs, and the history is still part of the present.",
+          "keyPoint": "The revolution won freedom, but the cost imposed afterward shaped Haiti for generations."
+        }
+      ],
+      "fin-32": [
+        {
+          "heading": "1. A Quiet Week Before",
+          "art": "fin_compounding",
+          "body": "On Friday, October 16, 1987, the Dow dropped 108 points, a record at the time. Over the weekend, traders braced. By Monday morning, October 19, sell orders were piling up before the market even opened. Nobody knew that a hedging strategy sold to protect investors would soon turn the selling into an avalanche.",
+          "keyPoint": "The week before Black Monday had already set a record one-day point drop."
+        },
+        {
+          "heading": "2. Insurance for Stocks",
+          "art": "fin_compounding",
+          "body": "The strategy was called portfolio insurance. Invented by Berkeley finance professors Hayne Leland and Mark Rubinstein, it promised to limit losses without buying costly put options. The idea was to sell stock index futures as prices fell, and buy them back as prices rose, mimicking a put. By 1987, firms using it covered tens of billions of dollars of assets.",
+          "keyPoint": "Portfolio insurance mimicked a put by selling futures as the market fell."
+        },
+        {
+          "heading": "3. The Hidden Assumption",
+          "art": "fin_compounding",
+          "body": "It worked on paper only if there was always a buyer on the other side at a fair price. When prices fell, the formulas said sell. But if many sold at once, no buyer remained, and prices gapped lower. The insurance itself became a source of the very fall it was meant to protect against. The model assumed that the investor's own selling would not move the market.",
+          "keyPoint": "The strategy assumed that its own selling would not move prices."
+        },
+        {
+          "heading": "4. October 19",
+          "art": "fin_compounding",
+          "body": "On Monday, the Dow fell 508 points, 22.6 percent, the worst one-day percentage drop in its history. New York Stock Exchange volume hit about 604 million shares, double the previous record. Phone lines jammed, and specialists could not match orders. The futures market in Chicago fell even faster than the stocks in New York, and the prices in each market dragged the other lower.",
+          "keyPoint": "The Dow lost 22.6 percent in a single day on a record volume."
+        },
+        {
+          "heading": "5. The Spiral",
+          "art": "fin_compounding",
+          "body": "Portfolio insurers had planned to sell a large amount of futures on Monday. Much of it could not be executed, as bids had vanished. Traders in New York watched futures in Chicago fall, and sold stocks. Arbitrageurs bought futures and sold stocks to profit from the gap. Selling from many angles hit the same thin market. Some of the selling was strategy, and some was panic.",
+          "keyPoint": "Selling from insurers, arbitrageurs, and panicked investors hit a thin market at once."
+        },
+        {
+          "heading": "6. The Fed Steps In",
+          "art": "fin_compounding",
+          "body": "On Tuesday morning, Federal Reserve chairman Alan Greenspan, in the job only two months, issued a one-sentence statement that the Fed stood ready to serve as a source of liquidity. Banks were urged to keep lending to brokers. The Dow rebounded by over 100 points that day. The statement did not buy any stocks. It told lenders that the money would stay.",
+          "keyPoint": "The Fed's one-sentence promise of liquidity helped halt the panic."
+        },
+        {
+          "heading": "7. The Report",
+          "art": "fin_compounding",
+          "body": "A presidential task force led by Nicholas Brady concluded in 1988 that the crash was driven by selling pressure across markets, with portfolio insurance and related strategies playing a large role. The report urged better coordination of stock and futures markets. The result was circuit breakers, trading halts that pause the market when prices fall by large percentages in a single day.",
+          "keyPoint": "The Brady report led to market-wide trading halts when prices fall steeply."
+        },
+        {
+          "heading": "8. The Recovery",
+          "art": "fin_compounding",
+          "body": "The market recovered more quickly than in 1929. The Dow ended 1987 slightly up from its start, and regained its previous high in 1989. The economy avoided a recession. The crash had been violent, but it had not been tied to bank failures or a credit collapse. The system had a backstop, and the emergency lender used it.",
+          "keyPoint": "Because banks stayed solvent, the market recovered within about two years."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "fin_compounding",
+          "body": "A hedge that works for one investor can fail if everyone uses it at once. When many people hold the same protection, it sells into the same hole. Ask of any safety plan: what if everyone did this together? And remember that a crash driven by mechanics can reverse once the mechanism stops, if the underlying banks are sound.",
+          "keyPoint": "A safety rule that everyone follows at once can create the crash it was meant to prevent."
+        }
+      ],
+      "fin-33": [
+        {
+          "heading": "1. The Magazine Cover",
+          "art": "fin_compounding",
+          "body": "On December 27, 1999, Barron's put Warren Buffett on its cover with a question: what's wrong, Mr. Buffett? Technology stocks were soaring. Berkshire Hathaway's stock had fallen about 20 percent that year while the S&P 500 climbed over 20. Commentators said that the Oracle of Omaha had lost touch. He had simply refused to buy things he could not understand.",
+          "keyPoint": "In 1999, Buffett was mocked for skipping tech stocks he did not understand."
+        },
+        {
+          "heading": "2. The Letter",
+          "art": "fin_compounding",
+          "body": "Buffett had written about this in his 1996 shareholder letter. The investor's job, he said, was not to know every company, but to evaluate a few correctly. He described a circle of competence: the size of the circle matters little, and what matters is knowing where its edge is. Inside it, you can judge a business. Outside it, you are guessing.",
+          "keyPoint": "The size of your circle matters less than knowing where its edge is."
+        },
+        {
+          "heading": "3. Charlie's Version",
+          "art": "fin_compounding",
+          "body": "His partner, Charlie Munger, put it plainly: know what you know, and what you don't. Both men kept a \"too hard\" pile, a bin for decisions they could not make with confidence. Most investments went there without a fight. Buffett has said that you do not have to swing at every pitch, and that there are no called strikes in investing.",
+          "keyPoint": "Buffett and Munger kept a \"too hard\" pile and passed on most things."
+        },
+        {
+          "heading": "4. What Happened Next",
+          "art": "fin_compounding",
+          "body": "The tech bubble burst in 2000. The Nasdaq fell by roughly three-quarters from its peak, and many of the companies bought in 1999 vanished. Berkshire gained about 26 percent that year while the S&P 500 fell by about 9. Those who had stuck to what they understood avoided much of the damage. The skeptic was not wrong, just early.",
+          "keyPoint": "Berkshire rose in 2000 while the S&P 500 fell, as the tech bubble burst."
+        },
+        {
+          "heading": "5. The Cost of the Circle",
+          "art": "fin_compounding",
+          "body": "A circle also has a price. Buffett has admitted that he missed Google and Amazon, even though he admired both, and has said he \"blew it.\" He let the discipline of staying inside what he knew keep him out of businesses whose strength he could see but not quantify. Staying inside means missing some winners. The question is whether you would give up the safety to catch them.",
+          "keyPoint": "Staying inside your circle means sometimes missing great opportunities."
+        },
+        {
+          "heading": "6. Circles Can Grow",
+          "art": "fin_compounding",
+          "body": "The circle is not fixed. In 2016, Berkshire began buying Apple, and over time held a very large stake. Buffett said he viewed it less as a technology company and more as a consumer business with remarkable customer loyalty, which he understood. He had not abandoned his rule. He had learned a new way to apply it.",
+          "keyPoint": "Berkshire bought Apple after Buffett saw it as a consumer brand he understood."
+        },
+        {
+          "heading": "7. How to Draw Yours",
+          "art": "fin_compounding",
+          "body": "Write down three kinds of business you could explain in two minutes to a teenager: where the money comes from, what could hurt it, and why customers return. Put the rest in your \"too hard\" pile. If you cannot explain a company's profits without borrowing someone else's words, that is a signal that it lies beyond the edge.",
+          "keyPoint": "If you cannot explain how a business earns its money, it is outside your circle."
+        },
+        {
+          "heading": "8. The Trap of Overconfidence",
+          "art": "fin_compounding",
+          "body": "The danger is a circle drawn too wide. Psychologists find that people feel most confident in areas where they know a little, a pattern shown in Dunning–Kruger studies. An engineer who is an expert in his field may believe his judgment on a biotech stock is as good. The humility that Buffett shows is rare and takes work.",
+          "keyPoint": "People often draw their circle too large, because beginners feel more certain than they should."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "fin_compounding",
+          "body": "You do not need to understand everything. You need to know where your knowledge stops, and refuse to invest beyond it unless you are willing to learn. Being called wrong for a year is a cost of this approach, and being right for decades is the reward. Draw the edge honestly and stay inside it.",
+          "keyPoint": "Know where your knowledge ends and refuse to invest past it."
+        }
+      ],
+      "fin-34": [
+        {
+          "heading": "1. A Weekend at the New York Fed",
+          "art": "fin_compounding",
+          "body": "On Saturday, September 13, 2008, the chief executives of Wall Street's biggest banks gathered at the Federal Reserve Bank of New York. The question was how to save Lehman Brothers, a 158-year-old firm that was running out of money. Treasury Secretary Henry Paulson had made clear that taxpayers would not fund a rescue. The bankers had until Monday morning to find a buyer.",
+          "keyPoint": "Wall Street's chiefs met on a weekend in September 2008 to try to save Lehman."
+        },
+        {
+          "heading": "2. How Big It Was",
+          "art": "fin_compounding",
+          "body": "Lehman had about $639 billion in assets on its books and about $619 billion in debts. It was funded with a thin cushion of its own money, roughly thirty dollars of assets for every dollar of equity. A drop of only three or four percent in the value of its assets could erase the cushion. Yet the firm's real weakness was not only the size of its debts but when they came due.",
+          "keyPoint": "Lehman held assets worth about thirty times its own capital."
+        },
+        {
+          "heading": "3. Borrowing Overnight",
+          "art": "fin_compounding",
+          "body": "Much of Lehman's funding came from the repo market, short loans that must be renewed every day or every few days. The firm pledged securities as collateral and borrowed against them. As long as lenders trusted the collateral, the loans were renewed. In a calm market, it was cheap and easy. It meant that the firm had to persuade its lenders to keep lending, every morning.",
+          "keyPoint": "Lehman relied on short-term loans that had to be renewed constantly."
+        },
+        {
+          "heading": "4. The Run",
+          "art": "fin_compounding",
+          "body": "In March 2008, Bear Stearns had collapsed under the same pressure and was rescued with the Fed's help. By September, lenders looked at Lehman's real estate holdings and wondered what they were worth. Clients pulled cash. Counterparties asked for more collateral. Each withdrawal made the next one more likely. The firm did not run out of assets. It ran out of cash that could be raised in time.",
+          "keyPoint": "Lenders and clients pulled money out faster than Lehman could sell assets."
+        },
+        {
+          "heading": "5. Solvent or Liquid?",
+          "art": "fin_compounding",
+          "body": "This is the difference between liquidity and solvency. A firm is solvent if its assets are worth more than its debts. It is liquid if it can pay what it owes now. A company can be solvent and still fail if its assets cannot be turned into cash fast enough. Lehman's real assets were hard to sell and their value was disputed. In a run, a doubt is as dangerous as a loss.",
+          "keyPoint": "A firm can fail for lack of cash even if its assets might be worth enough."
+        },
+        {
+          "heading": "6. The Deal That Died",
+          "art": "fin_compounding",
+          "body": "Bank of America chose to buy Merrill Lynch instead. The British bank Barclays was interested in Lehman, but regulators in Britain would not approve the deal over the weekend, and no U.S. government guarantee was offered. On Sunday night, September 14, Lehman's board decided to file for bankruptcy. It filed for Chapter 11 in the early hours of Monday, September 15, the largest bankruptcy in U.S. history.",
+          "keyPoint": "Lehman filed for Chapter 11 on September 15, 2008, the largest U.S. bankruptcy."
+        },
+        {
+          "heading": "7. The Dominoes",
+          "art": "fin_compounding",
+          "body": "The next day, the Reserve Primary Fund, a money market fund holding Lehman debt, \"broke the buck\": its share value fell below one dollar. Investors pulled billions from money funds, and short-term credit for companies seized up. Within days, the Fed lent to insurer AIG, and a government rescue of the financial system was underway. A failure of one firm had spread to the funding of everyone.",
+          "keyPoint": "A money market fund that held Lehman debt fell below one dollar the next day."
+        },
+        {
+          "heading": "8. The Personal Version",
+          "art": "fin_compounding",
+          "body": "Households face the same logic on a small scale. Someone with a house worth far more than their mortgage can still be forced to sell if a job loss comes without cash. An emergency fund is a liquidity buffer: money you can reach in days, without selling at a bad price. Experts commonly suggest three to six months of expenses, though the right number depends on how steady your income is.",
+          "keyPoint": "An emergency fund is a personal liquidity buffer."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "fin_compounding",
+          "body": "Being worth a lot is not the same as being able to pay. Keep cash for your near-term obligations and avoid financing long-term assets with money that must be renewed soon. Lehman did not fail only because its assets fell. It failed because the people it depended on stopped lending.",
+          "keyPoint": "Match short-term obligations with cash you can reach, not with assets you hope to sell."
+        }
+      ],
+      "fin-35": [
+        {
+          "heading": "1. Holes in the Bombers",
+          "art": "fin_compounding",
+          "body": "During World War II, the U.S. military studied bombers returning from missions over Europe. Engineers counted the bullet holes. The wings, tail, and fuselage were riddled. The engines and cockpit had fewer holes. The obvious conclusion was to add armor where the damage was most common. The military asked a group of mathematicians to work out how much.",
+          "keyPoint": "Engineers wanted to armor the parts of returning planes that had the most bullet holes."
+        },
+        {
+          "heading": "2. The Mathematician Who Said No",
+          "art": "fin_compounding",
+          "body": "One of the mathematicians, Abraham Wald, worked with the Statistical Research Group in New York. A Romanian-born Jew who had fled Europe, he saw what the military had missed. The planes they were studying were the ones that had returned. Planes hit in the engines and cockpit were the ones that did not come back. The holes on the survivors showed where a plane could be hit and still fly.",
+          "keyPoint": "The holes on returning planes showed where a plane could be hit and survive."
+        },
+        {
+          "heading": "3. Armor Where the Holes Aren't",
+          "art": "fin_compounding",
+          "body": "Wald concluded that the armor belonged where the returning planes had few holes. The missing damage was the clue. His memos, built on careful probability, are said to have changed how the military reasoned about damage. The story is retold in many books. It is a lesson in not only looking at what you see, but at what you are not shown.",
+          "keyPoint": "The empty spots on returning planes showed where the lost planes had been hit."
+        },
+        {
+          "heading": "4. The Same Mistake in Funds",
+          "art": "fin_compounding",
+          "body": "Investors make the version of this error every day. They look at the mutual funds that exist today and see impressive averages. But funds that did badly were often closed or merged into others, and their poor records vanish from the lists. The survivors look better because the failures are missing. It is the same logic as the bomber.",
+          "keyPoint": "Funds that do poorly often vanish, so the remaining ones look better than they were."
+        },
+        {
+          "heading": "5. How Big Is It?",
+          "art": "fin_compounding",
+          "body": "Studies of mutual fund databases that left out the closed funds found returns overstated, often by a significant amount per year. One much-cited study in the 1990s estimated the bias at around one percentage point annually. That sounds small. Compounded over decades, a gap of one point a year can change a final balance by tens of percent.",
+          "keyPoint": "Ignoring closed funds can overstate returns by around a point a year."
+        },
+        {
+          "heading": "6. The Scorecard",
+          "art": "fin_compounding",
+          "body": "The S&P Dow Jones SPIVA reports address this by tracking funds that disappeared. Over fifteen years, in report after report, the large majority of actively managed U.S. stock funds have trailed their benchmark index, and a large share of funds are closed or merged along the way. The survivors in any one year look better than the whole group did.",
+          "keyPoint": "Tracking closed funds shows that most active funds trail their index over long periods."
+        },
+        {
+          "heading": "7. Beyond Funds",
+          "art": "fin_compounding",
+          "body": "Survivorship bias is everywhere. Business books study successful companies and conclude that bold risks pay off, but the bold failures are not on the shelf. Every college dropout billionaire hides thousands of dropouts who did not become one. Startups, bands, and authors: we remember who made it and forget the crowd behind them.",
+          "keyPoint": "We study the winners and forget the larger group who tried the same things and failed."
+        },
+        {
+          "heading": "8. How to Correct It",
+          "art": "fin_compounding",
+          "body": "When you see a success story, ask: how many people did the same thing and failed? When you see a fund's record, ask: how many funds started with this strategy, and how many are still here? Look for data sets that include the dead ones. And be careful with advice from anyone whose sample is the survivors only.",
+          "keyPoint": "Ask how many tried the same thing and are no longer visible."
+        },
+        {
+          "heading": "9. The Takeaway",
+          "art": "fin_compounding",
+          "body": "The data you see has already been filtered by who survived. Wald's insight was to treat the missing holes as information. Before you trust an average, a fund record, or a success formula, ask where the failures went. A good decision depends on the planes that did not return.",
+          "keyPoint": "Before trusting a record of success, ask where the failures went."
+        }
       ]
     };
 
@@ -10759,7 +12427,37 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         ['econ-27','economics','Economics','Game Theory','Nash Equilibrium','A stable outcome where no single player can gain by changing strategy alone—even when everyone wishes they could coordinate.','Changing incentives—not lecturing players—shifts stuck equilibria.','John Nash','Equilibrium Mind','96 / 100','Legendary'],
         ['econ-28','economics','Economics','Growth','Dutch Disease','A sudden resource export boom can strengthen currency and inadvertently hollow out domestic manufacturing.','Windfalls require sovereign stewardship to avoid single-sector fragility.','Macroeconomists','Resource Balance','91 / 100','Rare'],
         ['econ-29','economics','Economics','Trade','Economies of Scale & Learning Curves','Doubling cumulative output steadily lowers unit cost through repetition, tooling, and specialization.','Volume and repetition build durable cost advantages.','Industrial History','Scale Architect','93 / 100','Rare'],
-        ['econ-30','economics','Economics','Information','The Knowledge Problem (I, Pencil)','No single mind knows how to make an ordinary pencil from scratch—markets stitch dispersed knowledge together automatically.','Humility before decentralized coordination prevents brittle central plans.','Leonard Read','Dispersed Order','95 / 100','Epic']
+        ['econ-30','economics','Economics','Information','The Knowledge Problem (I, Pencil)','No single mind knows how to make an ordinary pencil from scratch—markets stitch dispersed knowledge together automatically.','Humility before decentralized coordination prevents brittle central plans.','Leonard Read','Dispersed Order','95 / 100','Epic'],
+        ["psych-31","psychology","Psychology","Decision Bias","Loss Aversion","A loss stings about twice as much as an equal gain pleases, so people turn down bets that are good on paper.","Restate each choice as both a gain and a loss before you decide.","Kahneman & Tversky","Frame Checker","96 / 100","Epic"],
+        ["psych-32","psychology","Psychology","Self-Control","The Marshmallow Test & Its Replication","A famous preschool study seemed to predict adult success, until bigger samples and trust experiments weakened the claim.","Check the sample and the surrounding trust before believing a tidy story about character.","Walter Mischel","Patience Tester","94 / 100","Epic"],
+        ["psych-33","psychology","Psychology","Social Influence","Kitty Genovese & the Bystander Myth","A newspaper story exaggerated the facts, but the experiments it inspired showed that crowds can make each person less likely to act.","In an emergency, name one person and give them the job.","Darley & Latané","Crowd Reader","95 / 100","Epic"],
+        ["psych-34","psychology","Psychology","Preference","The Mere Exposure Effect","We tend to like what we have seen often, even meaningless symbols we cannot remember seeing.","Ask whether you like something or have just seen it a lot.","Robert Zajonc","Familiarity Finder","92 / 100","Rare"],
+        ["psych-35","psychology","Psychology","Group Conflict","Robbers Cave: How Rivals Become Friends","Two camps of boys turned hostile in a contest for one prize, then cooperated when only teamwork could solve a problem.","To cut conflict between groups, give them a goal neither can reach alone.","Muzafer Sherif","Bridge Builder","95 / 100","Epic"],
+        ["fin-31","finance","Finance","Leverage History","The 1929 Crash & Margin Buying","Buyers put down a fraction of the price, so a falling market triggered forced sales that fed on themselves.","Only borrow against an asset if you could hold it through a 40 percent drop.","Market History","Margin Warning","96 / 100","Epic"],
+        ["fin-32","finance","Finance","Market Structure","Black Monday & Portfolio Insurance (1987)","A hedging strategy meant to cap losses sold into a thin market and helped drive a 22.6 percent one-day fall.","A safety rule that everyone follows at once can cause the crash it was built to prevent.","Hayne Leland","Hedge Breaker","95 / 100","Epic"],
+        ["fin-33","finance","Finance","Investor Behavior","Buffett's Circle of Competence","Buffett skipped tech in 1999 and was mocked, then proved right by staying inside what he could judge.","Know where your knowledge ends and refuse to invest past it.","Warren Buffett","Edge Keeper","96 / 100","Epic"],
+        ["fin-34","finance","Finance","Liquidity","Lehman Brothers & the Overnight Run (2008)","A firm funded with overnight loans collapsed in a weekend when lenders stopped renewing.","Match short-term obligations with cash you can reach, not assets you hope to sell.","Lehman Brothers","Run Survivor","97 / 100","Legendary"],
+        ["fin-35","finance","Finance","Statistics","Survivorship Bias & Wald's Bombers","Planes that returned showed where damage was survivable, just as surviving funds hide the many that closed.","Before trusting a record of success, ask where the failures went.","Abraham Wald","Missing Data Finder","96 / 100","Epic"],
+        ["phys-31","physics","Physics","Quantum Origins","Planck & the Ultraviolet Catastrophe","Classical physics predicted infinite ultraviolet light from a warm object; Planck fixed it by letting energy come in chunks.","A theory that gives infinity somewhere is telling you it is missing something.","Max Planck","Quantum Starter","97 / 100","Legendary"],
+        ["phys-32","physics","Physics","Relativity","The Michelson–Morley Experiment (1887)","A careful search for the ether wind found nothing, and the null result helped clear the way for relativity.","A clean null result can overturn a whole picture of the world.","Albert Michelson","Null Finder","96 / 100","Epic"],
+        ["phys-33","physics","Physics","Condensed Matter","Superconductivity (1911)","Mercury cooled to 4.2 kelvin lost all electrical resistance, opening a new state of matter used in MRI and maglev.","Pushing a measurement to a new extreme can reveal what no theory predicted.","Heike Kamerlingh Onnes","Cold Explorer","96 / 100","Epic"],
+        ["phys-34","physics","Physics","Quantum Vacuum","The Casimir Effect","Two uncharged plates in a vacuum attract each other, because fewer waves fit between them than outside.","What looks like empty space still has physics, and sometimes it pushes.","Hendrik Casimir","Vacuum Pusher","94 / 100","Epic"],
+        ["phys-35","physics","Physics","Quantum Foundations","Bell's Theorem & the Bell Tests","Bell turned the Einstein–Bohr dispute into an experiment, and tests since 1972 show hidden-variable theories fail.","When a dispute seems endless, find the experiment that could settle it.","John Stewart Bell","Dispute Settler","98 / 100","Legendary"],
+        ["phil-31","philosophy","Philosophy","Mind","The Chinese Room","A man who follows rules to answer Chinese questions shows that fluent output need not mean understanding.","Do not confuse fluent output with proof of understanding.","John Searle","Meaning Skeptic","97 / 100","Legendary"],
+        ["phil-32","philosophy","Philosophy","Faith","Kierkegaard & the Leap of Faith","Abraham's journey with Isaac frames a choice that evidence cannot settle and that must be owned.","Notice which big choices rest on commitment, not proof, and own them.","Søren Kierkegaard","Leap Taker","95 / 100","Epic"],
+        ["phil-33","philosophy","Philosophy","Knowledge","Gettier Problems","A three-page paper showed that being right with good reasons can still fall short of knowing.","Ask whether a small change would make your belief false while your reasons stayed the same.","Edmund Gettier","Knowledge Breaker","96 / 100","Epic"],
+        ["phil-34","philosophy","Philosophy","Well-Being","The Experience Machine","A machine can give you any feeling for life, and most people still say no, which shows we want more than feelings.","Ask what you want besides the feeling, and protect it.","Robert Nozick","Value Tester","95 / 100","Epic"],
+        ["phil-35","philosophy","Philosophy","Emotion","Seneca on Anger","Anger starts as a jolt but becomes a choice; delay, charity, and an evening review keep it from ruling you.","You can't stop the first flash of anger, but you can delay what you do about it.","Seneca","Calm Practitioner","96 / 100","Epic"],
+        ["econ-31","economics","Economics","Banking","Bank Runs & Deposit Insurance","If you expect others to withdraw, you should too; a credible guarantee removes the reason to run.","A credible guarantee makes running unnecessary, so the run never starts.","Diamond & Dybvig","Run Preventer","96 / 100","Epic"],
+        ["econ-32","economics","Economics","Money","Weimar Hyperinflation (1923)","A government that prints money to pay its bills can destroy a currency in months; a credible stop ended it.","Money works on trust, and a government that prints to pay its bills can destroy it.","Hjalmar Schacht","Currency Saver","97 / 100","Legendary"],
+        ["econ-33","economics","Economics","Institutions","Ostrom & Governing the Commons","Swiss villagers and other communities have shared pastures for centuries with rules, monitoring, and fair penalties.","A shared resource survives when users set the rules, watch each other, and enforce fairly.","Elinor Ostrom","Commons Keeper","96 / 100","Epic"],
+        ["econ-34","economics","Economics","Platforms","Network Effects & Winner-Take-All Markets","Some goods are worth more as more people use them, so a small early lead can tip a market to one winner.","In a network market, the crowd you can gather matters as much as the product.","Katz & Shapiro","Crowd Builder","95 / 100","Epic"],
+        ["econ-35","economics","Economics","Game Theory","OPEC & Cartel Cheating","Every member gains by cheating on a cartel quota, which is why cartels need monitoring and punishment.","A cartel survives only while its members can monitor and punish cheating.","Saudi Arabia","Swing Producer","95 / 100","Epic"],
+        ["great-stink-bazalgette-sewers","history","History","Public Works","The Great Stink & Bazalgette's Sewers (1858)","A summer stench in Parliament pushed through London's sewer network, built twice as large as needed.","Have a plan ready before the crisis, and build it bigger than you think you need.","Joseph Bazalgette","City Plumber","96 / 100","Epic"],
+        ["black-death-labor-scarcity","history","History","Economics of Crisis","The Black Death & the End of Serfdom (1347–1351)","With a third or more of Europe dead, surviving workers were scarce and wages rose despite laws against it.","A sudden labor shortage shifts bargaining power, and laws against it rarely hold.","Europe's Survivors","Scarcity Shifter","97 / 100","Legendary"],
+        ["transatlantic-cable-1866","history","History","Communication","The Transatlantic Cable (1858–1866)","Four attempts and a physicist's mirror galvanometer finally tied two continents together by wire.","Each failed attempt must be studied, because persistence alone does not fix a design flaw.","Cyrus Field","Wire Layer","96 / 100","Epic"],
+        ["antikythera-mechanism","history","History","Lost Technology","The Antikythera Mechanism","A corroded lump from a shipwreck turned out to be a Greek gear-driven computer for the sun, moon, and eclipses.","A missing record does not prove a missing capability; it may not have survived.","Derek de Solla Price","Gear Decoder","97 / 100","Legendary"],
+        ["haitian-revolution-1791","history","History","Revolution","The Haitian Revolution (1791–1804)","Enslaved people in France's richest colony won their freedom and founded the first Black republic, then paid heavily for it.","The revolution won freedom, but the cost imposed afterward shaped Haiti for generations.","Toussaint Louverture","Freedom Fighter","98 / 100","Legendary"]
       ]).map(([id, pathId, category, crossTag, title, line1, line2, name, epithet, statValue, rarity]) => {
         const art =
           pathId === 'psychology' ? 'bias_lens' :
@@ -11415,7 +13113,37 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
  "kahneman-two-systems": "brain brain brain speech person eye trophy scales lamp",
  "ebbinghaus-forgetting-curve": "book book book coins chartdown flask calendar clipboard lamp",
  "fin-1": "chess wheat chartup book percent hourglass bill bulb lamp",
- "fin-2": "ticket book bars coins lens question ruin hourglass scales"
+ "fin-2": "ticket book bars coins lens question ruin hourglass scales",
+ "psych-31": "coins scales coin chartdown chartup dice person people lamp",
+ "psych-32": "hourglass person lock clock face sprout scales question lamp",
+ "psych-33": "newspaper house door people warning magnifier scales megaphone question",
+ "psych-34": "face mirror eye newspaper people heart clock book handshake",
+ "psych-35": "tent flag trophy fire wall rope handshake people lamp",
+ "fin-31": "chartdown bank bill ticket warning newspaper stairs people lamp",
+ "phys-31": "fire sine chartup warning bulb lamp prism atom lamp",
+ "phys-32": "wave telescope ruler globe wheel magnifier question sunrise lamp",
+ "phys-33": "drop snow bolt magnet train lock coil battery lamp",
+ "phys-34": "wall wave magnet pendulum ruler lever atom microscope lamp",
+ "phys-35": "dice atom network question scales telescope magnifier handshake lamp",
+ "phil-31": "box book person speech question brain lock mirror lamp",
+ "phil-32": "mountain sword person rope door heart cave sunrise lamp",
+ "phil-33": "book question clock scales target lock door magnifier lamp",
+ "phil-34": "box brain heart door person mirror question globe lamp",
+ "phil-35": "fire warning hourglass person scroll quill candle mirror lamp",
+ "econ-31": "bank door people warning chartdown lock shield newspaper lamp",
+ "econ-32": "bill fire chartup cart sack ruin bank newspaper lamp",
+ "econ-33": "mountain sheep fence people scales handshake tree wheat lamp",
+ "econ-34": "network people door key box bolt stairs chartup lamp",
+ "econ-35": "oil barrel handshake chartdown chartup scales people ruin lamp",
+ "great-stink-bazalgette-sewers": "drop bridge factory people tower hammer ruin shield lamp",
+ "black-death-labor-scarcity": "ship ruin sheep wheat coins people fence wall lamp",
+ "transatlantic-cable-1866": "ship rope broadcast wave bolt newspaper clock flag lamp",
+ "antikythera-mechanism": "gear ship moon telescope ruin calendar scroll magnifier lamp",
+ "haitian-revolution-1791": "flag fire sword people crown ship scroll dove lamp",
+ "fin-32": "chartdown clock bolt people bank warning ruin newspaper lamp",
+ "fin-33": "target lamp bulb magnifier newspaper chartup chartdown cart book",
+ "fin-34": "bank door clock bill ruin warning handshake newspaper lamp",
+ "fin-35": "plane target magnifier chartup trophy ruin scales funnel lamp"
 };
     /*CARD_MOTIFS_END*/
 
@@ -11552,10 +13280,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     function syncHeaderUI() {
       const total = STORIES.length;
-      const unlocked = state.unlockedCards.length;
-      const level = Math.floor(state.xp / 250) + 1;
-      document.getElementById('header-xp').textContent = `${state.xp} XP · Lv ${level}`;
-      document.getElementById('header-streak').textContent = `${state.streak}d`;
+      const unlocked = state.completedStories.length;
       document.getElementById('vault-badge-desktop').textContent = `${unlocked}/${total}`;
       document.getElementById('vault-badge-mobile').textContent = `${unlocked}/${total}`;
       const isExplore = player.view === 'explore' || player.view === 'story';
@@ -11584,9 +13309,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       player.stepIndex += 1;
       if (player.stepIndex === story.slides.length && !state.completedStories.includes(story.id)) {
         state.completedStories.push(story.id);
-        state.xp += story.xp;
-        if (!state.unlockedCards.includes(story.card.id)) state.unlockedCards.push(story.card.id);
-        saveProgress();
+                saveProgress();
       }
       render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -11681,7 +13404,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 </div>
               </div>
               <div class="pt-3 border-t border-stone-200/80 flex items-center justify-between text-xs font-bold">
-                <span class="text-inkMuted">⏱ ${story.duration} • +${story.xp} XP</span>
+                <span class="text-inkMuted">⏱ ${story.duration}</span>
                 <span class="text-ink">${isDone ? 'Replay →' : 'Read Story →'}</span>
               </div>
             </article>
@@ -11742,24 +13465,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </article>
             <div class="flex items-center justify-between gap-3">
               <button type="button" onclick="prevStep()" ${player.stepIndex===0?'disabled':''} class="px-5 py-3 rounded-2xl bg-parchmentDark disabled:opacity-40 text-sm font-bold">← Previous</button>
-              <button type="button" onclick="nextStep()" class="px-6 py-3 rounded-2xl bg-ink text-parchment text-sm font-bold">${player.stepIndex===story.slides.length-1?'Complete &amp; Unlock Card ✦':'Continue →'}</button>
+              <button type="button" onclick="nextStep()" class="px-6 py-3 rounded-2xl bg-ink text-parchment text-sm font-bold">${player.stepIndex===story.slides.length-1?'Mark as Learned ✓':'Continue →'}</button>
             </div>
           </div>
         `;
       }
 
-      const card = story.card;
       return `
         <div class="max-w-xl mx-auto text-center space-y-6 py-4 animate-card-enter">
-          <div class="space-y-2"><span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">✓ Lesson Complete • +${story.xp} XP</span><h1 class="font-serif text-3xl font-bold">Figure Card Unlocked!</h1></div>
-          <div class="rounded-3xl bg-parchment-texture border-2 border-gold/60 shadow-glow p-6 text-left space-y-4">
-            <div class="flex justify-between text-xs font-bold"><span>${card.rarity}</span><span>${card.domain}</span></div>
-            ${getArtSVG(card.art)}
-            <div><div class="text-xs font-bold uppercase text-gold">${card.epithet}</div><h2 class="font-serif text-2xl font-bold">${card.name}</h2><div class="text-xs text-inkMuted">${card.era}</div></div>
-            <p class="text-xs sm:text-sm text-ink/90">${card.lore}</p>
-          </div>
+          <div class="space-y-2"><span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">✓ Marked as learned</span><h1 class="font-serif text-3xl font-bold">${story.title}</h1></div>
           <div class="flex justify-center gap-3">
-            <button type="button" onclick="navigateTo('vault')" class="px-5 py-3 rounded-2xl bg-parchmentDark text-sm font-bold">Open Vault</button>
+            <button type="button" onclick="navigateTo('vault')" class="px-5 py-3 rounded-2xl bg-parchmentDark text-sm font-bold">See What I've Learned</button>
             <button type="button" onclick="navigateTo('explore')" class="px-6 py-3 rounded-2xl bg-ink text-parchment text-sm font-bold">Next Story →</button>
           </div>
         </div>
@@ -11767,13 +13483,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     }
 
     function renderVaultView() {
-      const unlockedCount = state.unlockedCards.length, total = STORIES.length;
-      const cardsGrid = STORIES.map(story => {
-        const card = story.card, unlocked = state.unlockedCards.includes(card.id);
-        if (!unlocked) return `<div onclick="openStory('${story.id}')" class="cursor-pointer rounded-3xl bg-parchmentDark/70 border border-dashed border-stone-300 p-5 flex flex-col justify-between gap-3"><div class="h-28 rounded-2xl bg-stone-200/80 flex items-center justify-center text-inkMuted text-xs font-bold">🔒 Locked</div><div><div class="text-[11px] font-bold text-inkMuted">${card.domain}</div><div class="font-serif font-bold text-inkMuted">???</div></div><span class="text-xs font-bold text-psych">Read Story →</span></div>`;
-        return `<div class="rounded-3xl bg-parchment-texture border border-gold/50 shadow-card p-5 space-y-3">${getArtSVG(card.art)}<div><div class="text-[11px] font-bold uppercase text-gold">${card.epithet}</div><h3 class="font-serif text-lg font-bold">${card.name}</h3></div><p class="text-xs text-ink/90">${card.lore}</p></div>`;
-      }).join('');
-      return `<div class="space-y-6 animate-card-enter"><div class="p-6 rounded-3xl bg-parchment-texture border border-stone-200 flex justify-between items-center"><h1 class="font-serif text-2xl sm:text-3xl font-bold">Collection Vault</h1><span class="font-mono font-bold text-psych">${unlockedCount}/${total} Unlocked</span></div><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">${cardsGrid}</div></div>`;
+      const done = STORIES.filter(st => state.completedStories.includes(st.id));
+      const list = done.length
+        ? done.map(st => `<li onclick="openStory('${st.id}')" class="cursor-pointer flex items-center justify-between gap-3 py-3 border-b border-stone-200/80"><span class="font-serif text-base font-bold text-ink">${st.title}</span><span class="text-xs text-inkMuted whitespace-nowrap">${st.crossTag}</span></li>`).join('')
+        : '<li class="py-6 text-sm text-inkMuted">Nothing marked as learned yet. Finish a story and it will appear here.</li>';
+      return `<div class="max-w-3xl mx-auto space-y-4 animate-card-enter"><div class="flex justify-between items-baseline"><h1 class="font-serif text-2xl sm:text-3xl font-bold">Learned</h1><span class="text-sm text-inkMuted">${done.length} of ${STORIES.length}</span></div><ul>${list}</ul></div>`;
     }
 
     function renderLabView() {
@@ -11787,22 +13501,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       else if (player.view === 'lab') { root.innerHTML = renderLabView(); renderForgettingSimulatorDOM(); }
       else if (player.view === 'vault') { root.innerHTML = renderVaultView(); }
       else { root.innerHTML = renderExploreView(); }
-    }
-
-    function downloadAppHTML(filename = 'index.html') {
-      try {
-        stopSpeech();
-        const docClone = document.documentElement.cloneNode(true);
-        const clonedRoot = docClone.querySelector('#app-root');
-        if (clonedRoot) clonedRoot.innerHTML = '';
-        const fullHTML = '<!DOCTYPE html>\n' + docClone.outerHTML;
-        const blob = new Blob([fullHTML], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast(`Saved ${filename}!`);
-      } catch (e) { showToast('Copy source code or open in a new tab to save.'); }
     }
 
     function showToast(msg) {
