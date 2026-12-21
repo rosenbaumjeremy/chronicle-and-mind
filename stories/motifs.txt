@@ -206,3 +206,5 @@ fin-32: chartdown clock bolt people bank warning ruin newspaper lamp
 fin-33: target lamp bulb magnifier newspaper chartup chartdown cart book
 fin-34: bank door clock bill ruin warning handshake newspaper lamp
 fin-35: plane target magnifier chartup trophy ruin scales funnel lamp
+panama-canal-yellow-fever: ship drop bridge people syringe factory hammer flag lamp
+great-fire-of-london-1666: fire house tower people hammer wall bank ruin lamp
