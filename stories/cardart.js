@@ -186,6 +186,7 @@
       philosophy: [['#1C1917', '#78350F', '#D97706', '#FEF3C7'], ['#292524', '#57534E', '#A8A29E', '#FDE68A'], ['#2A1A12', '#92400E', '#F59E0B', '#FFEDD5'], ['#1F2937', '#475569', '#94A3B8', '#FDE68A']],
       economics: [['#052E16', '#15803D', '#4ADE80', '#FDE68A'], ['#022C22', '#0F766E', '#2DD4BF', '#FDE68A'], ['#1A2E05', '#4D7C0F', '#A3E635', '#FEF3C7'], ['#064E3B', '#047857', '#34D399', '#FED7AA']],
       history: [['#2C1412', '#7C2D12', '#C88A2E', '#FEF3C7'], ['#3B1D0E', '#9A3412', '#FB923C', '#FEF3C7'], ['#1F1A14', '#78350F', '#D6A24B', '#FDE68A'], ['#2A1215', '#881337', '#FDA4AF', '#FEF3C7']],
+      lives: [['#1F2937', '#7F1D1D', '#F59E0B', '#FEF3C7'], ['#0F172A', '#9F1239', '#FB7185', '#FEF3C7'], ['#27272A', '#0F766E', '#5EEAD4', '#FDE68A'], ['#1E1B4B', '#9D174D', '#F9A8D4', '#FEF3C7']],
       finance: [['#0F172A', '#1E3A8A', '#60A5FA', '#FDE68A'], ['#111827', '#065F46', '#34D399', '#FDE68A'], ['#1E1B4B', '#3730A3', '#818CF8', '#FDE68A'], ['#0C1E2C', '#155E75', '#67E8F9', '#FCD34D']]
     };
     const GENERIC_ART = new Set(['bias_lens', 'phys_cosmos', 'phil_reason', 'econ_markets', 'fin_compounding', 'hist_republic']);
