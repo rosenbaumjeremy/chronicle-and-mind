@@ -847,14 +847,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
       </button>
 
-      <nav class="hidden md:flex items-center bg-parchmentDark p-1 rounded-xl border border-stone-200">
-        <button id="nav-explore-desktop" onclick="navigateTo('explore')" class="px-4 py-1.5 rounded-lg text-sm font-bold bg-parchment text-ink shadow-2xs transition-all">Learning Paths</button>
-        <button id="nav-lab-desktop" onclick="navigateTo('lab')" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-inkMuted hover:text-ink transition-all">Forgetting Curve Lab</button>
-        <button id="nav-vault-desktop" onclick="navigateTo('vault')" class="px-4 py-1.5 rounded-lg text-sm font-semibold text-inkMuted hover:text-ink transition-all flex items-center gap-1.5">
-          <span>Learned</span>
-          <span id="vault-badge-desktop" class="text-xs px-1.5 py-0.5 rounded-full bg-gold/20 text-ink font-bold">0/178</span>
-        </button>
-      </nav>
 
       <div class="flex items-center gap-2 sm:gap-2.5">
         <button type="button" onclick="openSparkModal()" class="px-3 py-1.5 rounded-xl bg-goldLight hover:bg-gold/25 border border-gold/40 text-xs font-bold text-ink transition-colors flex items-center gap-1.5">
@@ -866,20 +858,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
   <main id="app-root" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 pb-24 md:pb-12"></main>
 
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-parchment/95 backdrop-blur-md border-t border-stone-200 px-2 py-2 flex items-center justify-around">
-    <button id="nav-explore-mobile" onclick="navigateTo('explore')" class="flex flex-col items-center justify-center gap-0.5 w-1/3 py-1 rounded-xl text-ink font-bold">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-      <span class="text-xs font-semibold">Paths</span>
-    </button>
-    <button id="nav-lab-mobile" onclick="navigateTo('lab')" class="flex flex-col items-center justify-center gap-0.5 w-1/3 py-1 rounded-xl text-inkMuted">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path></svg>
-      <span class="text-xs font-semibold">Curve Lab</span>
-    </button>
-    <button id="nav-vault-mobile" onclick="navigateTo('vault')" class="flex flex-col items-center justify-center gap-0.5 w-1/3 py-1 rounded-xl text-inkMuted">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-      <span class="text-xs font-semibold">Learned (<span id="vault-badge-mobile">0/178</span>)</span>
-    </button>
-  </nav>
 
   <div id="spark-modal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-parchment rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-stone-200 shadow-2xl space-y-5 animate-card-enter">
@@ -13396,18 +13374,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     function syncHeaderUI() {
       const total = STORIES.length;
-      const unlocked = state.completedStories.length;
-      document.getElementById('vault-badge-desktop').textContent = `${unlocked}/${total}`;
-      document.getElementById('vault-badge-mobile').textContent = `${unlocked}/${total}`;
-      const isExplore = player.view === 'explore' || player.view === 'story';
-      const activeDesk = 'px-4 py-1.5 rounded-lg text-sm font-bold bg-parchment text-ink shadow-2xs transition-all';
-      const inactiveDesk = 'px-4 py-1.5 rounded-lg text-sm font-semibold text-inkMuted hover:text-ink transition-all';
-      document.getElementById('nav-explore-desktop').className = isExplore ? activeDesk : inactiveDesk;
-      document.getElementById('nav-lab-desktop').className = player.view === 'lab' ? activeDesk : inactiveDesk;
-      document.getElementById('nav-vault-desktop').className = player.view === 'vault' ? `${activeDesk} flex items-center gap-1.5` : `${inactiveDesk} flex items-center gap-1.5`;
-      document.getElementById('nav-explore-mobile').className = `flex flex-col items-center justify-center gap-0.5 w-1/3 py-1 rounded-xl ${isExplore ? 'text-ink font-bold' : 'text-inkMuted'}`;
-      document.getElementById('nav-lab-mobile').className = `flex flex-col items-center justify-center gap-0.5 w-1/3 py-1 rounded-xl ${player.view === 'lab' ? 'text-ink font-bold' : 'text-inkMuted'}`;
-      document.getElementById('nav-vault-mobile').className = `flex flex-col items-center justify-center gap-0.5 w-1/3 py-1 rounded-xl ${player.view === 'vault' ? 'text-ink font-bold' : 'text-inkMuted'}`;
     }
 
     function navigateTo(view) { stopSpeech(); player.view = view; if (view !== 'story') player.storyId = null; syncHeaderUI(); render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
@@ -13494,15 +13460,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const query = (player.searchQuery || '').trim().toLowerCase();
       const filterBtns = [
         { id: 'all', label: `All (${totalStories})` },
-        ...PATHS.map(p => ({ id: p.id, label: `${p.label.replace(' Track','')} (${STORIES.filter(s => s.pathId === p.id).length})` })),
-        { id: 'completed', label: `Completed (${completedCount})` }
+        ...PATHS.map(p => ({ id: p.id, label: `${p.label.replace(' Track','')} (${STORIES.filter(s => s.pathId === p.id).length})` }))
       ].map(tab => `<button type="button" onclick="setFilter('${tab.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${state.filter === tab.id ? 'bg-ink text-parchment shadow-sm' : 'bg-parchmentDark text-inkMuted hover:text-ink border border-stone-200/80'}">${tab.label}</button>`).join('');
 
-      const visiblePaths = PATHS.filter(p => state.filter === 'all' || state.filter === 'completed' || state.filter === p.id);
+      const visiblePaths = PATHS.filter(p => state.filter === 'all' || state.filter === p.id);
       const pathsHTML = visiblePaths.map(path => {
         const pathStories = STORIES.filter(s => {
           if (s.pathId !== path.id) return false;
-          if (state.filter === 'completed' && !state.completedStories.includes(s.id)) return false;
           if (!query) return true;
           return s.title.toLowerCase().includes(query) || s.subtitle.toLowerCase().includes(query) || s.crossTag.toLowerCase().includes(query) || s.card.name.toLowerCase().includes(query);
         });
@@ -13535,11 +13499,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <div class="space-y-2 max-w-xl">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-goldLight text-xs font-bold">✦ ${totalStories} Narrative Stories (9 Cards Each)</span>
               <h1 class="font-serif text-2xl sm:text-4xl font-bold leading-tight">Where Turning Points Meet Human Nature</h1>
-              <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">Full-paragraph storytelling across History, Psychology, Finance, Physics, Philosophy, and Economics. No end-of-lesson quiz—read straight to your collectible card.</p>
-            </div>
-            <div class="w-full md:w-64 p-4 rounded-2xl bg-white/10 border border-white/15 space-y-2.5">
-              <div class="flex justify-between text-xs font-bold"><span class="text-stone-200">Mastery</span><span class="text-goldLight">${completedCount}/${totalStories}</span></div>
-              <div class="w-full h-2.5 rounded-full bg-black/30 overflow-hidden"><div class="h-full bg-gradient-to-r from-gold to-amber-300 rounded-full" style="width:${pct}%"></div></div>
+              <p class="text-xs sm:text-sm text-stone-300 leading-relaxed">Real scenes from History, Psychology, Finance, Physics, Philosophy, and Economics: who was there, what went wrong, and the one decision or number that changed the outcome. Pick a story and read it, one card at a time.</p>
             </div>
           </section>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -13591,31 +13551,17 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         <div class="max-w-xl mx-auto text-center space-y-6 py-4 animate-card-enter">
           <div class="space-y-2"><span class="px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">✓ Marked as learned</span><h1 class="font-serif text-3xl font-bold">${story.title}</h1></div>
           <div class="flex justify-center gap-3">
-            <button type="button" onclick="navigateTo('vault')" class="px-5 py-3 rounded-2xl bg-parchmentDark text-sm font-bold">See What I've Learned</button>
             <button type="button" onclick="navigateTo('explore')" class="px-6 py-3 rounded-2xl bg-ink text-parchment text-sm font-bold">Next Story →</button>
           </div>
         </div>
       `;
     }
 
-    function renderVaultView() {
-      const done = STORIES.filter(st => state.completedStories.includes(st.id));
-      const list = done.length
-        ? done.map(st => `<li onclick="openStory('${st.id}')" class="cursor-pointer flex items-center justify-between gap-3 py-3 border-b border-stone-200/80"><span class="font-serif text-base font-bold text-ink">${st.title}</span><span class="text-xs text-inkMuted whitespace-nowrap">${st.crossTag}</span></li>`).join('')
-        : '<li class="py-6 text-sm text-inkMuted">Nothing marked as learned yet. Finish a story and it will appear here.</li>';
-      return `<div class="max-w-3xl mx-auto space-y-4 animate-card-enter"><div class="flex justify-between items-baseline"><h1 class="font-serif text-2xl sm:text-3xl font-bold">Learned</h1><span class="text-sm text-inkMuted">${done.length} of ${STORIES.length}</span></div><ul>${list}</ul></div>`;
-    }
-
-    function renderLabView() {
-      return `<div class="max-w-3xl mx-auto space-y-6 animate-card-enter"><h1 class="font-serif text-2xl sm:text-3xl font-bold">Ebbinghaus Forgetting Curve Lab</h1>${buildForgettingSimulatorHTML()}</div>`;
-    }
 
     function render() {
       const root = document.getElementById('app-root');
       if (!root) return;
       if (player.view === 'story') { root.innerHTML = renderStoryView(); updateAudioUI(); renderForgettingSimulatorDOM(); }
-      else if (player.view === 'lab') { root.innerHTML = renderLabView(); renderForgettingSimulatorDOM(); }
-      else if (player.view === 'vault') { root.innerHTML = renderVaultView(); }
       else { root.innerHTML = renderExploreView(); }
     }
 
